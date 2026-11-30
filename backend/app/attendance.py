@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 from datetime import date, timedelta
+import calendar
 @dataclass
 class Course:
     name: str
@@ -88,3 +89,100 @@ def holiday_classes(course):
         day += timedelta(days=1)
 
     return result
+
+# transforma o texto que vem da URL ex: (?m=2026-09) em ano e mês: (2026, 9)
+# se o texto vier vazio ou errado, usa o mês de hoje
+def parse_month(value, today):
+
+    # se não veio nada na URL (?m= não existe), usa o mês de hoje
+    if not value:
+        return today.year, today.month
+
+    try:
+        # separa o texto pelo "-"  ex: ["2026", "09"]
+        partes = value.split("-")
+
+        # converte cada parte pra número  ex: "2026" vira 2026, "09" vira 9
+        year = int(partes[0])
+        month = int(partes[1])
+
+        # cria uma data pra testar se ano e mês são válidos
+        # se falhar dá ValueError 
+        date(year, month, 1)
+        # uso de ia : recomendação de criar uma data para validação 
+
+        # anos muito distantes quebraram o calendário em testes
+        if year < 1900 or year > 2100:
+            return today.year, today.month
+
+        return year, month
+
+    # ValueError: texto que não é número ou mês inválido 
+    # IndexError: texto sem "-" 
+    except (ValueError, IndexError):
+        return today.year, today.month
+
+# inverso de parse_month ex:(2026, 9) vira "2026-09"
+# usado pra montar os links ?m= das setas
+def format_month(year, month):
+
+    # :02d completa com 0 na frente de numero de um digito
+    return f"{year}-{month:02d}"
+    
+# delta anda um mês pra trás ou pra frente (-1 ou + 1)
+# para usar nas setas ‹ › do calendário
+def shift_month(year, month, delta):
+
+    # soma o delta ao mês 
+    month = month + delta
+
+    # se passou de dezembro, vira janeiro do ano seguinte
+    if month == 13:
+        month = 1
+        year = year + 1
+
+    # se ficou antes de janeiro, vira dezembro do ano anterior
+    elif month == 0:
+        month = 12
+        year = year - 1
+
+    return year, month
+
+# monta o calendário de um mês, pronto pro template só desenhar
+# retorna uma lista de semanas, e cada semana é uma lista de 7 dias
+def month_grid(course, year, month, today):
+
+    # firstweekday -> 0 = segunda 6 = domingo
+    cal = calendar.Calendar(firstweekday=6)
+
+    # monthdatescalendar devolve as semanas do mês, cada uma com 7 dias
+    # ele inclui dias do mês anterior ou seguinte pra completar a primeira e a última semana
+    semanas_do_mes = cal.monthdatescalendar(year, month)
+
+    weeks = []  # lista de semanas
+
+    # para cada semana
+    for semana in semanas_do_mes:
+        # dias da semana
+        days = []  
+        # para cada dia da semana
+        for day in semana:
+            # day_info diz o tipo do dia: present, missed, future, holiday
+            info = day_info(course, day, today)
+
+            # True se o dia é do mês que está sendo mostrado, False se é um dia "emprestado" do mês anterior ou seguinte
+            in_month = (day.month == month)
+
+            # o dia só pode ser clicado se for do mês mostrado e for um dia com registro que já chegou
+            # out fica de fora por não estar no período da matéria e none por ser dia sem aula, future fica de fora por nao terem chego e holyday por nao ter aula
+            clickable = in_month and info["type"] in ["present", "missed", "partial", "noclass", "pending"]
+
+            # junta informações do dia num dicionário pro template usar
+            days.append({
+                "date": day,
+                "in_month": in_month,
+                "info": info,
+                "clickable": clickable,
+            })
+        weeks.append(days) # junta dias 
+    return weeks # retorna lista de semanas

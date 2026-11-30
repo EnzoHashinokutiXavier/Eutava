@@ -1,4 +1,4 @@
-from app.attendance import Course, holiday_desc, day_info, course_stats, holiday_classes
+from app.attendance import Course, holiday_desc, day_info, course_stats, holiday_classes, parse_month, shift_month, format_month, month_grid
 from datetime import date
 
 # How to run tests:
@@ -126,3 +126,44 @@ def test_holiday_classes():
 def test_holiday_classes_none():
     c = create_course()
     assert holiday_classes(c) == []
+
+
+def test_parse_month():
+    today = date(2026, 11, 30)
+    assert parse_month("2026-09", today) == (2026, 9)
+    assert parse_month(None, today) == (2026, 11)
+    assert parse_month("", today) == (2026, 11)
+    assert parse_month("2026-13", today) == (2026, 11)
+    assert parse_month("abc", today) == (2026, 11)
+    assert parse_month("0001-01", today) == (2026, 11)
+    assert parse_month("9999-12", today) == (2026, 11)
+
+def test_shift_month():
+    assert shift_month(2026, 9, 1) == (2026, 10)
+    assert shift_month(2026, 12, 1) == (2027, 1)
+    assert shift_month(2026, 1, -1) == (2025, 12)
+
+def test_format_month():
+    assert format_month(2026, 9) == "2026-09"
+    assert format_month(2026, 12) == "2026-12"
+
+def test_month_grid():
+    c = create_course()
+    today = date(2026, 9, 15)
+    weeks = month_grid(c, 2026, 9, today)
+
+    assert len(weeks) == 5                              # Set/2026 ocupa 5 semanas
+    assert all(len(w) == 7 for w in weeks)
+    assert weeks[0][0]["date"] == date(2026, 8, 30)     # começa num domingo de agosto
+    assert weeks[0][0]["in_month"] is False
+
+    # 09/09/2026 é quarta, dia de aula, já passou -> clicável
+    wed = weeks[1][3]
+    assert wed["date"] == date(2026, 9, 9)
+    assert wed["clickable"] is True
+
+    # 10/09 é quinta, sem aula -> não clicável
+    assert weeks[1][4]["clickable"] is False
+
+    # 30/09 é quarta, mas futuro -> não clicável
+    assert weeks[4][3]["clickable"] is False
