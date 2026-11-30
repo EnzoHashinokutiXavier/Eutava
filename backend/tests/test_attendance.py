@@ -165,5 +165,9 @@ def test_month_grid():
     # 10/09 é quinta, sem aula -> não clicável
     assert weeks[1][4]["clickable"] is False
 
-    # 30/09 é quarta, mas futuro -> não clicável
-    assert weeks[4][3]["clickable"] is False
+    # 30/09 é quarta, futuro -> clicável (pra poder marcar "No class" antes)
+    assert weeks[4][3]["clickable"] is True
+
+    # 01/10 é dia do mês seguinte -> fica apagado e não clicável
+    assert weeks[4][4]["in_month"] is False
+    assert weeks[4][4]["clickable"] is False

@@ -173,9 +173,10 @@ def month_grid(course, year, month, today):
             # True se o dia é do mês que está sendo mostrado, False se é um dia "emprestado" do mês anterior ou seguinte
             in_month = (day.month == month)
 
-            # o dia só pode ser clicado se for do mês mostrado e for um dia com registro que já chegou
-            # out fica de fora por não estar no período da matéria e none por ser dia sem aula, future fica de fora por nao terem chego e holyday por nao ter aula
-            clickable = in_month and info["type"] in ["present", "missed", "partial", "noclass", "pending"]
+            # o dia só pode ser clicado se for do mês mostrado e for um dia com aula ou registro (passado, hoje ou futuro)
+            # future é clicável pra poder marcar "No class" antes do dia
+            # out fica de fora por não estar no período da matéria, none por ser dia sem aula e holiday por ser feriado
+            clickable = in_month and info["type"] in ["present", "missed", "partial", "noclass", "pending", "future"]
 
             # junta informações do dia num dicionário pro template usar
             days.append({
