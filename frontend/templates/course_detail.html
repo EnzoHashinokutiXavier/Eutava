@@ -77,28 +77,77 @@
         </div>
     </div>
 
-    <div class="info-card mt-4">
-        <span class="section-title">Classes cancelled by holidays</span>
 
-        <!-- cancelled vem de holiday_classes (attendance.py) - dias de aula da matéria que caem em feriado -->
-        {% for c in cancelled %}
-            <div class="history-row">
-                <span class="history-date">
-                    {{ c.day.strftime('%d/%m/%Y') }}
-                    <span class="text-secondary">{{ c.day.strftime('%a') }}</span>
-                </span>
-                <span class="text-secondary">{{ c.desc }}</span>
-                <span class="badge text-bg-secondary">{{ c.classes }} class{{ 'es' if c.classes != 1 }}</span>
+    <div class="row g-4 mt-1">
+        <div class="col-md-6">
+            <div class="info-card h-100">
+                <span class="section-title">Classes cancelled by holidays</span>
+
+                <!-- cancelled vem de holiday_classes (attendance.py) - dias de aula da matéria que caem em feriado -->
+                {% for c in cancelled %}
+                    <div class="history-row">
+                        <span class="history-date">
+                            {{ c.day.strftime('%d/%m/%Y') }}
+                            <span class="text-secondary">{{ c.day.strftime('%a') }}</span>
+                        </span>
+                        <span class="text-secondary">{{ c.desc }}</span>
+                        <span class="badge text-bg-secondary">{{ c.classes }} class{{ 'es' if c.classes != 1 }}</span>
+                    </div>
+                {% else %}
+                    <p class="mb-0 text-secondary">No classes fall on a holiday.</p>
+                {% endfor %}
+
+                {% if cancelled %}
+                    {% set lost = cancelled | sum(attribute='classes') %}
+                    <p class="mb-0 mt-2 small text-secondary">{{ lost }} class{{ 'es' if lost != 1 }} cancelled in total.</p>
+                {% endif %}
             </div>
-        {% else %}
-            <p class="mb-0 text-secondary">No classes fall on a holiday.</p>
-        {% endfor %}
+        </div>
+        <div class="col-md-6">
+            <div class="info-card h-100">
+                <!-- cabeçalho -->
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="fw-semibold">{{ month_label }}</span>
+                    <div class="d-flex gap-2">
+                        <a href="?m={{ prev_m }}" class="cal-nav">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                        <a href="?m={{ next_m }}" class="cal-nav">
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
 
-        {% if cancelled %}
-            {% set lost = cancelled | sum(attribute='classes') %}
-            <p class="mb-0 mt-2 small text-secondary">{{ lost }} class{{ 'es' if lost != 1 }} cancelled in total.</p>
-        {% endif %}
+                <div class="cal-grid">
+                    {% for name in ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] %}
+                        <span class="cal-weekday">{{ name }}</span>
+                    {% endfor %}
+
+                    {% for week in weeks %} 
+                        {% for d in week %}
+                            {% if not d.in_month %}
+                                <span></span>
+                            {% elif d.clickable %}
+                                <button type="button" class="cal-day day-{{ d.info.type }}"
+                                        data-bs-toggle="modal" data-bs-target="#dayModal"
+                                        data-date="{{ d.date.isoformat() }}"
+                                        data-label="{{ d.date.strftime('%A, %B') }} {{ d.date.day }}"
+                                        data-held="{{ d.info.schedules }}"
+                                        data-missed="{{ d.info.absences }}"
+                                        data-type="{{ d.info.type }}"
+                                        data-auto="{{ 1 if d.info.auto else 0 }}">
+                                    {{ d.date.day }}
+                                </button>
+                            {% else %}
+                                <span class="cal-day day-{{ d.info.type }}">{{ d.date.day }}</span>
+                            {% endif %}
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
     </div>
+    
 
     <div class="info-card mt-4">
         <span class="section-title">Attendance history</span>
@@ -132,7 +181,152 @@
         {% endfor %}
     </div>
     
+    <!-- uso de ia: auxiliar logica do modal -->
+    <div class="modal fade" id="dayModal" tabindex="-1" aria-hidden="true"
+        data-used="{{ stats.used }}" data-max="{{ stats.max }}">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content day-modal" method="POST"
+                action="{{ url_for('courses.mark_attendance', course_id=request.view_args.course_id) }}">
+            
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="date" id="dm-date">
+                <input type="hidden" name="m" value="{{ m }}">
+
+                <div class="modal-header border-0">
+                    <div>
+                        <h5 class="modal-title" id="dm-title"></h5>
+                        <p class="mb-0 small text-secondary">{{ course.name }} · <span id="dm-status"></span></p>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="dm-options mb-3">
+                        <input type="radio" class="btn-check" name="preset" id="opt-present">
+                        <label class="dm-option" for="opt-present">Present</label>
+
+                        <input type="radio" class="btn-check" name="preset" id="opt-absent">
+                        <label class="dm-option" for="opt-absent">Absent</label>
+
+                        <input type="radio" class="btn-check" name="preset" id="opt-noclass">
+                        <label class="dm-option" for="opt-noclass">No class</label>
+                    </div>
+
+                    <div class="dm-steppers">
+                        <div class="dm-row">
+                            <span>Classes held</span>
+                            <div class="dm-stepper">
+                                <button type="button" data-step="held" data-delta="-1"><i class="bi bi-dash"></i></button>
+                                <input name="qtd_classes" id="dm-held" readonly>
+                                <button type="button" data-step="held" data-delta="1"><i class="bi bi-plus"></i></button>
+                            </div>
+                        </div>
+                        <div class="dm-row">
+                            <span>Classes missed</span>
+                            <div class="dm-stepper">
+                                <button type="button" data-step="missed" data-delta="-1"><i class="bi bi-dash"></i></button>
+                                <input name="absences" id="dm-missed" readonly>
+                                <button type="button" data-step="missed" data-delta="1"><i class="bi bi-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="small text-secondary mt-3 mb-0" id="dm-forecast"></p>
+                </div>
+
+                <div class="modal-footer border-0 flex-column">
+                    <button type="submit" class="btn btn-success w-100">Save</button>
+                    <button type="submit" name="action" value="clear" class="btn btn-link btn-sm text-secondary" id="dm-reset">
+                        Reset to default
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
 {% endblock %}
 
 {% block scripts %}
+    <script>
+        const modal = document.getElementById('dayModal');
+        const heldInput = document.getElementById('dm-held');
+        const missedInput = document.getElementById('dm-missed');
+        const forecast = document.getElementById('dm-forecast');
+
+        const used = Number(modal.dataset.used);   // faltas usadas hoje na matéria
+        const max = Number(modal.dataset.max);
+
+        let dayMissed = 0;   // quantas faltas esse dia já conta antes de editar
+        let baseHeld = 1;    // quantas aulas usar quando clicar Present/Absent num dia "No class"
+
+        function setValues(held, missed) {
+            held = Math.max(0, held);
+            missed = Math.min(Math.max(0, missed), held);
+
+            heldInput.value = held;
+            missedInput.value = missed;
+
+            document.getElementById('opt-present').checked = held > 0 && missed === 0;
+            document.getElementById('opt-absent').checked = held > 0 && missed === held;
+            document.getElementById('opt-noclass').checked = held === 0;
+
+            const after = used - dayMissed + missed;
+            forecast.textContent = `After saving: ${after} of ${max} absences used`;
+            forecast.classList.toggle('text-danger', after > max);
+        }
+
+        // uso de ia: script auxiliar do modal
+        // quando o modal abre: lê os data- do botão do dia clicado
+        modal.addEventListener('show.bs.modal', (event) => {
+            const btn = event.relatedTarget;
+            const d = btn.dataset;
+
+            document.getElementById('dm-date').value = d.date;
+            document.getElementById('dm-title').textContent = d.label;
+
+            const auto = d.auto === '1';
+            let status = 'Logged';
+            if (auto) status = d.type === 'present' ? 'Not logged — counted as present' : 'Not logged — counted as absent';
+            if (d.type === 'future') status = 'Upcoming';
+            if (d.type === 'pending') status = 'Today — not logged yet';
+            document.getElementById('dm-status').textContent = status;
+
+            // "Reset to default" só faz sentido se o dia tem registro no banco
+            document.getElementById('dm-reset').hidden = (status !== 'Logged');
+
+            dayMissed = Number(d.missed);
+            baseHeld = Number(d.held) || 1;
+            setValues(Number(d.held), Number(d.missed));
+        });
+
+        // atalhos
+        document.getElementById('opt-present').addEventListener('change', () => {
+            setValues(Number(heldInput.value) || baseHeld, 0);
+        });
+        document.getElementById('opt-absent').addEventListener('change', () => {
+            const held = Number(heldInput.value) || baseHeld;
+            setValues(held, held);
+        });
+        document.getElementById('opt-noclass').addEventListener('change', () => {
+            setValues(0, 0);
+        });
+
+        // botões − e +
+        document.querySelectorAll('[data-step]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                let held = Number(heldInput.value);
+                let missed = Number(missedInput.value);
+                const delta = Number(btn.dataset.delta);
+
+                if (btn.dataset.step === 'held') { 
+                    held += delta;
+                } else {
+                    missed += delta;
+                }
+
+                setValues(held, missed);
+            });
+        });
+    </script>
 {% endblock %}

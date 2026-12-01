@@ -572,6 +572,186 @@ body {
     font-weight: 500;
 }
 
+.cal-nav {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--bs-secondary-bg);
+    color: var(--bs-body-color);
+    text-decoration: none;
+    transition: background 0.1s ease;
+}
+
+.cal-nav:hover {
+    background: var(--bs-border-color);
+}
+
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    text-align: center;
+}
+
+.cal-weekday {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--bs-secondary-color);
+    padding-bottom: 4px;
+}
+
+.cal-day {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--bs-secondary-color);
+    font-size: 0.95rem;
+}
+
+button.cal-day {
+    cursor: pointer;
+    transition: filter 0.1s ease;
+}
+
+button.cal-day:hover {
+    filter: brightness(1.2);
+}
+
+.day-present {
+    background: color-mix(in srgb, var(--eutava-green) 15%, transparent);
+    color: var(--eutava-green);
+}
+
+.day-missed {
+    background: color-mix(in srgb, var(--eutava-red) 15%, transparent);
+    color: var(--eutava-red);
+}
+
+.day-partial {
+    background: color-mix(in srgb, var(--eutava-amber) 15%, transparent);
+    color: var(--eutava-amber);
+}
+
+.day-holiday {
+    background: var(--bs-secondary-bg);
+    color: var(--bs-body-color);
+}
+
+.day-noclass {
+    border: 1px dashed var(--bs-secondary-color);
+    text-decoration: line-through;
+}
+
+.day-future {
+    border-color: var(--bs-border-color);
+    color: var(--bs-body-color);
+}
+
+.day-pending {
+    border-color: var(--eutava-green);
+    color: var(--bs-body-color);
+}
+
+.cal-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+    font-size: 0.8rem;
+    color: var(--bs-secondary-color);
+}
+
+.cal-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cal-legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.day-out {
+    opacity: 0.35;
+}
+
+.day-modal {
+    background: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 16px;
+}
+
+.dm-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.dm-option {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+
+.btn-check:checked + .dm-option { /* atalho selecionado (mesmo truque do .day-pill) */
+    background: color-mix(in srgb, var(--eutava-green) 15%, transparent);
+    border-color: var(--eutava-green);
+    color: var(--eutava-green);
+}
+
+
+.dm-steppers {  /* caixa dos contadores */
+    background: var(--bs-secondary-bg);
+    border-radius: 12px;
+    padding: 4px 16px;
+}
+
+.dm-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+}
+
+.dm-row + .dm-row {
+    border-top: 1px solid var(--bs-border-color);   /* linha entre os dois */
+}
+
+.dm-stepper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dm-stepper button {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background: var(--bs-tertiary-bg);
+    color: var(--bs-body-color);
+}
+
+.dm-stepper input {
+    width: 36px;
+    text-align: center;
+    border: none;
+    background: transparent;
+    color: var(--bs-body-color);
+    font-weight: 600;
+}
 
 /* ========================================================= 
    Mobile
