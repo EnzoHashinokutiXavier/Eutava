@@ -83,8 +83,25 @@ def home():
         stats = course_stats(course, today, WARN_AT)  # {"used", "max", "status"}
         all_courses.append({"id": row[0], "name": course.name, "left": stats["max"] - stats["used"], **stats})
 
-        info = day_info(course, today, today)  # {"type", "schedules", "absences", ...}
-        if info["type"] not in ("none", "out"):  # "none" = sem aula hoje, "out" = fora do período da matéria
+        # descobre o que a matéria tem hoje: aula pendente, aula marcada, feriado, nada...
+        info = day_info(course, today, today)
+        tipo = info["type"]
+
+        # quantas aulas essa matéria tem no dia da semana de hoje (0 = nenhuma)
+        aulas_hoje = course.schedule.get(today.weekday(), 0)
+
+        # começa supondo que a matéria vai aparecer em "Today's classes"
+        mostrar = True
+
+        # "none" = sem aula hoje, "out" = fora do período da matéria
+        if tipo == "none" or tipo == "out":
+            mostrar = False
+
+        # o feriado vale para todas as matérias, então só mostra se a matéria teria aula hoje
+        if tipo == "holiday" and aulas_hoje == 0:
+            mostrar = False
+
+        if mostrar:
             today_courses.append({"id": row[0], "name": course.name, **info})
 
     # as que têm menos faltas sobrando aparecem primeiro
