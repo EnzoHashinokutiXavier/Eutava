@@ -155,8 +155,18 @@
         <!-- uso de ia: ordenar o resultado -->
         <!-- attendances é um dict {data: (aulas, faltas)}; dictsort ordena pela data e reverse deixa a mais recente em cima -->
         {% for day, (classes, absences) in course.attendances | dictsort(reverse=True) %}
-            {# mesma regra do day_info em attendance.py #}
-            {% if classes == 0 %}
+
+            <!-- Criar a variavel no namespace para poder ser acessivel mesmo quando loop terminar-->
+            {% set ns = namespace(holiday=none) %}
+            {% for start, end, desc in course.holidays %}
+                {% if start <= day and day <= end %}
+                    {% set ns.holiday = desc %}
+                {% endif %}
+            {% endfor %}
+
+            {% if ns.holiday %}
+                {% set s_color, s_label = 'info', 'Holiday' %}
+            {% elif classes == 0 %}
                 {% set s_color, s_label = 'secondary', 'No class' %}
             {% elif absences == 0 %}
                 {% set s_color, s_label = 'success', 'Present' %}
@@ -171,7 +181,9 @@
                     {{ day.strftime('%d/%m/%Y') }}
                     <span class="text-secondary">{{ day.strftime('%a') }}</span>
                 </span>
-                {% if classes %}
+                {% if ns.holiday %}
+                    <span class="text-secondary">{{ ns.holiday }}</span>
+                {% elif classes %}
                     <span class="text-secondary">{{ absences }}/{{ classes }} absence{{ 's' if absences != 1 }}</span>
                 {% endif %}
                 <span class="badge text-bg-{{ s_color }}">{{ s_label }}</span>
