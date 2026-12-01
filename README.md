@@ -2,17 +2,25 @@
 #### Video Demo:  <URL HERE>
 #### Description:
 
+---
 Name: Enzo Hashinokuti Xavier  
 Github: [EnzoHashinokutiXavier](https://github.com/EnzoHashinokutiXavier)  
 LinkedIn: [Enzo Hashinokuti Xavier](https://www.linkedin.com/in/enzo-hashinokuti-xavier-33a267365/)  
 edX Account: Enzo_HX  
 city: Dourados-MS (Brasil/Brazil)  
 
+<img src="https://avatars.githubusercontent.com/u/197978282?v=4" width="100" height="100" />
+
+---
 Name: Augusto Corrêa  
 Github: [Augustbr01](https://github.com/Augustbr01)  
 LinkedIn: [Augusto Corrêa](https://www.linkedin.com/in/augusto-corr%C3%AAa/)  
 edX Account: AugustoCorrea_  
 city: Dourados-MS (Brasil/Brazil)  
+
+<img src="https://avatars.githubusercontent.com/u/64938228?v=4" width="100" height="100" />
+
+
 
 ## Overview
 
@@ -172,8 +180,24 @@ Inicialmente planejamos cadastrar cada feriado ligado a uma matéria mas depois 
 ### Blueprints separados para holidays
 Ao mudar o planejamento para feriados ligados ao usuário criamos um blueprint dedicado aos holidays por não estarem ligados a cada matéria diretamente mas ao usuário
 
-  
-Assim, outro site não consegue enviar requisições em nome do usuário logado.
+### python-dotenv
+Um problema que encontramos com frequencia ao programar em equipe utilizando repositórios públicos é manter a funcionalidade e segurança das variáveis de ambiente sem que outras pessoas ao testar precisem alterar diretamente o ambiente do seu sistema. Com isso escolhemos usar a biblioteca dotenv para que o usuário só precise digitar em seu .env os dados para as variáveis de ambiente e o load_dotenv faz o resto do trabalho carregando no sistema operacional.
+
+### psycopg
+Durante a faculdade aprendemos na matéria Banco de Dados a utilizar PostgreSQL com DBeaver. Para este projeto pesquisamos como conectar o banco diretamente ao python e escolhemos utilizar a biblioteca psycopg.
+
+### argon2
+Em pesquisas sobre métodos de encriptar senhas no python ficamos na escolha entre bcrypt e Argon2id. Escolhendo Argon2 por ser mais recomendado e convencidos pelo argumento de "O Argon2id permite aumentar a memória para dificultar ataques de hardware sem aumentar proporcionalmente a latência do usuário final, algo impossível no bcrypt."
+
+### Flask-WTF
+Vendo a brecha de segurança contra requisições vindas de outros sites, pensando em colocar futuramente o site em produção, escolhemos utilizar o Flask-wtf para implementar o CSRF token, incluindo em todos os formulários. Assim o servidor verifica o token em cada requisição para garantir que a requisição veio do próprio site e não de um site externo.
+
+### email-validator
+Para garantir que ao cadastrar uma conta no site o usuário não digite outra coisa no lugar no email, utilizamos a biblioteca email-validator para validar sem precisarmos criar do zero um sistema de verificação de formato de email.
+
+### pytest
+Usamos pytest para criar os testes unitários para o projeto. Não foi seguido a lógica do TDD de criar testes antes do código, mas fizemos os testes para garantir que tudo mantém funcionando corretamente ao longo do crescimento do projeto.
+
 ## How to run
 
 ### Pré-requisitos
@@ -298,8 +322,8 @@ TODO
 
 ## AI usage
 
-Usamos IA como apoio para tirar dúvidas, revisar o código e procurar falhas. Os trechos em que ela ajudou estão marcados no código com o comentário `uso de ia`.
-
+Usamos IA como apoio para tirar dúvidas, revisar o código e procurar falhas. Os trechos em que ela ajudou estão marcados no código com o comentário `uso de ia`.  
+IAs utilizadas : Claude (extensão do vscode) para análises e recomendações; Gerador de mensagens de commit do VS Code (GitHub Copilot).
 ### Segurança
 
 - **CSRF** ([main.py](backend/app/main.py)): a IA apontou que um site malicioso poderia fazer requisições em nome do usuário logado (por exemplo, apagar matérias ou marcar faltas). Por isso usamos o token CSRF do Flask-WTF em todos os formulários.
@@ -332,7 +356,8 @@ Usamos IA como apoio para tirar dúvidas, revisar o código e procurar falhas. O
 
 ### Mensagens de commit
 
-- A maioria das mensagens de commit foi gerada pelo gerador de mensagens de commit do VS Code (GitHub Copilot), a partir das alterações de cada commit. A IA só escreveu o texto da mensagem, não o conteúdo dos commits.
+- A maioria das mensagens de commit foi gerada pelo gerador de mensagens de commit do VS Code (GitHub Copilot), a partir das alterações de cada commit. A IA só escreveu o texto da mensagem, não o conteúdo dos commits.  
+- Enzo - "Houve commits que eu pedi a ia exemplos de mensagem de commit para oq eu havia feito e escolhia aquilo que parecia explicar melhor para quem ler o historico de commits"
 
 ## References
 
