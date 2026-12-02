@@ -75,10 +75,13 @@ O projeto foi realizado como trabalho final do CS50x (Harvard) dos estudantes En
 
 ### Feriados e recessos
 
-- **Data**: seleciona os dias que serão afetados
+- **Data**: um feriado pode ser um período (início e fim, com a data final opcional).
 - **Descrição**: texto para lembrar depois o motivo de nao ter aula no dia.
-- **Matérias**: todas matérias do dia não é contam no registro de faltas.
-- **Unicidade**: não é possível cadastrar dois feriados que caiam no mesmo dia.
+- **Matérias**: todas matérias do dia não contam no registro de faltas.
+- **Controle**: O código não aceita um feriado cujo intervalo se sobreponha a um já cadastrado.
+- **Remover**: dá para remover os feriados criados.
+- **Manage Holidays**: botão na página da matéria.
+
 
 ### Status e acompanhamento
 
@@ -86,10 +89,13 @@ O projeto foi realizado como trabalho final do CS50x (Harvard) dos estudantes En
 - **Status da matéria**: "Safe", "Warning" ou "At risk"
 - **Listagem**: a página inicial lista todas as matérias em ordem crescente de sobra de dias de falta restantes.
 - **Página de detalhes da matéria**:
-  - barra de progresso das faltas.
+  - Barra de progresso das faltas.
   - grade semanal.
-  - aulas canceladas por feriados.
-  - histórico de presenças, da mais recente para a mais antiga.
+  - Calendário.
+  - **Histórico de presenças**: 
+    - Os dias marcados que caem em feriado aparecem com o selo "Holiday".
+    - As aulas canceladas mostram também o total perdido.
+  
 
 ## How attendance is calculated
 
