@@ -40,14 +40,20 @@ O projeto foi realizado como trabalho final do CS50x (Harvard) dos estudantes En
 
 - **Cadastro**: nome, email e senha. Com validação de email da biblioteca email-validator e verificação de tamanho da senha.
 - **Login e logout**: as senhas são guardadas com hash Argon2 para não ficar em texto puro no banco de dados.
-- **Troca de senha**: pede a senha atual e a confirmação da nova senha, não aceita uma senha nova igual à atual.
-- **Exclusão de conta**: pede a senha para confirmar. Ao excluir a conta, todas as matérias, presenças e feriados do usuário também são apagados automaticamente do banco de dados pelo cascade.
+- **Sessão**: a sessão dura dois dias, podendo ser alterado no código o tempo de duração
+- **Página de configurações**: 
+  - **Trocar nome**: usuário pode trocar o nome da conta a qualquer momento
+  - **Trocar email**: usuário informa novo email e confirma senha da conta para verificação de segurança
+  - **Troca de senha**: pede a senha atual e a confirmação da nova senha, não aceita uma senha nova igual à atual.
+  - **Exclusão de conta**: pede a senha para confirmar. Ao excluir a conta, todas as matérias, presenças e feriados do usuário também são apagados automaticamente do banco de dados pelo cascade.
 
 ### Matérias
 
-- **Informações**: cada matéria tem nome, limite de faltas e período marcado por data de início e de fim.
+- **Informações**: cada matéria tem nome, limite de faltas, presença padrão e período marcado por data de início e de fim.
+- **My courses**: /courses contém os cards com o status, os dias da semana com aula e a barra de faltas.
 - **Grade semanal**: usuário informa quantas aulas a matéria tem para cada dia da semana.
 - **Editar**: tem como editar as informações da matéria com um formulário que já abre preenchido com os dados atuais.
+  - **Excluir matéria**: na tela de edição é possível excluir matéria com confirmação, as grades e presenças são apagadas junto pelo cascade
 
 ### Marcação de presença
 
@@ -58,6 +64,14 @@ O projeto foi realizado como trabalho final do CS50x (Harvard) dos estudantes En
   - **No class**: não houve aula, o dia não conta.
 - **Desfazer**: tirar a marcação do dia e volta a seguir a presença padrão da matéria.
 - **Dias não marcados**: preenchidos automaticamente com a presença padrão da matéria.
+- **Feriados**: Na home, num dia de feriado, só aparecem as matérias que teriam aula naquele dia.
+- **Calendário mensal**: Com o calendário, dá para marcar qualquer dia do período, não só o de hoje. Dias futuros podem ser marcados como "No class" com antecedência.  
+  - **Visualização**: setas ‹ › para trocar de mês.  
+  - **Dia**: 
+    - **Atalhos**: opções Present / Absent / No class.  
+    - **Botões − / +**: ajustar quantia de aulas dadas e as faltas no dia.  
+    - **Previsão**: aviso "After saving: X of Y absences used".
+    - **Resetar**: botão "Reset to default".
 
 ### Feriados e recessos
 
