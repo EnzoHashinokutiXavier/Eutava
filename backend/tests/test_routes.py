@@ -1,0 +1,1 @@
+# list_courses, new_course (GET/POST, dados válidos e inválidos), course_detail, edit_course, remove_course, mark_attendance. Verificar também que um usuário não acessa a matéria de outro

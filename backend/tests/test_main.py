@@ -1,0 +1,1 @@
+# login, register (e-mail inválido, usuário duplicado), logout, home, settings, change_password, change_name, change_email, delete_account, o handler de erro do banco (handle_db_error) e o de CSRF (handle_csrf_error)

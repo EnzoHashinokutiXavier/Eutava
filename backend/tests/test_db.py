@@ -1,0 +1,1 @@
+# get_connection abre uma conexão; init_db pode rodar duas vezes sem erro
