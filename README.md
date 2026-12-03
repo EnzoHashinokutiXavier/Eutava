@@ -139,7 +139,7 @@ Faltas restantes = limite - faltas usadas.
 | Warning | faltas usadas >= 75% do limite |
 | Safe | abaixo de 75% do limite |
 
-Os 75% ficam na constante `WARN_AT` em [routes.py](backend/app/routes.py).
+Os 75% ficam na constante `WARN_AT` podendo ser alterada diretamente no código.
 
 ## Tech stack
 
@@ -399,6 +399,8 @@ IAs utilizadas : Claude (extensão do vscode) para análises e recomendações; 
 - **Configurações**: a IA ajudou na lógica de pegar as iniciais do nome para o avatar e na estrutura do modal do Bootstrap que confirma a exclusão da conta.
 
 ### Testes
+
+- Enzo - "O meu maior uso de ia foi no desenvolvimento dos testes por não estar familiarizado e precisar que os testes sejam corretos para não dar falsos positivos que fariam acreditar que o código continua funcionando corretamente quando há uma falha na lógica de verificação."
 
 - **Estrutura dos testes**: pedimos análises e recomendações a ia para seguir as boas práticas na organização dos testes.
 - **Testes unitários**: usamos a IA para aprender a escrever testes unitários e organizá-los melhor.
