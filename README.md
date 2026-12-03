@@ -406,14 +406,14 @@ IAs utilizadas : Claude (extensão do vscode) para análises e recomendações; 
 
 ### Mensagens de commit
 
-- A maioria das mensagens de commit foi gerada pelo gerador de mensagens de commit do VS Code (GitHub Copilot), a partir das alterações de cada commit. 
-- Enzo - "Houve commits que eu pedi a ia exemplos de mensagem de commit para oq eu havia feito e escolhia aquilo que parecia explicar melhor para quem ler o historico de commits"
-- Apesar das mensagens de commit serem geradas por IA, buscamos manter a nossa essência do trabalho no conteúdo das alterações realizadas nos commits
+- **Gerador de commit**: A maioria das mensagens de commit foi gerada pelo gerador de mensagens de commit do VS Code (GitHub Copilot), a partir das alterações de cada commit. 
+- Enzo - "Houve commits que eu pedi a ia exemplos de mensagem de commit para oq eu havia feito e escolhia aquilo que parecia explicar melhor para quem ler o historico de commits".
+- **Conformidade**: Apesar das mensagens de commit serem geradas por IA, focamos manter a nossa essência do trabalho no conteúdo das alterações realizadas nos commits, buscando seguir as regras sobre o uso de IA no projeto final do CS50.
 
 ### Documentação
 
-- A ia foi utilizada para revisar o conteúdo do readme, identificando erros, partes faltando e dar sugestões de mudanças e ideias do que adicionar na documentação.
-- Teve textos gerados por ia colados temporariamente para estruturar a documentação que já foram substituidos por conteúdo autoral.
+- **Revisões**: A ia foi utilizada para revisar o conteúdo do readme, identificando erros, partes faltando e dar sugestões de mudanças e ideias do que adicionar na documentação.
+- **Textos provisórios**: Teve textos gerados por ia colados temporariamente para estruturar a documentação que já foram substituidos por conteúdo autoral.
 
 ## References
 
@@ -428,6 +428,6 @@ https://www.youtube.com/watch?v=EgpLj86ZHFQ
 email validator:  
 https://pypi.org/project/email-validator/  
 markdown:  
-https://docs.github.com/pt/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
+https://docs.github.com/pt/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax  
 BCrypt vs Argon2id vs SHA-256:
 https://toolboxdevdesign.com.br/artigos/bcrypt-argon2-sha256-comparativo
