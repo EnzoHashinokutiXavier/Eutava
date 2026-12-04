@@ -177,7 +177,63 @@ Os 75% ficam na constante `WARN_AT` podendo ser alterada diretamente no código.
 
 ## Project structure / Files
 
-TODO
+```
+Eutava/
+├── .env.example               # Modelo do arquivo .env
+├── requirements.txt           # Lista de pacotes necessarios para rodar o projeto
+├── README.md                  # Documentação do Projeto
+├── backend/                    
+│   ├── pytest.ini             # Configuração do pytest
+│   ├── app/
+│   │   ├── main.py            # Criação do App Flask, login, cadastro, conta, home e tratamento de erros
+│   │   ├── routes.py          # Rotas de matérias e marcação de presenças.
+│   │   ├── holidays.py        # Rotas destinadas ao controle de feriados
+│   │   ├── attendance.py      # Lógica de Regras e calculos das faltas e do status
+│   │   ├── models.py          # Funções com consultas SQL ao banco de dados
+│   │   ├── db.py              # Conexão com o PostgreSQL e criação das tabelas
+│   │   ├── schema.sql         # Estrutura das tabelas do banco de dados
+│   │   ├── security.py        # Configuração de Hash e verificação das senhas Argon2
+│   │   └── decorators.py      # Decorator para bloqueio dos usuários não logados
+│   ├── config/
+│   └── tests/
+│       ├── conftest.py        # Fixtures e helpers compartilhados entre os testes
+│       ├── test_attendance.py # Testes do cálculo de faltas e do status
+│       ├── test_db.py         # Testes da conexão e criação das tabelas
+│       ├── test_decorators.py # Testes do decorator de login
+│       ├── test_holidays.py   # Testes das rotas de feriados
+│       ├── test_main.py       # Testes de login, cadastro, conta e tratamento de erros
+│       ├── test_models.py     # Testes das consultas SQL ao banco de dados
+│       ├── test_routes.py     # Testes das rotas de matérias e presenças
+│       └── test_security.py   # Testes do hash e verificação das senhas
+└── frontend/
+    ├── static/
+    │   ├── css/style.css      # Configuração dos estilos do conteúdo
+    │   └── js/script.js       # Camada de comportamento (Alternância entre modo claro e escuro)
+    └── templates/
+        ├── base.html          # Esqueleto HTML com head, bootstrap e tema
+        ├── layout.html        # Base das páginas logadas, com sidebar e avisos
+        ├── components/
+        │   ├── sidebar.html   # Barra lateral de navegação
+        │   └── flash.html     # Modulo de Mensagens de Aviso (flash)
+        ├── login.html         # Login com email e senha
+        ├── register.html      # Template de Registro de usuário
+        ├── index.html         # Pagina inicial com as aulas do dia
+        ├── courses.html       # Pagina Courses exibindo as matérias do usuário
+        ├── new_course.html    # Criação de matéria
+        ├── edit_course.html   # Template de edição dos dados da matéria
+        ├── course_detail.html # Pagina de detalhes da matéria selecionada pelo usuário
+        ├── holidays.html      # Pagina de Feriados cadastrados pelo usuário
+        └── settings.html      # Configurações da Conta do usuário
+```
+
+- **Raiz do projeto**: Fica a configuração para rodar o projeto: o `requirements.txt` com as dependências e o `.env.example`, modelo do `.env` onde cada pessoa coloca o endereço do banco e a chave secreta.
+- **`backend/`**: Todo o código Python do servidor. Os comandos `flask` e `pytest` são rodados de dentro desta pasta.
+- **`backend/app/`**: O núcleo da aplicação. O `main.py` cria o app Flask e registra os blueprints de matérias (`routes.py`) e de feriados (`holidays.py`). O acesso ao banco fica separado da lógica: `models.py` e `db.py` só leem e gravam no PostgreSQL, enquanto `attendance.py` só faz o cálculo das faltas, sem depender do banco.
+- **`backend/tests/`**: Os testes unitários com pytest, um arquivo para cada arquivo de `app/`. O `conftest.py` guarda os dados e funções usados por vários testes.
+- **`frontend/`**: Tudo o que o navegador recebe. O Flask é configurado no `main.py` para buscar os templates e os arquivos estáticos nesta pasta.
+- **`frontend/static/`**: Arquivos enviados como estão, sem passar pelo Jinja: o CSS personalizado e o JavaScript.
+- **`frontend/templates/`**: As páginas HTML montadas pelo Jinja. O `base.html` é o esqueleto de todas as páginas. O `layout.html` herda dele e adiciona a sidebar e os avisos, e é usado por todas as páginas de quem está logado. As telas de login e cadastro herdam direto do `base.html`, porque não têm sidebar.
+- **`frontend/templates/components/`**: Pedaços de HTML reaproveitados em várias páginas com `include`: a barra lateral e as mensagens de aviso.
 
 ## Design decisions
 
