@@ -487,5 +487,5 @@ email validator:
 https://pypi.org/project/email-validator/  
 markdown:  
 https://docs.github.com/pt/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax  
-BCrypt vs Argon2id vs SHA-256:
+BCrypt vs Argon2id vs SHA-256:  
 https://toolboxdevdesign.com.br/artigos/bcrypt-argon2-sha256-comparativo
