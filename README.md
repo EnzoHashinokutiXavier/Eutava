@@ -475,17 +475,17 @@ IAs utilizadas : Claude (extensão do vscode) para análises e recomendações; 
 
 ## References
 
-flask + jinja:   
+Flask + Jinja:   
 https://www.youtube.com/watch?v=gnkkLc8IAMI  
-flask sessions:  
+Flask sessions:  
 https://www.youtube.com/watch?v=iIhAfX4iek0&list=PLzMcBGfZo4-n4vJJybUVV3Un_NFS5EOgX&index=5  
-responsive navbar bootstrap5:  
+Responsive navbar Bootstrap5:  
 https://www.youtube.com/watch?v=h5apE3E72wY&list=PLj0z0WBaTiH7jOjO7C0w2lSeuuisoiSR9  
-pytest:  
+Pytest:  
 https://www.youtube.com/watch?v=EgpLj86ZHFQ  
-email validator:  
+Email validator:  
 https://pypi.org/project/email-validator/  
-markdown:  
+Markdown:  
 https://docs.github.com/pt/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax  
-BCrypt vs Argon2id vs SHA-256:
+BCrypt vs Argon2id vs SHA-256:  
 https://toolboxdevdesign.com.br/artigos/bcrypt-argon2-sha256-comparativo

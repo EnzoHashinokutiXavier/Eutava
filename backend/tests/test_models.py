@@ -16,9 +16,6 @@ TEST_OTHER_EMAIL = "test_other_email"
 # email usado no teste de troca de email
 TEST_NEW_EMAIL = "test_new_email"
 
-# todos os emails criados pelos testes, para a limpeza remover todos
-TEST_EMAILS = [TEST_EMAIL, TEST_OTHER_EMAIL, TEST_NEW_EMAIL]
-
 # materia para teste
 TEST_COURSE_NAME = "test_course"
 TEST_ABSENCE_LIMIT = 10
@@ -37,27 +34,7 @@ TEST_HOLIDAY_DESC = "test_holiday"
 # uso de ia : aprender a implementar corretamente os testes unitários para as funções do módulo models, garantindo que todas as funcionalidades sejam testadas corretamente e que os resultados esperados sejam validados. dicas para melhorar a organização dos testes. 
 # uso de ia : em uma busca de origem de falha em teste foi recomendado deixar as informações das variáveis no início do código para serem acessadas por todos os testes e podendo alterar facilmente os valores e não interligando os testes.
 
-# remove os usuarios de teste caso tenham sobrado de uma execucao anterior
-def cleanup():
-    # percorre cada email usado nos testes
-    for email in TEST_EMAILS:
-        user = get_user(email)
-        # se existir um usuario com esse email, remove ele do banco
-        if user is not None:
-            delete_user(user[0])
-
-# cria o usuario de teste antes de cada teste e remove depois, para os testes nao dependerem da ordem
-@pytest.fixture  # fixture fornece um valor para os testes que precisam de um usuario criado
-def user_id(): # passa id para os testes que precisam de um usuario criado
-    cleanup() #limpa antes de criar o usuario de teste
-    uid = create_user(TEST_NAME, TEST_EMAIL, TEST_HASH) # uid armazena o id do usuario criado
-    yield uid # passa o id do usuario criado para os testes
-    cleanup() # limpa depois de cada teste
-
-# cria uma materia para o usuario de teste, removida junto com o usuario ON DELETE CASCADE
-@pytest.fixture
-def course_id(user_id):
-    return create_course(user_id, TEST_COURSE_NAME, TEST_ABSENCE_LIMIT, TEST_DEFAULT_PRESENCE, TEST_START_DATE, TEST_END_DATE, TEST_SCHEDULE)
+# as fixtures user_id e course_id (e a limpeza do banco) ficam no conftest.py, compartilhadas com os outros arquivos de teste
 
 # cria um segundo usuario, depende de user_id para usar a mesma limpeza
 @pytest.fixture
