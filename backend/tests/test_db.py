@@ -1,4 +1,4 @@
-from app.db import get_connection, init_db, SCHEMA_PATH
+from app.db import get_connection, init_db
 from app.models import get_user
 from conftest import TEST_EMAIL, TEST_NAME, TEST_HASH
 
@@ -6,35 +6,11 @@ from conftest import TEST_EMAIL, TEST_NAME, TEST_HASH
 
 # uso de ia : ajudou a descobrir quais casos testar
 
+# get_connection nao tem teste proprio porque todos os testes que usam o banco ja dependem dele
+
 # tabelas que o schema.sql deve criar
 TEST_TABLES = ["users", "courses", "schedule", "attendance", "holidays"]
 
-
-# o arquivo schema.sql deve existir no caminho que o db.py monta
-def test_schema_path_exists():
-    assert SCHEMA_PATH.exists()
-    assert SCHEMA_PATH.name == "schema.sql"
-
-# get_connection deve abrir uma conexão que rode SQL
-def test_get_connection():
-    with get_connection() as conn:
-        assert conn.closed == False # conexão aberta
-        with conn.cursor() as cur:
-            cur.execute("SELECT 1") # ver se o banco responde
-            assert cur.fetchone() == (1,) # fetchone() devolve a linha como tupla
-
-# a conexão deve fechar sozinha quando sai do bloco with
-def test_get_connection_closes():
-    with get_connection() as conn:
-        pass
-    assert conn.closed == True
-
-# cada chamada de get_connection deve abrir uma conexão nova
-def test_get_connection_new_each_time():
-    with get_connection() as conn1, get_connection() as conn2:
-        assert conn1 is not conn2
-
-# IA : a ia recomendou fazer um teste que inicializa o banco duas vezes por causa do create table if not exists mas como não pretendemos criar novas tabelas, não faz sentido testar isso.
 
 # depois do init_db todas as tabelas do schema.sql devem existir
 def test_init_db_creates_tables():

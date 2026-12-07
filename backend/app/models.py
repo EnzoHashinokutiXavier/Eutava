@@ -11,6 +11,11 @@ from app.attendance import Course
 # UniqueViolation é uma exceção lançada quando uma operação viola a restrição de unicidade do banco de dados
 # CheckViolation é uma exceção lançada quando uma operação viola a restrição de verificação do banco de dados
 
+# get_course e get_courses devolvem cada materia como uma tupla nesta ordem:
+# (course_id, name, absence_limit, default_presence, start_date, end_date)
+#  posicao 0   1     2              3                 4           5
+
+
 # uso de ia : identificar funções não implementadas que poderiam ser necessárias para o funcionamento do sistema, encontrar falhas na lógica das funções e sugerir melhorias 
 
 # verificar se usuário existe  
