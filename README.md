@@ -419,7 +419,22 @@ problemas que tivemos durante o desenvolvimento
 
 ## Testing 
 
-TODO
+`! [Antes de rodar os testes, diga os passos de 1 a 6 de "How to run"]`
+
+- Os testes devem ser rodados na pasta `backend`.
+- Os testes não apagam seus dados no banco, eles criam usuários e dados que são deletados no fim dos testes.
+
+### How to test
+
+Se não estiver na pasta backend cole no terminal: 
+```bash
+cd backend
+```
+
+Para rodar os testes cole:
+```bash
+pytest
+```
 
 ## AI usage
 
@@ -439,12 +454,12 @@ IAs utilizadas : Claude (extensão do vscode) para análises e recomendações; 
 - **Funções do banco**: a IA indicou funções necessárias para o desenvolvimento do nosso projeto que ainda não tinham sido feitas, também encontrou falhas de lógica e sugeriu melhorias na lógica de funcionamento das funções já feitas.
 - **Rotas**: a IA encontrou uma inconsistência que já foi corrigida.
 - **Rotas da conta**: a análise do código feita pela IA identificou problemas que levaram às decisões das rotas de Settings. 
-- **Validação do mês do calendário**: ao perguntarmos sobre como verificar se o usuário não tentou causar um erro alterando a URL propositalmente, a IA recomendou criar uma data `date(ano, mês, 1)` para testar se o mês vindo da URL é válido.
+- **Validação do mês do calendário**: ao perguntarmos sobre como verificar se o usuário não tentou causar um erro alterando a URL propositalmente, a IA recomendou criar uma data "date(ano, mês, 1)" para testar se o mês vindo da URL é válido.
 
 ### Organização do código
 
-- **Decorator `login_required`**: ao pedir análise do código a IA recomendou um decorator para unificar a lógica em um só lugar para evitar repetição desnecessária de código. Ela também indicou usar o `@wraps`, para mantém o nome original das rotas e evita conflitos no url_for.
-- **Datas do formulário**: a IA indicou o `date.fromisoformat` para converter as datas do formulário em objetos `date`.
+- **Decorator login_required**: ao pedir análise do código a IA recomendou um decorator para unificar a lógica em um só lugar para evitar repetição desnecessária de código. Ela também indicou usar o `@wraps`, para mantém o nome original das rotas e evita conflitos no url_for.
+- **Datas do formulário**: a IA indicou o `date.fromisoformat` para converter as datas do formulário em objetos date.
 - **Montagem de um dicionário**: um trecho foi adaptado de um exemplo dado pela IA.
 
 ### Frontend
@@ -456,22 +471,29 @@ IAs utilizadas : Claude (extensão do vscode) para análises e recomendações; 
 
 ### Testes
 
-- Enzo - "O meu maior uso de ia foi no desenvolvimento dos testes por não estar familiarizado e precisar que os testes sejam corretos para não dar falsos positivos que fariam acreditar que o código continua funcionando corretamente quando há uma falha na lógica de verificação."
+- Enzo - "O meu maior uso de ia foi no planejamento e desenvolvimento dos testes por não estar tão familiarizado e precisar que os testes sejam feitos corretamente para não dar resultados errados e falsos positivos que nos fariam acreditar que o código continua funcionando corretamente quando pode haver uma falha no código do projeto e na lógica de verificação dos testes. Para alguns testes tive que pedir para IA me mostrar como fazer e adaptei a minha maneira"
 
-- **Estrutura dos testes**: pedimos análises e recomendações a ia para seguir as boas práticas na organização dos testes.
-- **Testes unitários**: usamos a IA para aprender a escrever testes unitários e organizá-los melhor.
-- **Dados de teste compartilhados**: ao investigar um teste que falhava, a IA recomendou definir os dados no início do arquivo. Assim, todos os testes usam os mesmos valores, é fácil mudá-los e um teste não depende de outro.
+- **Planejamento**: utilizei ia para me ajudar a escolher os casos que faria teste para as funções
+- **Estrutura dos testes**: pedim análises e recomendações a ia para seguir as boas práticas na organização dos testes.
+- **Testes unitários**: usei a IA para aprender a escrever testes unitários e organizá-los melhor.
+- **Revisão**: quando terminava os testes pedia reviões do que estava certo e o que precisava ser alterado antes de realizar um commit.
+- **Revisão de testes desnecessários**: pedimos à IA uma análise dos arquivos de teste para encontrar testes repetidos ou sem utilidade.
+- **Dados de teste compartilhados**: ao investigar um teste que falhava, a IA recomendou definir os dados no início do arquivo. Assim, todos os testes usam os mesmos valores. Depois, com o conftest.py, esses dados passaram a ficar nele, compartilhados por todos os arquivos de teste.
+- **Criação de conftest**: a IA recomendou criar o conftest.py para juntar as fixtures e helpers usados em vários arquivos de teste
+- **Conflito de import**: os testes não rodavam porque o import app conflitava com a pasta app. A IA mostrou como renomear o import
+- **Constantes duplicadas**: a IA identificou que as constantes de test_models.py sobraram da criação do conftest.py e que, se um email mudasse em só um arquivo, a limpeza do banco deixaria usuários de teste sobrando.
 
 ### Mensagens de commit
 
 - **Gerador de commit**: A maioria das mensagens de commit foi gerada pelo gerador de mensagens de commit do VS Code (GitHub Copilot), a partir das alterações de cada commit. 
 - Enzo - "Houve commits que eu pedi a ia exemplos de mensagem de commit para oq eu havia feito e escolhia aquilo que parecia explicar melhor para quem ler o historico de commits".
-- **Conformidade**: Apesar das mensagens de commit serem geradas por IA, focamos manter a nossa essência do trabalho no conteúdo das alterações realizadas nos commits, buscando seguir as regras sobre o uso de IA no projeto final do CS50.
+- **Conformidade**: Apesar das mensagens de commit serem geradas por IA, focamos manter a nossa essência do trabalho no conteúdo das alterações realizadas em cada commit, buscando seguir as regras sobre o uso de IA do CS50.
 
 ### Documentação
 
 - **Revisões**: A ia foi utilizada para revisar o conteúdo do readme, identificando erros, partes faltando e dar sugestões de mudanças e ideias do que adicionar na documentação.
 - **Textos provisórios**: Teve textos gerados por ia colados temporariamente para estruturar a documentação que já foram substituidos por conteúdo autoral.
+- **Tradução**: A linguagem nativa dos desenvolvedores é o Português Brasileiro. Apesar de sabermos inglês, optamos por utilizar ia na tradução para o inglês da documentação e comentários, a fim de não cometer erros de tradução.
 
 ## References
 

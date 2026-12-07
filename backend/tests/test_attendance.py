@@ -1,4 +1,4 @@
-from app.attendance import Course, holiday_desc, day_info, course_stats, holiday_classes, parse_month, shift_month, format_month, month_grid
+from app.attendance import Course, day_info, course_stats, holiday_classes, parse_month, shift_month, month_grid
 from datetime import date
 
 # How to run tests:
@@ -20,16 +20,7 @@ def create_course(default_present=True):
     c.schedule = {0: 2, 2: 2}  # Monday and Wednesday have 2 classes
     return c
 
-def test_holiday_desc():
-    c = create_course()
-    c.holidays = [
-        (date(2026, 9, 1), date(2026, 9, 3), "Feriado"),
-        (date(2026, 10, 10), date(2026, 10, 12), "Outro Feriado"),
-    ]
-    assert holiday_desc(c, date(2026, 9, 1)) == "Feriado"
-    assert holiday_desc(c, date(2026, 9, 3)) == "Feriado"
-    assert holiday_desc(c, date(2026, 10, 11)) == "Outro Feriado"
-    assert holiday_desc(c, date(2026, 9, 4)) is None
+# holiday_desc nao tem teste proprio porque o test_day_info_holiday ja passa por ela
 
 def test_day_info_out_of_range():
     c = create_course()
@@ -123,10 +114,6 @@ def test_holiday_classes():
         {"day": date(2026, 10, 14), "desc": "Semana", "classes": 2},
     ]
 
-def test_holiday_classes_none():
-    c = create_course()
-    assert holiday_classes(c) == []
-
 
 def test_parse_month():
     today = date(2026, 11, 30)
@@ -142,10 +129,6 @@ def test_shift_month():
     assert shift_month(2026, 9, 1) == (2026, 10)
     assert shift_month(2026, 12, 1) == (2027, 1)
     assert shift_month(2026, 1, -1) == (2025, 12)
-
-def test_format_month():
-    assert format_month(2026, 9) == "2026-09"
-    assert format_month(2026, 12) == "2026-12"
 
 def test_month_grid():
     c = create_course()

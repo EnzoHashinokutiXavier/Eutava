@@ -1,6 +1,6 @@
 import pytest
 from datetime import date
-from app.models import create_user, get_user, delete_user, create_course
+from app.models import create_user, get_user, delete_user, create_course, add_holiday
 from app.main import app as flask_app  # "as flask_app" para não confundir com a pasta "app"
 
 # uso de ia : programa não estava rodando pelo conflito do import de app. a ia mostrou como mudar o nome de um import para evitar conflito com o nome da pasta "app".
@@ -16,11 +16,16 @@ from app.main import app as flask_app  # "as flask_app" para não confundir com 
 # o pytest verifica este arquivo antes de rodar os testes 
 # as fixtures neste arquivo podem ser usadas em qualquer teste sem precisar impotar
 
+# uso de ia : em uma revisão a IA identificou constantes repetidas em test_models.py, test_routes.py e test_holidays.py que sobraram da criação deste arquivo e as movemos para cá, para os testes e a limpeza do banco usarem sempre os mesmos valores
+
 
 # usuário para teste
 TEST_NAME = "test_user"
 TEST_EMAIL = "test_email"
 TEST_HASH = "test_hash"
+
+# segundo usuario, usado para testar regras entre usuarios diferentes
+TEST_OTHER_NAME = "test_other_user"
 
 # emails que outros testes também criam
 # remover todos na limpeza do banco
@@ -35,6 +40,11 @@ TEST_DEFAULT_PRESENCE = True
 TEST_START_DATE = date(2026, 2, 1)
 TEST_END_DATE = date(2026, 6, 30)
 TEST_SCHEDULE = {0: 2, 2: 1, 4: 3}  # segunda: 2 aulas, quarta: 1, sexta: 3
+
+# feriado para teste
+TEST_HOLIDAY_START = date(2026, 4, 20)
+TEST_HOLIDAY_END = date(2026, 4, 22)
+TEST_HOLIDAY_DESC = "test_holiday"
 
 
 
@@ -64,6 +74,12 @@ def user_id():
 @pytest.fixture
 def course_id(user_id):
     return create_course(user_id, TEST_COURSE_NAME, TEST_ABSENCE_LIMIT, TEST_DEFAULT_PRESENCE, TEST_START_DATE, TEST_END_DATE, TEST_SCHEDULE)
+
+# cria um feriado para o usuário de teste
+# removido junto com o usuário ON DELETE CASCADE
+@pytest.fixture
+def holiday_id(user_id):
+    return add_holiday(TEST_HOLIDAY_START, TEST_HOLIDAY_END, TEST_HOLIDAY_DESC, user_id)
 
 
 
