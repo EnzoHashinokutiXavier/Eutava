@@ -1,29 +1,6 @@
 # Eutava
 #### Video Demo:  <URL HERE>
 #### Description:
-
----
-Name: Enzo Hashinokuti Xavier  
-Github: [EnzoHashinokutiXavier](https://github.com/EnzoHashinokutiXavier)  
-LinkedIn: [Enzo Hashinokuti Xavier](https://www.linkedin.com/in/enzo-hashinokuti-xavier-33a267365/)  
-edX Account: Enzo_HX  
-city: Dourados-MS (Brasil/Brazil)  
-
-<img src="https://avatars.githubusercontent.com/u/197978282?v=4" width="100" height="100" />
-
----
-Name: Augusto Corrêa  
-Github: [Augustbr01](https://github.com/Augustbr01)  
-LinkedIn: [Augusto Corrêa](https://www.linkedin.com/in/augusto-corr%C3%AAa/)  
-edX Account: AugustoCorrea_  
-city: Dourados-MS (Brasil/Brazil)  
-
-<img src="https://avatars.githubusercontent.com/u/64938228?v=4" width="100" height="100" />
-
-
-
-## Overview
-
 O **Eutava** é um site feito para que estudantes tenham controle sobre suas quantias de faltas em seu ambiente acadêmico.   
 
 As faltas possuem extrema importancia na vida do estudante, pois se deixar passar o limite elas podem reprovar o aluno em uma metéria independentemente de seu desempenho nas atividades e provas.
@@ -38,6 +15,27 @@ O nome Eutava se origina de "eu tava", jeito informal de dizer "eu estava (prese
 A página inicial mostra as aulas de hoje permitindo o usuário marcar a presença com um clique, e a lista de matérias exibe cada uma com um status (Safe, Warning ou At risk), começando pelas que estão mais perto do limite. Assim, o aluno vê com prioridade quais matérias pedem mais atenção.
 
 **O projeto foi realizado como trabalho final do CS50x (Harvard) dos estudantes Enzo Hashinokuti e Augusto Correa. Servindo como uma oportunidade de estudo e experimentação de novas tecnologias, além de servir como um projeto para exibir em portfólio pelo trabalho em equipe realizado durante todo o desenvolvimento.**
+
+---
+
+<img src="https://avatars.githubusercontent.com/u/197978282?v=4" width="100" height="100" />
+
+Name: Enzo Hashinokuti Xavier  
+Github: [EnzoHashinokutiXavier](https://github.com/EnzoHashinokutiXavier)  
+LinkedIn: [Enzo Hashinokuti Xavier](https://www.linkedin.com/in/enzo-hashinokuti-xavier-33a267365/)  
+edX Account: Enzo_HX  
+city: Dourados-MS (Brasil/Brazil)  
+
+---
+
+<img src="https://avatars.githubusercontent.com/u/64938228?v=4" width="100" height="100" />
+
+Name: Augusto Corrêa  
+Github: [Augustbr01](https://github.com/Augustbr01)  
+LinkedIn: [Augusto Corrêa](https://www.linkedin.com/in/augusto-corr%C3%AAa/)  
+edX Account: AugustoCorrea_  
+city: Dourados-MS (Brasil/Brazil)  
+
 
 ## Features
 
