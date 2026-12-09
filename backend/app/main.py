@@ -26,6 +26,7 @@ TEMPLATES_DIR = BASE_DIR / "frontend" / "templates"
 # define o diretório de arquivos estáticos do frontend
 STATIC_DIR = BASE_DIR / "frontend" / "static"
 
+# inicializa o app Flask com os diretórios de templates e arquivos estáticos definidos acima
 app = Flask(__name__, template_folder=str(TEMPLATES_DIR), static_folder=str(STATIC_DIR))
 app.secret_key = SECRET_KEY
 app.permanent_session_lifetime = timedelta(days=2) # quanto tempo armazena sessão para nao precisar logar toda vez que fechar o browser
@@ -146,6 +147,7 @@ def login():
 
     return redirect(url_for("home"))
 
+# registro de usuário: GET mostra formulário, POST valida e cria usuário
 @app.route("/register", methods=["POST", "GET"])
 def register():
     if request.method == "GET":

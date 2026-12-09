@@ -254,23 +254,93 @@ Eutava/
 
 **Backend - arquivos python**
 
-- `__init__.py`: 
+- `__init__.py`: Não há código, mas precisa existir. Arquivo necessário para Python reconhecer diretório como pacote, para inicializar o app, importar flask, blueprints e registrar blueprints no app. também é usado para inicializar o banco de dados e criar as tabelas se não existirem.
 
 - `attendance.py`:
+  - class Course: definição da classe para os cursos 
+  - holiday_desc( ): retorna a descrição do feriado se o dia for feriado
+  - day_info( ): retorna informações sobre o dia
+  - course_stats( ): retorna estatísticas da matéria
+  - holiday_classes( ): retorna lista de dias com aulas canceladas
+  - parse_month( ): transforma texto da URL em ano e mês
+  - format_month( ): inverso de parse_month
+  - shift_month( ): passar mês exibido para o próximo ou anterior
+  - month_grid( ): monta o calendário de um mês
 
 - `db.py`:
+  - load_dotenv( ): carrega variáveis de ambiente do .env para o ambiente do sistema operacional
+  - get_connection( ): retorna conexão com o banco de dados
+  - init_db( ): inicializa o banco de dados com o esquema de schema.sql
 
 - `decorators.py`:
+  - login_required( ): decorator que redireciona se não estiver logado
 
 - `holidays.py`:
+  - Blueprint( ): feriados ganham blueprint separado por não serem ligados a uma matéria
+  - list_holidays( ): lista feriados e exibe formulário de cadastro
+  - show_form_error( ): exibe de novo feriados com mensagem de erro
+  - create_holiday( ): cadastra feriado
+  - remove_holiday( ): remove feriado
 
 - `main.py`:
+  - load_dotenv( ): carrega variáveis de ambiente do .env para o ambiente do sistema operacional
+  - Flask( ): inicializa app Flask
+  - .register_blueprint( ): registra rotas das matérias e holidays
+  - CSRFProtect( ): exige token válido em todo POST/PUT/PATCH/DELETE
+  - init_db_command( ): inicializa banco com init_db()
+  - handle_db_error( ): handler que re-renderiza pagina quando falha conexão com o banco
+  - handle_csrf_error( ): handler que com token invalido volta para o formulario
+  - home( ): carrega página inicial
+  - login( ): formulário para login em GET e envio em POST
+  - register( ): GET mostra formulario POST cria usuário
+  - change_password( ): valida e atualiza senha do usuário
+  - settings( ): mostra nome e email atuais e os formulários da conta
+  - change_name( ): valida e atualiza nome do usuário
+  - change_email( ): valida e atualiza email do usuário
+  - delete_account( ): confirma com a senha e apaga uauário
+  - logout( ): limpa sessão
 
 - `models.py`:
+  - user_exists( ): verificar se usuário existe 
+  - email_exists( ): verificar se email já está cadastrado
+  - create_user( ): criar usuário
+  - get_user( ): pegar id do usuário pelo email
+  - get_user_hash( ): pegar hash por id 
+  - update_user_hash( ): atualizar hash do usuário pelo id
+  - get_user_info( ): pegar nome e email pelo id
+  - update_user_name( ): atualizar nome do usuário pelo id
+  - update_user_email( ): atualizar email do usuário pelo id
+  - delete_user( ): deletar usuário pelo id
+  - create_course( ): cria materia no banco
+  - get_courses( ): lista as materias do usuario
+  - get_course( ): lista os dados de uma materia
+  - get_schedule( ): lista os dias da semana em que tem aula da materia
+  - set_attendance( ): registra/atualiza registro de presença em um dia
+  - get_attendances( ): captura um attendance atraves do course_id
+  - delete_attendance( ): deleta o attendance usando course_id e date
+  - add_holiday( ): cria e preenche novo holiday
+  - get_holidays( ): busca holiday por id do usuário
+  - delete_holiday( ): deleta holiday por id do usuário e id do holiday
+  - holiday_overlaps( ): verifica se data é coberta por feriado
+  - update_course( ): atualiza dados de curso
+  - delete_course( ): deleta curso pelo id do curso e do usuário
+  - update_schedule( ): deletando schedule antigo e inserindo o novo
+  - build_course( ): constroi e retorna objeto com dados do curso
 
 - `routes.py`:
+  - Blueprint( ): definição de blueprint para as páginas das matérias
+  - list_courses( ): listar matérias, com o status vindo de course_stats
+  - new_course( ): formulário para criar matéria
+  - course_detail( ): detalhe da matéria, com um calendário que usa day_info para cada dia
+  - edit_course( ): editar matéria já criada
+  - remove_course( ): remove a matéria e os attendance caem junto pelo DELETE CASCADE
+  - back( ): função auxiliar que define para aonde voltar depois de salvar presença
+  - mark_attendance( ): marcar presença ou falta num dia
 
 - `security.py`:
+  - PasswordHasher( ): classe da biblioteca argon2 com métodos para gerar e verificar hashes de senha
+  - hash_password( ): gera o hash pra senha
+  - verify_password( ): verifica a senha se o hash bate
 
 
 **Frontend - jinja templates**

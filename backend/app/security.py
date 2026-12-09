@@ -3,6 +3,7 @@ from argon2.exceptions import VerificationError, InvalidHashError
 
 # argon2 é um algoritmo de hashing de senha que é resistente a ataques de força bruta e ataques de dicionário. 
 
+# PasswordHasher é uma classe da biblioteca argon2 que fornece métodos para gerar e verificar hashes de senha.
 ph = PasswordHasher()  # usa os valores padrão recomendados pela biblioteca (Argon2id)
 
 # Gera o hash pra senha
