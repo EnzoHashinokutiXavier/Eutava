@@ -1,5 +1,5 @@
 # Eutava
-#### Video Demo:  <URL HERE>
+#### Video Demo:  [Final Project Video - CS50x](https://www.youtube.com/watch?v=7M7oyE2nNZ0)
 #### Description:
 O **Eutava** é um site feito para que estudantes tenham controle sobre suas quantias de faltas em seu ambiente acadêmico.   
 
@@ -345,19 +345,24 @@ Eutava/
 
 **Frontend - jinja templates**
 
-- `base.html`:
+- `base.html`: Template base de onde partem as páginas da aplicação web, responsavel pela primeira camada de template que define a estrutura HTML, importa o framework bootstrap, os ícones, a fonte de texto, script de aplicação do tema salvo anteriormente e disponibiliza blocos para preenchidos pelos outros templates.
 
-- `course_detail.html`:
+- `course_detail.html`: Exibe os detalhes da matéria selecionada, com atalhos para editá-la e gerenciar os feriados. Mostra:
+  - o total de faltas em relação ao limite definido pelo usuário, com um marcador de nível de risco;
+  - os dias da semana com aula e a quantidade de aulas em cada um;
+  - as aulas canceladas por feriados cadastrados;
+  - um calendário interativo para marcar presenças e faltas em dias passados e futuros;
+  - o histórico de registros de presença da matéria.
 
-- `courses.html`:
+- `courses.html`: Exibe em cards as matérias cadastradas pelo usuário, mostrando de forma resumida o nivel de risco, a quantidade de faltas usadas e restantes e os dias da semana com aula. Cada card leva aos detalhes da matéria. Caso não houver nenhuma matéria cadastrada, exibe um botão que convida a cadastrar.
 
-- `edit_course.html`:
+- `edit_course.html`: Formulário preenchido com os dados atuais da matéria, onde o usuário pode alterar o nome, as datas de início e fim, os dias da semana com a quantidade de aulas, o limite de faltas e como contam os dias não registrados (presença ou falta). Também permite excluir a matéria, com uma confirmação antes, pois os registros de presença são apagados juntos.
 
-- `holidays.html`:
+- `holidays.html`: Reúne em seções diferentes o cadastro e a listagem dos feriados do usuário, que valem para todas as matérias. O usuário informa a descrição, a data de início e, opcionalmente, a de fim para o caso de um periodo de feriado ou recesso.  Não é possivel cadastrar feriados em dias que já tenham outro. 
 
-- `index.html`:
+- `index.html`: A pagina inicial com a data, uma saudação ao usuário e as aulas do dia, onde ele pode marcar presença, falta, falta parcial quando há mais de uma aula, ou que não houve aula, além de desfazer quando ele quiser. Ao lado um resumo de todas as matérias mostrando o nivel de risco e as faltas restantes.
 
-- `layout.html`:
+- `layout.html`: Segunda camada de template, que estende ao base.html e define a estrutura das páginas internas do app, como a barra lateral de navegação, a area de mensagens de aviso do flask e o bloco main_content, preenchido por cada página em seu template.
 
 ## Design decisions
 
