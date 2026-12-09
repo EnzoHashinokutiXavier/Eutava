@@ -240,6 +240,7 @@ Eutava/
         └── settings.html      # Configurações da Conta do usuário
 ```
 
+### Pastas
 - **Raiz do projeto**: Fica a configuração para rodar o projeto: o `requirements.txt` com as dependências e o `.env.example`, modelo do `.env` onde cada pessoa coloca o endereço do banco e a chave secreta.
 - **`backend/`**: Todo o código Python do servidor. Os comandos `flask` e `pytest` são rodados de dentro desta pasta.
 - **`backend/app/`**: O núcleo da aplicação. O `main.py` cria o app Flask e registra os blueprints de matérias (`routes.py`) e de feriados (`holidays.py`). O acesso ao banco fica separado da lógica: `models.py` e `db.py` só leem e gravam no PostgreSQL, enquanto `attendance.py` só faz o cálculo das faltas, sem depender do banco.
@@ -248,6 +249,45 @@ Eutava/
 - **`frontend/static/`**: Arquivos enviados como estão, sem passar pelo Jinja: o CSS personalizado e o JavaScript.
 - **`frontend/templates/`**: As páginas HTML montadas pelo Jinja. O `base.html` é o esqueleto de todas as páginas. O `layout.html` herda dele e adiciona a sidebar e os avisos, e é usado por todas as páginas de quem está logado. As telas de login e cadastro herdam direto do `base.html`, porque não têm sidebar.
 - **`frontend/templates/components/`**: Pedaços de HTML reaproveitados em várias páginas com `include`: a barra lateral e as mensagens de aviso.
+
+### Arquivos Principais
+
+**Backend - arquivos python**
+
+- `__init__.py`: 
+
+- `attendance.py`:
+
+- `db.py`:
+
+- `decorators.py`:
+
+- `holidays.py`:
+
+- `main.py`:
+
+- `models.py`:
+
+- `routes.py`:
+
+- `security.py`:
+
+
+**Frontend - jinja templates**
+
+- `base.html`:
+
+- `course_detail.html`:
+
+- `courses.html`:
+
+- `edit_course.html`:
+
+- `holidays.html`:
+
+- `index.html`:
+
+- `layout.html`:
 
 ## Design decisions
 
