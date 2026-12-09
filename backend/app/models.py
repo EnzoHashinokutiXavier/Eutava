@@ -149,7 +149,7 @@ def get_schedule(course_id):
             )
             return dict(cur.fetchall()) # dict cria dicionario a partir da lista de tuplas retornada pelo fetchall()
 
-# Presença: set_attendance(course_id, date, qtd_classes, absences) (com ON CONFLICT (course_id, date) DO UPDATE), get_attendances(course_id) e delete_attendance
+# registra ou atualiza o registro de presença/ausência de um aluno em uma data específica
 def set_attendance(course_id, date, qtd_classes, absences):
     try:
         with get_connection() as conn:
@@ -164,6 +164,10 @@ def set_attendance(course_id, date, qtd_classes, absences):
                 return cur.fetchone()[0]
     except CheckViolation:
         return None
+    # uso de ia : indicação do uso de ON CONFLICT, DO UPDATE e EXCLUDED para atualizar o registro existente em vez de criar um novo, garantindo que não haja duplicatas no banco de dados
+    # ON CONFLICT : quando tem conflito de chavbe única
+    # DO UPDATE : atualiza o registro existente
+    # EXCLUDED : referencia os valores que foram passados para o INSERT, mas que não foram inseridos por causa do conflito
 
 # Captura um attendance atraves do course_id e retorna as colunas (date, qtd_classes e absences)
 def get_attendances(course_id):
@@ -173,7 +177,10 @@ def get_attendances(course_id):
                 "SELECT date, qtd_classes, absences FROM attendance WHERE course_id = %s",
                 (course_id, )
             )
-            return {day: (qtd_classes, absences) for day, qtd_classes, absences in cur.fetchall()}
+            return {day: (qtd_classes, absences) for day, qtd_classes, absences in cur.fetchall()} 
+            # retorna day como chave e uma tupla (qtd_classes, absences) como valor, criando um dicionário {date: (qtd_classes, absences), ...}
+            # for day , qtd_classes, absences in cur.fetchall() percorre cada linha retornada pelo fetchall() e desempacota os valores em day, qtd_classes e absences
+            # uso de ia : trecho adaptado de exemplo de ia 
 
 # Deleta o attendance do banco usando o course_id e date
 def delete_attendance(course_id, date):
@@ -227,6 +234,7 @@ def holiday_overlaps(user_id, start_date, end_date):
                 "SELECT 1 FROM holidays WHERE user_id = %s AND start_date <= %s AND end_date >= %s",
                 (user_id, end_date, start_date)
             )
+            # start_date <= fim AND end_date >= início funciona por que se houver sobreposição, pelo menos um dos dias do intervalo do feriado existente estará dentro do intervalo do novo feriado
             found = cur.fetchone()  # uma linha se achou, None se não achou
             
     if found is None:

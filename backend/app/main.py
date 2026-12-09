@@ -37,6 +37,7 @@ csrf = CSRFProtect(app) # exige csrf_token válido em todo POST/PUT/PATCH/DELETE
 
 # uso de ia : a ia identificou brecha na segurança do site, que poderia permitir que um site malicioso fizesse requisições em nome do usuário logado, como deletar matérias ou marcar faltas. Para resolver isso, foi implementado o CSRF token, que é um token único gerado para cada sessão do usuário e incluído em todos os formulários. O servidor verifica esse token em cada requisição para garantir que a requisição veio do próprio site e não de um site externo.
 
+# Comando CLI para inicializar o banco de dados
 @app.cli.command("init-db")
 def init_db_command():
     init_db()
@@ -47,7 +48,8 @@ def init_db_command():
 # Handler global para falhas de conexão com o banco: re-renderiza a página da rota que falhou com status 503
 @app.errorhandler(OperationalError)
 def handle_db_error(error): 
-    app.logger.exception("Database error on %s", request.path)
+    # %s no app.logger.exception é substituído pelo request.path, que é a rota que causou o erro. Isso ajuda a identificar onde o erro ocorreu no log do servidor.
+    app.logger.exception("Database error on %s", request.path) # uso de ia : linha sugerida em recomendação de ia para logar o erro de banco de dados com detalhes para debug sem expor informações sensíveis
     flash("Internal server error", "error")
     # decisao : só login e register têm template próprio. As rotas da conta (settings, nome, email, senha, excluir) não entram aqui porque settings.html precisa de name e email, que o handler não tem
     templates = {"login": "login.html", "register": "register.html"}
@@ -56,6 +58,8 @@ def handle_db_error(error):
     if template is None: # rotas que não tem template definido retornam apenas status 503
         return "Service unavailable", 503
     return render_template(template), 503
+
+# Handler de erro do banco e do CSRF não possuem testes em test_main.py mas foi testado manualmente desligando o banco
 
 # Handler para token CSRF ausente/inválido/expirado: volta para o formulário com mensagem de erro, ou retorna 400 se não for rota de formulário
 @app.errorhandler(CSRFError)
@@ -81,7 +85,7 @@ def home():
         course = build_course(row, user_holidays)
 
         stats = course_stats(course, today, WARN_AT)  # {"used", "max", "status"}
-        all_courses.append({"id": row[0], "name": course.name, "left": stats["max"] - stats["used"], **stats})
+        all_courses.append({"id": row[0], "name": course.name, "left": stats["max"] - stats["used"], **stats}) # desempacota o dicionário stats dentro do dicionário da matéria, adicionando as chaves "used", "max" e "status"
 
         # descobre o que a matéria tem hoje: aula pendente, aula marcada, feriado, nada...
         info = day_info(course, today, today)
@@ -102,10 +106,11 @@ def home():
             mostrar = False
 
         if mostrar:
-            today_courses.append({"id": row[0], "name": course.name, **info})
+            today_courses.append({"id": row[0], "name": course.name, **info}) # desempacota o dicionário info dentro do dicionário da matéria, adicionando as chaves "type", "schedules", "absences" e possivelmente "desc" e "auto"
 
     # as que têm menos faltas sobrando aparecem primeiro
-    all_courses.sort(key=lambda c: c["left"])
+    all_courses.sort(key=lambda c: c["left"]) # lambda é uma função que recebe em c uma matéria e retorna c["left"], que é o número de faltas restantes. O sort ordena a lista de matérias pelo valor retornado de número de faltas restantes pela matéria
+    # uso de ia : trecho adaptado de exemplo de uso de como usar lambda para ordenar uma lista de dicionários em Python
 
     return render_template("index.html", user=session["user"], today=today, courses=today_courses, all_courses=all_courses)
 
@@ -133,6 +138,7 @@ def login():
 
     user_id, name, _ = user
 
+    # uso de ia : recomendação de limpar sessão antes de logar como proteção de "session fixation"
     session.clear()
     session.permanent = True
     session["user_id"] = user_id
@@ -160,7 +166,8 @@ def register():
         info = validate_email(email, check_deliverability=False) 
         # !!!! True faz uma consulta DNS a cada cadastro. Sem internet, ou se o DNS falhar, o cadastro de um email válido é recusado. Em desenvolvimento ou nos testes, vale usar False !!!!!!!!
 
-        email = info.email # o gmail não é verificado se é ativo, apenas se o formato é valido com dominio existente 
+        email = info.normalized # o gmail não é verificado se é ativo, apenas se o formato é valido com dominio existente 
+        # mudou de .email pra .noormalized porque .email está obsoleto e irá parar de funcionar em breve. .normalized retorna o mesmo valor que .email, mas é o método recomendado atualmente
     except EmailNotValidError:
         flash("Please enter a valid email address", "error")
         return render_template("register.html"), 400
@@ -305,7 +312,7 @@ def change_email():
 
     # decisao : mesma validação do register (lower + validate_email sem checar DNS), para o email salvo ter sempre o mesmo formato e o login continuar funcionando
     try:
-        email = validate_email(email, check_deliverability=False).email
+        email = validate_email(email, check_deliverability=False).normalized
     except EmailNotValidError:
         flash("Please enter a valid email address", "error")
         return redirect(url_for("settings"))

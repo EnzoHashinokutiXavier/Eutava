@@ -136,7 +136,8 @@ def test_month_grid():
     weeks = month_grid(c, 2026, 9, today)
 
     assert len(weeks) == 5                              # Set/2026 ocupa 5 semanas
-    assert all(len(w) == 7 for w in weeks)
+    for w in weeks: # verifica se cada semana tem 7 dias
+        assert len(w) == 7
     assert weeks[0][0]["date"] == date(2026, 8, 30)     # começa num domingo de agosto
     assert weeks[0][0]["in_month"] is False
 

@@ -3,14 +3,7 @@ from argon2.exceptions import VerificationError, InvalidHashError
 
 # argon2 é um algoritmo de hashing de senha que é resistente a ataques de força bruta e ataques de dicionário. 
 
-ph = PasswordHasher(
-    time_cost=3,
-    memory_cost=65536,
-    parallelism=4,
-    hash_len=32,
-    salt_len=16,
-    type=Type.ID
-)
+ph = PasswordHasher()  # usa os valores padrão recomendados pela biblioteca (Argon2id)
 
 # Gera o hash pra senha
 def hash_password(password):

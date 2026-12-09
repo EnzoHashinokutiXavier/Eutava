@@ -21,7 +21,7 @@ def list_courses():
     for row in get_courses(session["user_id"]):
         course = build_course(row, user_holidays)
         stats = course_stats(course, today, WARN_AT)  # {"used", "max", "status"}
-        courses.append({"id": row[0], "name": course.name, "schedule": course.schedule, **stats})
+        courses.append({"id": row[0], "name": course.name, "schedule": course.schedule, **stats}) # desempacota o dicionário stats dentro do dicionário da matéria, adicionando as chaves "used", "max" e "status"
     return render_template("courses.html", courses=courses)
 
 # GET/POST /courses/new: criar matéria (nome, limite de faltas, presença padrão, datas e os dias da semana com quantidade de aulas)

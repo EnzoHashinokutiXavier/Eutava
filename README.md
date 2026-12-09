@@ -299,6 +299,9 @@ Vendo a brecha de segurança contra requisições vindas de outros sites, pensan
 ### Verificar com email-validator
 Para garantir que ao cadastrar uma conta no site o usuário não digite outra coisa no lugar no email, utilizamos a biblioteca email-validator para validar sem precisarmos criar do zero um sistema de verificação de formato de email.
 
+### Troca de .email para .normalized
+Os autores da biblioteca avisaram que .email está deprecated e será removido em uma futura versão. Por isso mudamos aonde estava .email por .normalized que devolve o mesmo valor.
+
 ### Testes unitários com pytest
 Usamos pytest para criar os testes unitários para o projeto. Não foi seguido a lógica do TDD de criar testes antes do código, mas fizemos os testes para garantir que tudo mantém funcionando corretamente ao longo do crescimento do projeto.
 

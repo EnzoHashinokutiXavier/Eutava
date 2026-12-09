@@ -6,6 +6,8 @@ from app.models import add_holiday, get_holidays, delete_holiday, holiday_overla
 # decisao : feriados ganharam um blueprint próprio porque pertencem ao usuário, não a uma matéria
 bp = Blueprint("holidays", __name__, url_prefix="/holidays")
 
+# uso de ia: revisou o código e sugeriu melhorias, como a criação de uma função show_form_error para evitar repetição de código ao mostrar mensagens de erro no formulário de feriados.
+
 # GET /holidays: lista os feriados do usuário e mostra o formulário de cadastro
 @bp.route("/")
 @login_required

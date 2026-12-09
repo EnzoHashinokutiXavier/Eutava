@@ -1,6 +1,7 @@
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 import calendar
+
 @dataclass
 class Course:
     name: str
@@ -11,17 +12,22 @@ class Course:
     schedule: dict = field(default_factory=dict)
     attendances: dict = field(default_factory=dict)
     holidays: list = field(default_factory=list)
+    # uso de ia : foi recomendado usar default_factory para criar dicionarios e listas vazias em cada instância da classe para não compartilharem o mesmo dicionário
 
+# retorna a descrição do feriado se o dia for feriado, ou None se não for
 def holiday_desc(course, day):
-    for inicio, fim, desc in course.holidays:
+    for inicio, fim, desc in course.holidays: # cada feriado é uma tupla (inicio, fim, desc)
         if inicio <= day <= fim:
             return desc
     return None
 
+# retorna informações sobre o dia: se é aula, feriado, futuro, passado
 def day_info(course, day, today):
+    # se o dia está fora do período da matéria, retorna "out"
     if (day < course.start_date or day > course.end_date):
         return {"type": "out"}
 
+    # se o dia é feriado, retorna "holiday" com a descrição do feriado
     schedules_day = course.schedule.get(day.weekday(), 0)
     attendances_day = course.attendances.get(day)
     holiday_description = holiday_desc(course, day)
@@ -31,7 +37,8 @@ def day_info(course, day, today):
 
     if not schedules_day and not attendances_day:
         return {"type": "none"}
-    
+
+    # se o dia tem registro de presença/ausência, retorna o tipo de dia com base nos registros
     if (attendances_day):
         classes, absences = attendances_day
         if (classes == 0):
@@ -44,7 +51,8 @@ def day_info(course, day, today):
         else:
             t = "partial"
         return {"type": t, "schedules": classes, "absences": absences}
-    
+
+    # se o dia não tem registro, mas é um dia de aula, retorna pending se for hoje, future se for depois de hoje, e present ou missed se for antes de hoje dependendo do default_present da matéria
     if day > today:
         return {"type": "future", "schedules": schedules_day, "absences": 0}
     
@@ -55,11 +63,13 @@ def day_info(course, day, today):
         return {"type": "present", "schedules": schedules_day, "absences": 0, "auto": True}
     
     return {"type": "missed", "schedules": schedules_day, "absences": schedules_day, "auto": True}
-    
+
+# retorna estatísticas da matéria: quantas faltas foram usadas, qual o limite de faltas, e se está em risco, aviso ou seguro
 def course_stats(course, today, warn_at):
     used = 0
-    day = course.start_date
+    day = course.start_date # day recebe o primeiro dia da matéria
 
+    # percorre todos os dias da matéria e conta quantas faltas foram usadas, ignorando feriados e dias sem aula
     while day <= course.end_date:
         info = day_info(course, day, today)
         if info["type"] in ["present", "partial", "missed"]:

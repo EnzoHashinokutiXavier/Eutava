@@ -31,7 +31,9 @@ TEST_OTHER_NAME = "test_other_user"
 # remover todos na limpeza do banco
 TEST_OTHER_EMAIL = "test_other_email"
 TEST_NEW_EMAIL = "test_new_email"
-TEST_EMAILS = [TEST_EMAIL, TEST_OTHER_EMAIL, TEST_NEW_EMAIL]
+# email em formato valido, usado no register e no change_email
+TEST_VALID_EMAIL = "test_valid@example.com"
+TEST_EMAILS = [TEST_EMAIL, TEST_OTHER_EMAIL, TEST_NEW_EMAIL, TEST_VALID_EMAIL]
 
 # matéria para teste
 TEST_COURSE_NAME = "test_course"
@@ -91,8 +93,7 @@ def client():
 
     yield flask_app.test_client()  # entrega o client para o teste
 
-    # depois do teste desfaz alterações
-    # para que testes que precisem do CSRF ligado não sejam afetados
+    # volta a configuração padrão 
     flask_app.config["TESTING"] = False
     flask_app.config["WTF_CSRF_ENABLED"] = True
 

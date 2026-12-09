@@ -2,6 +2,8 @@ import pytest
 from flask import Flask
 from app.decorators import login_required
 
+# Cria um app Flask "falso" dentro da fixture com rotas declaradas dentro para testar login_required sozinho sem banco
+# As fixtures client e login deste arquivo têm o mesmo nome das do conftest.py, pytest usa as deste arquivo no lugar das outras
 
 # app Flask mínimo só para os testes, sem banco de dados
 @pytest.fixture
