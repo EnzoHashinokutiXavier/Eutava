@@ -1,5 +1,5 @@
 # Eutava
-#### Video Demo:  <URL HERE>
+#### Video Demo:  [Final Project Video - CS50x](https://www.youtube.com/watch?v=7M7oyE2nNZ0)
 #### Description:
 O **Eutava** é um site feito para que estudantes tenham controle sobre suas quantias de faltas em seu ambiente acadêmico.   
 
