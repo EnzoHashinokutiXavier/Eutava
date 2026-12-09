@@ -36,6 +36,8 @@ def course_form(name=TEST_COURSE_NAME, absence_limit=str(TEST_ABSENCE_LIMIT), st
     if classes is None:
         classes = {0: "2", 2: "1", 4: "3"}
 
+    # uso de ia : sugeriu passar None para classes no parametro e criar o dict dentro da funcao, para evitar que o dict seja compartilhado entre os testes e cause efeitos colaterais
+
     # campos que sempre vao no formulario
     form = {
         "name": name,
