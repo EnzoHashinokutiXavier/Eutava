@@ -41,11 +41,21 @@ A página inicial mostra as aulas de hoje permitindo o usuário marcar a presen�
 
 ## Features
 
+### Interface
+
+- **Sidebar**: barra lateral com links para Today, Courses, Holidays e Settings, além do botão "Add Course" para criar uma matéria.
+- **Cartão do usuário**: no rodapé da sidebar aparece o nome do usuário, um avatar com as iniciais do nome e o botão de logout.
+- **Modo claro e escuro**: botão na sidebar para alternar o tema. A escolha fica salva no localStorage do navegador e é aplicada no head antes da página aparecer para não piscar a tela.
+- **Mensagens de aviso**: depois de cada ação aparece uma mensagem flash de sucesso, erro ou informação.
+
 ### Conta
 
-- **Cadastro**: nome, email e senha. Com validação de email da biblioteca email-validator e verificação de tamanho da senha.
-- **Login e logout**: as senhas são guardadas com hash Argon2 para não ficar em texto puro no banco de dados.
+- **Cadastro**: nome, email e senha. Com validação de email da biblioteca email-validator e verificação de tamanho da senha (mínimo de 8 caracteres).
+- **Email**: é salvo em letras minúsculas e normalizado no cadastro e na troca de email.
+- **Login e logout**: as senhas são guardadas com hash Argon2. Se o usuário já estiver logado e abrir a página de login, volta para a página inicial com um aviso.
 - **Sessão**: a sessão dura dois dias, podendo ser alterado no código o tempo de duração
+- **Páginas protegidas**: só quem está logado acessa as páginas do site. Cada usuário só vê, edita e apaga as próprias matérias e feriados.
+- **Sessão inválida**: se a sessão apontar para uma conta que não existe mais (por exemplo, excluída enquanto o usuário continuava logado), ela é limpa e o usuário volta para o login.
 - **Página de configurações**: 
   - **Trocar nome**: usuário pode trocar o nome da conta a qualquer momento
   - **Trocar email**: usuário informa novo email e confirma senha da conta para verificação de segurança
@@ -55,8 +65,9 @@ A página inicial mostra as aulas de hoje permitindo o usuário marcar a presen�
 ### Matérias
 
 - **Informações**: cada matéria tem nome, limite de faltas, presença padrão e período marcado por data de início e de fim.
-- **My courses**: /courses contém os cards com o status, os dias da semana com aula e a barra de faltas.
+- **My courses**: /courses contém os cards com o status, os dias da semana com aula, a barra de faltas e quantas faltas sobram ("X left", "None left" ou "X over" quando o limite foi passado). Sem matérias cadastradas, aparece o botão "Create your first course".
 - **Grade semanal**: usuário informa quantas aulas a matéria tem para cada dia da semana.
+- **Validações**: o formulário exige o nome, não aceita limite de faltas negativo nem data final antes da inicial, precisa de pelo menos um dia da semana com aula e o número de aulas tem que ser positivo.
 - **Editar**: tem como editar as informações da matéria com um formulário que já abre preenchido com os dados atuais.
   - **Excluir matéria**: na tela de edição é possível excluir matéria com confirmação, as grades e presenças são apagadas junto pelo cascade
 
@@ -64,28 +75,32 @@ A página inicial mostra as aulas de hoje permitindo o usuário marcar a presen�
 
 - **Página inicial**: mostra as aulas do dia. Cada matéria tem as opções:
   - **Present**: presente em todas as aulas;
-  - **Partial**: escolhe quantas aulas faltou;
+  - **Partial**: escolhe quantas aulas faltou (só aparece quando a matéria tem 2 aulas ou mais no dia);
   - **Missed**: faltou em todas;
   - **No class**: não houve aula, o dia não conta.
 - **Desfazer**: tirar a marcação do dia e volta a seguir a presença padrão da matéria.
 - **Dias não marcados**: preenchidos automaticamente com a presença padrão da matéria.
+- **Período da matéria**: não é possível marcar presença em um dia fora das datas de início e fim da matéria.
 - **Feriados**: Na home, num dia de feriado, só aparecem as matérias que teriam aula naquele dia.
-- **Calendário mensal**: Com o calendário, dá para marcar qualquer dia do período, não só o de hoje. Dias futuros podem ser marcados como "No class" com antecedência.  
-  - **Visualização**: setas < > para trocar de mês.  
+- **Calendário mensal**: Com o calendário, dá para marcar qualquer dia do período.  
+  - **Visualização**: setas < > para trocar de mês. Cada dia tem uma cor de acordo com o tipo (presente, parcial, falta, sem aula, feriado...).  
+  - **Dias clicáveis**: dias de feriado, fora do período da matéria ou sem aula na grade não abrem o modal.
+  - **Dias futuros**: podem ser marcados como "No class" com antecedência.
   - **Dia**: 
+    - **Situação**: o modal mostra se o dia já foi marcado, se não foi marcado e está contando pela presença padrão ("Not logged — counted as present/absent"), se é hoje e ainda não foi marcado ou se é um dia futuro.
     - **Atalhos**: opções Present / Absent / No class.  
     - **Botões - / +**: ajustar quantia de aulas dadas e as faltas no dia.  
-    - **Previsão**: aviso "After saving: X of Y absences used".
-    - **Resetar**: botão "Reset to default".
+    - **Previsão**: aviso "After saving: X of Y absences used", que fica vermelho quando passa do limite.
+    - **Resetar**: botão "Reset to default", que só aparece quando o dia tem uma marcação salva.
 
 ### Feriados e recessos
 
-- **Data**: um feriado pode ser um período (início e fim, com a data final opcional).
+- **Página Holidays**: formulário de cadastro e lista dos feriados do usuário. Acessada pela sidebar ou pelo botão "Manage Holidays" na página da matéria.
+- **Data**: um feriado pode ser um período (início e fim, com a data final opcional). Sem data final, vale só para um dia. Na lista, um feriado de um dia mostra a data e o dia da semana, e um recesso mostra o intervalo e quantos dias dura.
 - **Descrição**: texto para lembrar depois o motivo de não ter aula no dia.
 - **Matérias**: todas matérias do dia não contam no registro de faltas.
 - **Controle**: O código não aceita um feriado cujo intervalo se sobreponha a um já cadastrado.
 - **Remover**: dá para remover os feriados criados.
-- **Manage Holidays**: botão na página da matéria.
 
 
 ### Status e acompanhamento
@@ -94,12 +109,13 @@ A página inicial mostra as aulas de hoje permitindo o usuário marcar a presen�
 - **Status da matéria**: "Safe", "Warning" ou "At risk"
 - **Listagem**: a página inicial lista todas as matérias em ordem crescente de sobra de dias de falta restantes.
 - **Página de detalhes da matéria**:
-  - Barra de progresso das faltas.
-  - grade semanal.
+  - Barra de progresso das faltas, com a mensagem "X absences left", "No absences left" ou "Limit exceeded by X".
+  - Grade semanal com o total de aulas por semana.
   - Calendário.
+  - **Aulas canceladas por feriados**: lista os dias de aula da matéria que caem em feriado, com o motivo, quantas aulas foram canceladas em cada dia e o total perdido.
   - **Histórico de presenças**: 
+    - Os dias marcados aparecem do mais recente para o mais antigo, com o selo Present, Partial, Missed ou No class.
     - Os dias marcados que caem em feriado aparecem com o selo "Holiday".
-    - As aulas canceladas mostram também o total perdido.
   
 
 ## How attendance is calculated
@@ -271,6 +287,7 @@ O usuário deve querer ajustar os dias anteriores da matéria que foram marcados
 
 ### Página de configurações
 Para não criar diversas páginas de configuração para cada informação da conta, os formulários da conta ficam todos em uma única página, por isso as rotas de cada ação só aceitam POST, e o GET é a rota settings.
+Se um dos formulários tiver erro, o site recarrega a página de configurações com a mensagem de erro. escolhido para o navegador não envia de novo o formulário com as senhas se apertar F5.
 
 ### Segurança na troca de email
 Decidimos exigir que o usuário digite a senha da conta na hora de trocar o email para não ter risco de outra pessoa acessar o navegador logado e mudar o gmail da conta sem permissão 
@@ -304,6 +321,69 @@ Os autores da biblioteca avisaram que .email está deprecated e será removido e
 
 ### Testes unitários com pytest
 Usamos pytest para criar os testes unitários para o projeto. Não foi seguido a lógica do TDD de criar testes antes do código, mas fizemos os testes para garantir que tudo mantém funcionando corretamente ao longo do crescimento do projeto.
+
+### Testes com o banco de verdade
+Escolhemos utilizar o mesmo banco de dados do site para os testes. Os testes não interferem no que já está no banco, apenas criam, alteram e deletam usuários de teste. Para não dar erro desligamos o token CSRF durante os testes e religamos ao concluir. Os avisos de erro do banco e do CSRF foram testados manualmente desligando o banco.
+
+### Presença padrão
+O maior problema que se tem ao registrar sua presença em uma planilha é esquecer de marcar se foi ou não em um dia. Por isso no projeto decidimos deixar uma predefinição para marcar automaticamente presença ou falta de acorodo com a preferencia do usuário.
+
+### Falta contada por aula, não por dia
+Inicialmente iriamos fazer o projeto para marcar as faltas por dia, mas percebemos que seria falho e marcamos por quantia de aula no dia, já que dependendo da faculdade tem dias com diferente quantias de aulas por matéria, além do aluno poder estar presente em uma aula e decidir faltar em outra. 
+
+### O dia de hoje não conta como falta
+Se o usuário não marcar se esteve presente no dia, o dia fica pendente e só no próximo dia muda para a marcação padrão para não ocorrer de antes mesmo de acontecer a aula no dia já ficar registrado como presença ou falta pelo preenchimento automático
+
+### Feriado vale mais que a marcação
+Havia um conflito de marcar falta em feriado quando o feriado éra registrado depois de marcar como falta. Para resolver isso optamos por feriado anular qualquer marcação do dia, pois em um feriado não se deve registrar faltas.
+
+### Faltas calculadas na hora
+O total de faltas não fica salvo no banco mas é calculado toda vez que a página abre, para que o número continua certo quando o aluno muda a grade, cadastra um feriado ou troca a presença padrão.
+
+### Cálculo separado do banco
+attendance.py só faz contas e não acessa o banco. Escolhemos assim para deixar o código mais organizado e permitir testar o cálculo das faltas sem precisar do PostgreSQL rodando.
+
+### SQL escrito à mão
+Escrevemos as consultas direto em SQL, como aprendemos no CS50 e na matéria de Banco de Dados, sem usar um ORM.
+
+### Regras no banco e no Python
+As regras importantes como "faltas não podem passar do número de aulas" são verificadas duas vezes. O Python verifica para mostrar a mensagem ao usuário e o banco verifica novamente para garantir que não salve nenhum dado errado.
+
+### Uma marcação por dia
+Para não dar conflito de duas marcações no mesmo dia, se tentar salvar novamente um registro só é atualizado o já existente.
+
+### Diferença entre "No class" e "Desfazer"
+"No class" é salvo como um dia com 0 aulas, então o dia não entra na conta. Enquanto "Desfazer" apaga a marcação do banco e o dia volta a seguir a presença padrão.
+
+### Editar a grade semanal
+Para não precisar comparar dia por dia o que mudou ao editar a grade, escolhemos só substituir a antiga pela nova ao editar.
+
+### Cada usuário só acessa os próprios dados
+Pela segurança, toda busca no banco filtra pelo usuário logado. Se alguém tentar abrir a matéria de outra pessoa mudando o número na URL, o site só responde "Course not found".
+
+### Mensagem de erro genérica no login
+Quando o login falha optamos por aparecer "Invalid email or password" sem dizer se o erro foi no email ou na senha. 
+
+### Email sempre em letras minúsculas
+O email é salvo em minúsculas no cadastro e na troca de email. Então digitar um email com CAPS daria no mesmo resultado que tudo minusculo.
+
+### O email não é conferido na internet
+O email-validator consegue consultar a internet para ver se o domínio do email existe. Escolhemos não implementar isso no momento pois, sem internet (testando localmente) ou se a consulta falhar (problema de terceiros e não do nosso projeto), um email válido seria recusado no cadastro.
+
+### Voltar para o mesmo mês do calendário
+Quando o aluno salva um dia pelo calendário, o site volta para o mesmo mês que ele estava vendo, para não ser redirecionado para inicio toda vez que alterasse o registro.
+
+### Marcar "No class" antes do dia
+Dias futuros podem ser clicados no calendário para marcar "No class" com antecedência, pensando em dias que professores avisam que não terá aula.
+
+### Limite de anos no calendário
+O mês na URL só aceita anos entre 1900 e 2100, porque anos muito distantes quebraram o calendário durante os testes. Sabemos que não é preciso essa extensão até 1900, só deixamos por estar dentro do que o sistema suporta.
+
+### Limitações conhecidas
+Pontos que aceitamos para o tamanho deste projeto, mas que mudariam se o site for para produção:
+- **Feriados no mesmo dia**: só o python tem uma camada de proteção contra salvar feriados no mesmo dia, o banco não. em caso improvável poderia registrar ao mesmo tempo dois feriados no mesmo dia, o que não deve impactar no funcionamento.
+- **Data de hoje**: o "hoje" vem do relógio do servidor. Se o servidor estiver em outro fuso horário, o dia pode virar num horário diferente do aluno. Optamos por manter assim pois mesmo se o dia do servidor virar antes do dispositivo do usuário, o usuário ainda pode alterar o registro feito automaticamente.
+- **Mudanças nas tabelas**: o comando `init-db` só cria as tabelas que ainda não existem, se uma tabela mudar é preciso recriar o banco. Deixamos assim porque não pretendemos alterar as tabelas do banco.
 
 ## How to run
 
@@ -422,7 +502,7 @@ problemas que tivemos durante o desenvolvimento
 
 ## Testing 
 
-`! [Antes de rodar os testes, diga os passos de 1 a 6 de "How to run"]`
+`! [Antes de rodar os testes, siga os passos de 1 a 6 de "How to run"]`
 
 - Os testes devem ser rodados na pasta `backend`.
 - Os testes não apagam seus dados no banco, eles criam usuários e dados que são deletados no fim dos testes.
@@ -449,6 +529,8 @@ IAs utilizadas : Claude (extensão do vscode) para análises e recomendações; 
 - **CSRF**: em uma verificação de segurança do planejamento do projeto, a IA alertou que um site malicioso poderia fazer requisições em nome do usuário logado. Por isso usamos o token CSRF do Flask-WTF em todos os formulários.
 - **Handlers globais de erro**: pedindo recomendações a IA sobre como tratar corretamente os erros, foi recomendado tratar em um só lugar os erros de conexão com o banco e os erros de CSRF, melhorando organização do código e evitando repetição desnecessária.
 - **Validação de email**: ao buscarmos uma maneira de verificar que os textos digitados no campo de email tivessem realmente o formato de email, a ia nos recomendou o uso de uma biblioteca do python. verificando o formato, mas não verifica se é um endereço de email real ou ativo.
+- **Limpar a sessão no login**: a IA recomendou limpar a sessão antes de logar, para proteger contra o ataque "session fixation".
+- **Registro de erros do banco**: a IA sugeriu a linha que salva os detalhes de um erro do banco no log do servidor, sem mostrar esses detalhes para o usuário.
 
 ### Revisão de lógica e correção de bugs
 
@@ -458,12 +540,16 @@ IAs utilizadas : Claude (extensão do vscode) para análises e recomendações; 
 - **Rotas**: a IA encontrou uma inconsistência que já foi corrigida.
 - **Rotas da conta**: a análise do código feita pela IA identificou problemas que levaram às decisões das rotas de Settings. 
 - **Validação do mês do calendário**: ao perguntarmos sobre como verificar se o usuário não tentou causar um erro alterando a URL propositalmente, a IA recomendou criar uma data "date(ano, mês, 1)" para testar se o mês vindo da URL é válido.
+- **Marcar o mesmo dia de novo**: a IA indicou o comando `ON CONFLICT` do SQL para atualizar a marcação que já existe, em vez de criar outra.
 
 ### Organização do código
 
 - **Decorator login_required**: ao pedir análise do código a IA recomendou um decorator para unificar a lógica em um só lugar para evitar repetição desnecessária de código. Ela também indicou usar o `@wraps`, para mantém o nome original das rotas e evita conflitos no url_for.
 - **Datas do formulário**: a IA indicou o `date.fromisoformat` para converter as datas do formulário em objetos date.
-- **Montagem de um dicionário**: um trecho foi adaptado de um exemplo dado pela IA.
+- **Montagem de dicionários**: dois trechos foram adaptados de exemplos dados pela IA sendo eles a grade semanal em routes.py e o dicionário de presenças em models.py.
+- **Listas e dicionários da matéria**: a IA recomendou o `default_factory` para que cada matéria tenha suas próprias listas e dicionários, sem dividir os mesmos com outras matérias.
+- **Ordenar as matérias**: o uso do `lambda` para ordenar as matérias pelas faltas restantes foi adaptado de um exemplo da IA.
+- **Erros no formulário de feriados**: a IA sugeriu criar a função `show_form_error` para não repetir o mesmo código em cada mensagem de erro.
 
 ### Frontend
 
@@ -485,6 +571,9 @@ IAs utilizadas : Claude (extensão do vscode) para análises e recomendações; 
 - **Criação de conftest**: a IA recomendou criar o conftest.py para juntar as fixtures e helpers usados em vários arquivos de teste
 - **Conflito de import**: os testes não rodavam porque o import app conflitava com a pasta app. A IA mostrou como renomear o import
 - **Constantes duplicadas**: a IA identificou que as constantes de test_models.py sobraram da criação do conftest.py e que, se um email mudasse em só um arquivo, a limpeza do banco deixaria usuários de teste sobrando.
+- **Teste das tabelas**: a IA sugeriu usar `information_schema.tables` para verificar se as tabelas foram criadas.
+- **Teste que passava por coincidência**: a IA percebeu que um teste de email em test_main.py só passava porque o valor da constante era igual ao texto esperado. Se a constante mudar o teste quebra.
+- **Dados que vazavam entre testes**: a IA sugeriu criar o dicionário dentro da função de teste, para um teste não alterar os dados de outro.
 
 ### Mensagens de commit
 
