@@ -254,23 +254,85 @@ Eutava/
 
 **Backend - arquivos python**
 
-- `__init__.py`: 
+- `__init__.py`: Não há código, mas precisa existir. Arquivo necessário para Python reconhecer diretório como pacote, para inicializar o app, importar flask, blueprints e registrar blueprints no app. também é usado para inicializar o banco de dados e criar as tabelas se não existirem.
 
 - `attendance.py`:
+  - class Course: definição da classe para os cursos 
+  - holiday_desc():
+  - day_info():
+  - course_stats():
+  - holiday_classes():
+  - parse_month():
+  - format_month():
+  - shift_month():
+  - month_grid():
 
 - `db.py`:
+  - get_connection():
+  - init_db():
 
 - `decorators.py`:
+  - login_required():
 
 - `holidays.py`:
+  - list_holidays():
+  - show_form_error():
+  - create_holiday():
+  - remove_holiday():
 
 - `main.py`:
+  - init_db_command():
+  - handle_db_error():
+  - handle_csrf_error():
+  - home():
+  - login():
+  - register():
+  - change_password():
+  - settings():
+  - change_name():
+  - change_email():
+  - delete_account():
+  - logout():
 
 - `models.py`:
+  - user_exists():
+  - email_exists():
+  - create_user():
+  - get_user():
+  - get_user_hash():
+  - update_user_hash():
+  - get_user_info():
+  - update_user_name():
+  - update_user_email():
+  - delete_user():
+  - create_course():
+  - get_courses():
+  - get_course():
+  - get_schedule():
+  - set_attendance():
+  - get_attendances():
+  - delete_attendance():
+  - add_holiday():
+  - get_holidays():
+  - delete_holiday():
+  - holiday_overlaps():
+  - update_course():
+  - delete_course():
+  - update_schedule():
+  - build_course():
 
 - `routes.py`:
+  - list_courses():
+  - new_course():
+  - course_detail():
+  - edit_course():
+  - remove_course():
+  - back():
+  - mark_attendance():
 
 - `security.py`:
+  - hash_password():
+  - verify_password():
 
 
 **Frontend - jinja templates**

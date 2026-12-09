@@ -1,2 +1,2 @@
-# arquivo necessário para Python reconhecer diretório como pacote. para inicializar o app, importar flask, blueprints e registrar blueprints no app
+# arquivo necessário para Python reconhecer diretório como pacote, para inicializar o app, importar flask, blueprints e registrar blueprints no app
 # também é usado para inicializar o banco de dados e criar as tabelas se não existirem
