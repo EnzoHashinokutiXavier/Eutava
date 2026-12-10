@@ -3,16 +3,16 @@
 #### Description:
 O **Eutava** é um site feito para que estudantes tenham controle sobre suas quantias de faltas em seu ambiente acadêmico.   
 
-As faltas possuem extrema importancia na vida do estudante, pois se deixar passar o limite elas podem reprovar o aluno em uma metéria independentemente de seu desempenho nas atividades e provas.
-Durante a faculdade, nós (Enzo e Augusto) percebemos que não poderíamos confiar no site da faculdade para conferir quantas faltas haviamos realizados em cada matéria do curso por depender de quando os professores lançavam no sistema as faltas.
+As faltas possuem extrema importância na vida do estudante, pois se deixar passar o limite elas podem reprovar o aluno em uma matéria independentemente de seu desempenho nas atividades e provas.
+Durante a faculdade, nós (Enzo e Augusto) percebemos que não poderíamos confiar no site da faculdade para conferir quantas faltas havíamos tido em cada matéria do curso por depender de quando os professores lançavam no sistema as faltas.
 Um método de tentar lidar com esse problema é o uso de planilhas para anotar os dias que esteve presente ou não nas aulas, porém isso exige que o aluno calcule o total de faltas, quantas aulas ainda pode faltar, além de ser grande a chance de em vários dias o aluno esquecer de anotar em sua planilha. Ou seja, é um caminho desgastante com grande chance de abandono.
 
-Sendo ambos estudantes de Engenharia de Software, nós decidimos que poderíamos construir uma solução a esse problema de fácil acesso com um site. Com os conhecimentos adiquiridos pelo CS50 trouxemos essa abordagem para construir nosso projeto final do curso, trabalhando em equipe para fortalecer nossas experiências e portifólios.
+Sendo ambos estudantes de Engenharia de Software, nós decidimos que poderíamos construir uma solução a esse problema de fácil acesso com um site. Com os conhecimentos adquiridos pelo CS50 trouxemos essa abordagem para construir nosso projeto final do curso, trabalhando em equipe para fortalecer nossas experiências e portfólios.
 O Eutava foi planejado para facilitar o controle do aluno sobre as faltas em suas matérias de seu curso. O aluno marca se prefere que em suas matérias seja marcado automaticamente em cada dia de aula como presença ou falta, podendo mudar o registro de cada dia a qualquer momento.
 O site também calcula para o aluno quantas faltas do limite ele já usou e quantas ele ainda tem disponível, para que ele possa planejar sua rotina com facilidade e não acabar excedendo o limite de faltas pela falta de controle.
  
 O nome Eutava se origina de "eu tava", jeito informal de dizer "eu estava (presente)" no português brasileiro.  
-A página inicial mostra as aulas de hoje permitindo o usuário marcar a presença com um clique, e a lista de matérias exibe cada uma com um status (Safe, Warning ou At risk), começando pelas que estão mais perto do limite. Assim, o aluno vê com prioridade quais matérias pedem mais atenção.
+A página inicial mostra as aulas de hoje, permitindo ao usuário marcar a presença com um clique, e ao lado um resumo de todas as matérias, cada uma com um status (Safe, Warning ou At risk), começando pelas que estão mais perto do limite. Assim, o aluno vê com prioridade quais matérias pedem mais atenção.
 
 **O projeto foi realizado como trabalho final do CS50x (Harvard) dos estudantes Enzo Hashinokuti e Augusto Correa. Servindo como uma oportunidade de estudo e experimentação de novas tecnologias, além de servir como um projeto para exibir em portfólio pelo trabalho em equipe realizado durante todo o desenvolvimento.**
 
@@ -24,7 +24,7 @@ Name: Enzo Hashinokuti Xavier
 Github: [EnzoHashinokutiXavier](https://github.com/EnzoHashinokutiXavier)  
 LinkedIn: [Enzo Hashinokuti Xavier](https://www.linkedin.com/in/enzo-hashinokuti-xavier-33a267365/)  
 edX Account: Enzo_HX  
-city: Dourados-MS (Brasil/Brazil)  
+City: Dourados-MS (Brasil/Brazil)  
 
 ---
 
@@ -34,7 +34,7 @@ Name: Augusto Corrêa
 Github: [Augustbr01](https://github.com/Augustbr01)  
 LinkedIn: [Augusto Corrêa](https://www.linkedin.com/in/augusto-corr%C3%AAa/)  
 edX Account: AugustoCorrea_  
-city: Dourados-MS (Brasil/Brazil)  
+City: Dourados-MS (Brasil/Brazil)  
 
 
 ## Features
@@ -51,7 +51,7 @@ city: Dourados-MS (Brasil/Brazil)
 - **Cadastro**: nome, email e senha. Com validação de email da biblioteca email-validator e verificação de tamanho da senha (mínimo de 8 caracteres).
 - **Email**: é salvo em letras minúsculas e normalizado no cadastro e na troca de email.
 - **Login e logout**: as senhas são guardadas com hash Argon2. Se o usuário já estiver logado e abrir a página de login, volta para a página inicial com um aviso.
-- **Sessão**: a sessão dura dois dias, podendo ser alterado no código o tempo de duração
+- **Sessão**: a sessão dura dois dias. O tempo de duração pode ser alterado em `app.permanent_session_lifetime`, no [main.py](backend/app/main.py).
 - **Páginas protegidas**: só quem está logado acessa as páginas do site. Cada usuário só vê, edita e apaga as próprias matérias e feriados.
 - **Sessão inválida**: se a sessão apontar para uma conta que não existe mais (por exemplo, excluída enquanto o usuário continuava logado), ela é limpa e o usuário volta para o login.
 - **Página de configurações**: 
@@ -105,7 +105,7 @@ city: Dourados-MS (Brasil/Brazil)
 
 - **Faltas**: cada matéria mostra quantas foram usadas e quantas sobram.
 - **Status da matéria**: "Safe", "Warning" ou "At risk"
-- **Listagem**: a página inicial lista todas as matérias em ordem crescente de sobra de dias de falta restantes.
+- **Listagem**: o resumo da página inicial lista todas as matérias em ordem crescente de faltas restantes, começando pelas mais perto do limite. Na página Courses os cards aparecem em ordem alfabética.
 - **Página de detalhes da matéria**:
   - Barra de progresso das faltas, com a mensagem "X absences left", "No absences left" ou "Limit exceeded by X".
   - Grade semanal com o total de aulas por semana.
@@ -153,7 +153,7 @@ Faltas restantes = limite - faltas usadas.
 | Warning | faltas usadas >= 75% do limite |
 | Safe | abaixo de 75% do limite |
 
-Os 75% ficam na constante `WARN_AT` podendo ser alterada diretamente no código.
+Os 75% ficam na constante `WARN_AT`, no [routes.py](backend/app/routes.py), e podem ser alterados diretamente lá.
 
 ## Tech stack
 
@@ -194,7 +194,7 @@ Os 75% ficam na constante `WARN_AT` podendo ser alterada diretamente no código.
 ```
 Eutava/
 ├── .env.example               # Modelo do arquivo .env
-├── requirements.txt           # Lista de pacotes necessarios para rodar o projeto
+├── requirements.txt           # Lista de pacotes necessários para rodar o projeto
 ├── README.md                  # Documentação do Projeto
 ├── backend/                    
 │   ├── pytest.ini             # Configuração do pytest
@@ -202,13 +202,12 @@ Eutava/
 │   │   ├── main.py            # Criação do App Flask, login, cadastro, conta, home e tratamento de erros
 │   │   ├── routes.py          # Rotas de matérias e marcação de presenças.
 │   │   ├── holidays.py        # Rotas destinadas ao controle de feriados
-│   │   ├── attendance.py      # Lógica de Regras e calculos das faltas e do status
+│   │   ├── attendance.py      # Lógica de Regras e cálculos das faltas e do status
 │   │   ├── models.py          # Funções com consultas SQL ao banco de dados
 │   │   ├── db.py              # Conexão com o PostgreSQL e criação das tabelas
 │   │   ├── schema.sql         # Estrutura das tabelas do banco de dados
 │   │   ├── security.py        # Configuração de Hash e verificação das senhas Argon2
 │   │   └── decorators.py      # Decorator para bloqueio dos usuários não logados
-│   ├── config/
 │   └── tests/
 │       ├── conftest.py        # Fixtures e helpers compartilhados entre os testes
 │       ├── test_attendance.py # Testes do cálculo de faltas e do status
@@ -228,15 +227,15 @@ Eutava/
         ├── layout.html        # Base das páginas logadas, com sidebar e avisos
         ├── components/
         │   ├── sidebar.html   # Barra lateral de navegação
-        │   └── flash.html     # Modulo de Mensagens de Aviso (flash)
+        │   └── flash.html     # Módulo de Mensagens de Aviso (flash)
         ├── login.html         # Login com email e senha
         ├── register.html      # Template de Registro de usuário
-        ├── index.html         # Pagina inicial com as aulas do dia
-        ├── courses.html       # Pagina Courses exibindo as matérias do usuário
+        ├── index.html         # Página inicial com as aulas do dia
+        ├── courses.html       # Página Courses exibindo as matérias do usuário
         ├── new_course.html    # Criação de matéria
         ├── edit_course.html   # Template de edição dos dados da matéria
-        ├── course_detail.html # Pagina de detalhes da matéria selecionada pelo usuário
-        ├── holidays.html      # Pagina de Feriados cadastrados pelo usuário
+        ├── course_detail.html # Página de detalhes da matéria selecionada pelo usuário
+        ├── holidays.html      # Página de Feriados cadastrados pelo usuário
         └── settings.html      # Configurações da Conta do usuário
 ```
 
@@ -254,7 +253,7 @@ Eutava/
 
 **Backend - arquivos python**
 
-- `__init__.py`: Não há código, mas precisa existir. Arquivo necessário para Python reconhecer diretório como pacote, para inicializar o app, importar flask, blueprints e registrar blueprints no app. também é usado para inicializar o banco de dados e criar as tabelas se não existirem.
+- `__init__.py`: Não há código, mas precisa existir. Arquivo necessário para Python reconhecer diretório como pacote.
 
 - `attendance.py`:
   - class Course: definição da classe para os cursos 
@@ -288,16 +287,16 @@ Eutava/
   - .register_blueprint( ): registra rotas das matérias e holidays
   - CSRFProtect( ): exige token válido em todo POST/PUT/PATCH/DELETE
   - init_db_command( ): inicializa banco com init_db()
-  - handle_db_error( ): handler que re-renderiza pagina quando falha conexão com o banco
-  - handle_csrf_error( ): handler que com token invalido volta para o formulario
+  - handle_db_error( ): handler que re-renderiza a página quando falha conexão com o banco
+  - handle_csrf_error( ): handler que com token inválido volta para o formulário
   - home( ): carrega página inicial
   - login( ): formulário para login em GET e envio em POST
-  - register( ): GET mostra formulario POST cria usuário
+  - register( ): GET mostra o formulário e POST cria usuário
   - change_password( ): valida e atualiza senha do usuário
   - settings( ): mostra nome e email atuais e os formulários da conta
   - change_name( ): valida e atualiza nome do usuário
   - change_email( ): valida e atualiza email do usuário
-  - delete_account( ): confirma com a senha e apaga uauário
+  - delete_account( ): confirma com a senha e apaga o usuário
   - logout( ): limpa sessão
 
 - `models.py`:
@@ -311,10 +310,10 @@ Eutava/
   - update_user_name( ): atualizar nome do usuário pelo id
   - update_user_email( ): atualizar email do usuário pelo id
   - delete_user( ): deletar usuário pelo id
-  - create_course( ): cria materia no banco
-  - get_courses( ): lista as materias do usuario
-  - get_course( ): lista os dados de uma materia
-  - get_schedule( ): lista os dias da semana em que tem aula da materia
+  - create_course( ): cria matéria no banco
+  - get_courses( ): lista as matérias do usuário
+  - get_course( ): lista os dados de uma matéria
+  - get_schedule( ): lista os dias da semana em que tem aula da matéria
   - set_attendance( ): registra/atualiza registro de presença em um dia
   - get_attendances( ): captura um attendance atraves do course_id
   - delete_attendance( ): deleta o attendance usando course_id e date
@@ -325,7 +324,7 @@ Eutava/
   - update_course( ): atualiza dados de curso
   - delete_course( ): deleta curso pelo id do curso e do usuário
   - update_schedule( ): deletando schedule antigo e inserindo o novo
-  - build_course( ): constroi e retorna objeto com dados do curso
+  - build_course( ): constrói e retorna objeto com dados do curso
 
 - `routes.py`:
   - Blueprint( ): definição de blueprint para as páginas das matérias
@@ -334,7 +333,7 @@ Eutava/
   - course_detail( ): detalhe da matéria, com um calendário que usa day_info para cada dia
   - edit_course( ): editar matéria já criada
   - remove_course( ): remove a matéria e os attendance caem junto pelo DELETE CASCADE
-  - back( ): função auxiliar que define para aonde voltar depois de salvar presença
+  - back( ): função auxiliar que define para onde voltar depois de salvar presença
   - mark_attendance( ): marcar presença ou falta num dia
 
 - `security.py`:
@@ -354,21 +353,39 @@ Eutava/
   - um calendário interativo para marcar presenças e faltas em dias passados e futuros;
   - o histórico de registros de presença da matéria.
 
-- `courses.html`: Exibe em cards as matérias cadastradas pelo usuário, mostrando de forma resumida o nivel de risco, a quantidade de faltas usadas e restantes e os dias da semana com aula. Cada card leva aos detalhes da matéria. Caso não houver nenhuma matéria cadastrada, exibe um botão que convida a cadastrar.
+- `courses.html`: Exibe em cards as matérias cadastradas pelo usuário, mostrando de forma resumida o nível de risco, a quantidade de faltas usadas e restantes e os dias da semana com aula. Cada card leva aos detalhes da matéria. Caso não houver nenhuma matéria cadastrada, exibe um botão que convida a cadastrar.
 
 - `edit_course.html`: Formulário preenchido com os dados atuais da matéria, onde o usuário pode alterar o nome, as datas de início e fim, os dias da semana com a quantidade de aulas, o limite de faltas e como contam os dias não registrados (presença ou falta). Também permite excluir a matéria, com uma confirmação antes, pois os registros de presença são apagados juntos.
 
-- `holidays.html`: Reúne em seções diferentes o cadastro e a listagem dos feriados do usuário, que valem para todas as matérias. O usuário informa a descrição, a data de início e, opcionalmente, a de fim para o caso de um periodo de feriado ou recesso.  Não é possivel cadastrar feriados em dias que já tenham outro. 
+- `holidays.html`: Reúne em seções diferentes o cadastro e a listagem dos feriados do usuário, que valem para todas as matérias. O usuário informa a descrição, a data de início e, opcionalmente, a de fim para o caso de um período de feriado ou recesso.  Não é possível cadastrar feriados em dias que já tenham outro. 
 
-- `index.html`: A pagina inicial com a data, uma saudação ao usuário e as aulas do dia, onde ele pode marcar presença, falta, falta parcial quando há mais de uma aula, ou que não houve aula, além de desfazer quando ele quiser. Ao lado um resumo de todas as matérias mostrando o nivel de risco e as faltas restantes.
+- `index.html`: A página inicial com a data, uma saudação ao usuário e as aulas do dia, onde ele pode marcar presença, falta, falta parcial quando há mais de uma aula, ou que não houve aula, além de desfazer quando ele quiser. Ao lado um resumo de todas as matérias mostrando o nível de risco e as faltas restantes.
 
 - `layout.html`: Segunda camada de template, que estende ao base.html e define a estrutura das páginas internas do app, como a barra lateral de navegação, a area de mensagens de aviso do flask e o bloco main_content, preenchido por cada página em seu template.
+
+- `login.html`: 
+
+- `register.html`: 
+
+- `new_course.html`: 
+
+- `settings.html`: 
+
+- `sidebar.html`: 
+
+- `flash.html`: 
+
+- `schema.sql`:
+
+- `style.css`:
+
+- `script.js`:
 
 ## Design decisions
 
 ### Por que Python ?
 Escolhemos o python por ser uma linguagem mais simples e prática para fazer projetos, outras linguagens que temos experiência seriam mais complicadas para realizar nossos objetivos
-- Enzo - "Por já estar familiarizado com a linguagem python a um bom tempo e ter sido abordada no CS50 achei que seria ideal para este projeto "
+- Enzo - "Por já estar familiarizado com a linguagem python há um bom tempo e ter sido abordada no CS50 achei que seria ideal para este projeto "
 
 ### Python + Flask + Jinja : conteúdo do cs50
 Escolhemos esta combinação por termos aprendido e praticado essa combinação com o curso CS50. Já utilizamos essa combinação em outros projetos após ter aprendido com o CS50 então optamos por seguir com o que aprendemos no curso.
@@ -400,10 +417,10 @@ O usuário deve querer ajustar os dias anteriores da matéria que foram marcados
 
 ### Página de configurações
 Para não criar diversas páginas de configuração para cada informação da conta, os formulários da conta ficam todos em uma única página, por isso as rotas de cada ação só aceitam POST, e o GET é a rota settings.
-Se um dos formulários tiver erro, o site recarrega a página de configurações com a mensagem de erro. escolhido para o navegador não envia de novo o formulário com as senhas se apertar F5.
+Se um dos formulários tiver erro, o site recarrega a página de configurações com a mensagem de erro. Escolhemos assim para que o navegador não envie de novo o formulário com as senhas se apertar F5.
 
 ### Segurança na troca de email
-Decidimos exigir que o usuário digite a senha da conta na hora de trocar o email para não ter risco de outra pessoa acessar o navegador logado e mudar o gmail da conta sem permissão 
+Decidimos exigir que o usuário digite a senha da conta na hora de trocar o email para não ter risco de outra pessoa acessar o navegador logado e mudar o email da conta sem permissão 
 
 ### Conflitos no tempo entre verificação de emails utilizados e alteração no banco de dados
 Para não haver problema de um usuário criar uma conta com mesmo email entre a consulta de conta existente e criação de conta de outro usuário, escolhemos utilizar UNIQUE no banco para garantir que não serão registrados emails iguais em usuários.
@@ -411,8 +428,8 @@ Para não haver problema de um usuário criar uma conta com mesmo email entre a 
 ### Nome fica guardado na sessão
 O nome do usuário fica salvo na sessão e a página inicial mostra esse valor. Ao trocar o nome, decidimos que a sessão deve ser atualizada junto, para o nome novo aparecer sem precisar logar de novo.
 
-### Handlers não são usados para todas as paginas
-Há paginas com formulários que devem vir já preenchidos. Para não perder as informações ao renderizar pelo handler genérico que não consegue passar dados, decidimos que o handler só abre páginas que não precisam ser montadas com informações pré-preenchidas.
+### Handlers não são usados para todas as páginas
+Há páginas com formulários que devem vir já preenchidos. Para não perder as informações ao renderizar pelo handler genérico que não consegue passar dados, decidimos que o handler só abre páginas que não precisam ser montadas com informações pré-preenchidas.
 
 ### python-dotenv para variáveis de ambiente
 Um problema que encontramos com frequência ao programar em equipe utilizando repositórios públicos é manter a funcionalidade e segurança das variáveis de ambiente sem que outras pessoas ao testar precisem alterar diretamente o ambiente do seu sistema. Com isso escolhemos usar a biblioteca dotenv para que o usuário só precise digitar em seu .env os dados para as variáveis de ambiente e o load_dotenv faz o resto do trabalho carregando no sistema operacional.
@@ -430,7 +447,7 @@ Vendo a brecha de segurança contra requisições vindas de outros sites, pensan
 Para garantir que ao cadastrar uma conta no site o usuário não digite outra coisa no lugar no email, utilizamos a biblioteca email-validator para validar sem precisarmos criar do zero um sistema de verificação de formato de email.
 
 ### Troca de .email para .normalized
-Os autores da biblioteca avisaram que .email está deprecated e será removido em uma futura versão. Por isso mudamos aonde estava .email por .normalized que devolve o mesmo valor.
+Os autores da biblioteca avisaram que .email está deprecated e será removido em uma futura versão. Por isso mudamos onde estava .email por .normalized que devolve o mesmo valor.
 
 ### Testes unitários com pytest
 Usamos pytest para criar os testes unitários para o projeto. Não foi seguido a lógica do TDD de criar testes antes do código, mas fizemos os testes para garantir que tudo mantém funcionando corretamente ao longo do crescimento do projeto.
@@ -439,19 +456,19 @@ Usamos pytest para criar os testes unitários para o projeto. Não foi seguido a
 Escolhemos utilizar o mesmo banco de dados do site para os testes. Os testes não interferem no que já está no banco, apenas criam, alteram e deletam usuários de teste. Para não dar erro desligamos o token CSRF durante os testes e religamos ao concluir. Os avisos de erro do banco e do CSRF foram testados manualmente desligando o banco.
 
 ### Presença padrão
-O maior problema que se tem ao registrar sua presença em uma planilha é esquecer de marcar se foi ou não em um dia. Por isso no projeto decidimos deixar uma predefinição para marcar automaticamente presença ou falta de acorodo com a preferencia do usuário.
+O maior problema que se tem ao registrar sua presença em uma planilha é esquecer de marcar se foi ou não em um dia. Por isso no projeto decidimos deixar uma predefinição para marcar automaticamente presença ou falta de acordo com a preferência do usuário.
 
 ### Falta contada por aula, não por dia
-Inicialmente iriamos fazer o projeto para marcar as faltas por dia, mas percebemos que seria falho e marcamos por quantia de aula no dia, já que dependendo da faculdade tem dias com diferente quantias de aulas por matéria, além do aluno poder estar presente em uma aula e decidir faltar em outra. 
+Inicialmente iríamos fazer o projeto para marcar as faltas por dia, mas percebemos que seria falho e marcamos por quantia de aula no dia, já que dependendo da faculdade tem dias com diferentes quantias de aulas por matéria, além do aluno poder estar presente em uma aula e decidir faltar em outra. 
 
 ### O dia de hoje não conta como falta
 Se o usuário não marcar se esteve presente no dia, o dia fica pendente e só no próximo dia muda para a marcação padrão para não ocorrer de antes mesmo de acontecer a aula no dia já ficar registrado como presença ou falta pelo preenchimento automático
 
 ### Feriado vale mais que a marcação
-Havia um conflito de marcar falta em feriado quando o feriado éra registrado depois de marcar como falta. Para resolver isso optamos por feriado anular qualquer marcação do dia, pois em um feriado não se deve registrar faltas.
+Havia um conflito de marcar falta em feriado quando o feriado era registrado depois de marcar como falta. Para resolver isso optamos por feriado anular qualquer marcação do dia, pois em um feriado não se deve registrar faltas.
 
 ### Faltas calculadas na hora
-O total de faltas não fica salvo no banco mas é calculado toda vez que a página abre, para que o número continua certo quando o aluno muda a grade, cadastra um feriado ou troca a presença padrão.
+O total de faltas não fica salvo no banco mas é calculado toda vez que a página abre, para que o número continue certo quando o aluno muda a grade, cadastra um feriado ou troca a presença padrão.
 
 ### Cálculo separado do banco
 attendance.py só faz contas e não acessa o banco. Escolhemos assim para deixar o código mais organizado e permitir testar o cálculo das faltas sem precisar do PostgreSQL rodando.
@@ -478,13 +495,13 @@ Pela segurança, toda busca no banco filtra pelo usuário logado. Se alguém ten
 Quando o login falha optamos por aparecer "Invalid email or password" sem dizer se o erro foi no email ou na senha. 
 
 ### Email sempre em letras minúsculas
-O email é salvo em minúsculas no cadastro e na troca de email. Então digitar um email com CAPS daria no mesmo resultado que tudo minusculo.
+O email é salvo em minúsculas no cadastro e na troca de email. Então digitar um email com CAPS daria no mesmo resultado que tudo minúsculo.
 
 ### O email não é conferido na internet
 O email-validator consegue consultar a internet para ver se o domínio do email existe. Escolhemos não implementar isso no momento pois, sem internet (testando localmente) ou se a consulta falhar (problema de terceiros e não do nosso projeto), um email válido seria recusado no cadastro.
 
 ### Voltar para o mesmo mês do calendário
-Quando o aluno salva um dia pelo calendário, o site volta para o mesmo mês que ele estava vendo, para não ser redirecionado para inicio toda vez que alterasse o registro.
+Quando o aluno salva um dia pelo calendário, o site volta para o mesmo mês que ele estava vendo, para não ser redirecionado para o início toda vez que alterasse o registro.
 
 ### Marcar "No class" antes do dia
 Dias futuros podem ser clicados no calendário para marcar "No class" com antecedência, pensando em dias que professores avisam que não terá aula.
@@ -506,10 +523,10 @@ Pontos que aceitamos para o tamanho deste projeto, mas que mudariam se o site fo
 - **PostgreSQL**
 - **Git**
 
-Se não tiver PostgreSQL instalado **[clique aqui](https://www.youtube.com/watch?v=uDQYga8Pw28/)**  
+Se não tiver PostgreSQL instalado **[clique aqui](https://www.youtube.com/watch?v=uDQYga8Pw28)**  
 Se não tiver Git instalado **[clique aqui](https://www.youtube.com/watch?v=dyK0v3RiSm8)**
 
-`! [Para os seguintes comando use poweshell se estiver no windows ou terminal do seu macOS / Linux]`
+`! [Para os seguintes comandos use PowerShell se estiver no windows ou terminal do seu macOS / Linux]`
 
 ### 1. Clonar o repositório do github
 
@@ -518,7 +535,7 @@ git clone https://github.com/EnzoHashinokutiXavier/Eutava.git
 cd Eutava
 ```
 
-Isso irá fazer uma cópia do repositório do github em uma pasta chamada Eutava aonde você estiver com o terminal aberto. Se quiser salvar o repositório em uma pasta específica siga o caminho de pastas digitando cd + o nome da pasta antes de colar o comando.
+Isso irá fazer uma cópia do repositório do github em uma pasta chamada Eutava onde você estiver com o terminal aberto. Se quiser salvar o repositório em uma pasta específica siga o caminho de pastas digitando cd + o nome da pasta antes de colar o comando.
 
 ### 2. Criar e ativar o ambiente virtual
 
@@ -538,7 +555,7 @@ source venv/bin/activate
 
 ### 3. Instalar as dependências
 
-O próximo comando irá instalar as biliotecas necessárias para o funcionamento do projeto:
+O próximo comando irá instalar as bibliotecas necessárias para o funcionamento do projeto:
 
 ```bash
 pip install -r requirements.txt
@@ -647,7 +664,7 @@ IAs utilizadas : Claude (extensão do vscode) para análises e recomendações; 
 
 ### Revisão de lógica e correção de bugs
 
-- **Ordem das validações no cadastro**: em uma verificação se estavamos seguindo uma lógica correta no código, a IA percebeu que checar os campos vazios depois de validar o email mostraria a mensagem de erro errada.
+- **Ordem das validações no cadastro**: em uma verificação se estávamos seguindo uma lógica correta no código, a IA percebeu que checar os campos vazios depois de validar o email mostraria a mensagem de erro errada.
 - **Usuário que não existe mais**: a IA identificou um possível problema quando a sessão aponta para um usuário que já foi apagado, o problema já foi resolvido.
 - **Funções do banco**: a IA indicou funções necessárias para o desenvolvimento do nosso projeto que ainda não tinham sido feitas, também encontrou falhas de lógica e sugeriu melhorias na lógica de funcionamento das funções já feitas.
 - **Rotas**: a IA encontrou uma inconsistência que já foi corrigida.
@@ -668,7 +685,7 @@ IAs utilizadas : Claude (extensão do vscode) para análises e recomendações; 
 
 - **Formulário de edição de matéria**: perguntamos à IA como fazer os dias com aula já virem preenchidos ao abrir a página.
 - **Detalhes da matéria**: a IA ajudou a planejar como ordenar o histórico de presenças exibido.
-- **Modal do calendário**: ao termos dúvidas de como implementar nossa idéia, a IA auxiliou na lógica do modal que abre ao clicar num dia.
+- **Modal do calendário**: ao termos dúvidas de como implementar nossa ideia, a IA auxiliou na lógica do modal que abre ao clicar num dia.
 - **Configurações**: a IA ajudou na lógica de pegar as iniciais do nome para o avatar e na estrutura do modal do Bootstrap que confirma a exclusão da conta.
 
 ### Testes
@@ -676,9 +693,9 @@ IAs utilizadas : Claude (extensão do vscode) para análises e recomendações; 
 - Enzo - "O meu maior uso de ia foi no planejamento e desenvolvimento dos testes por não estar tão familiarizado e precisar que os testes sejam feitos corretamente para não dar resultados errados e falsos positivos que nos fariam acreditar que o código continua funcionando corretamente quando pode haver uma falha no código do projeto e na lógica de verificação dos testes. Para alguns testes tive que pedir para IA me mostrar como fazer e adaptei a minha maneira"
 
 - **Planejamento**: utilizei ia para me ajudar a escolher os casos que faria teste para as funções
-- **Estrutura dos testes**: pedim análises e recomendações a ia para seguir as boas práticas na organização dos testes.
+- **Estrutura dos testes**: pedi análises e recomendações a ia para seguir as boas práticas na organização dos testes.
 - **Testes unitários**: usei a IA para aprender a escrever testes unitários e organizá-los melhor.
-- **Revisão**: quando terminava os testes pedia reviões do que estava certo e o que precisava ser alterado antes de realizar um commit.
+- **Revisão**: quando terminava os testes pedia revisões do que estava certo e o que precisava ser alterado antes de realizar um commit.
 - **Revisão de testes desnecessários**: pedimos à IA uma análise dos arquivos de teste para encontrar testes repetidos ou sem utilidade.
 - **Dados de teste compartilhados**: ao investigar um teste que falhava, a IA recomendou definir os dados no início do arquivo. Assim, todos os testes usam os mesmos valores. Depois, com o conftest.py, esses dados passaram a ficar nele, compartilhados por todos os arquivos de teste.
 - **Criação de conftest**: a IA recomendou criar o conftest.py para juntar as fixtures e helpers usados em vários arquivos de teste
@@ -691,7 +708,7 @@ IAs utilizadas : Claude (extensão do vscode) para análises e recomendações; 
 ### Mensagens de commit
 
 - **Gerador de commit**: A maioria das mensagens de commit foi gerada pelo gerador de mensagens de commit do VS Code (GitHub Copilot), a partir das alterações de cada commit. 
-- Enzo - "Houve commits que eu pedi a ia exemplos de mensagem de commit para oq eu havia feito e escolhia aquilo que parecia explicar melhor para quem ler o historico de commits".
+- Enzo - "Houve commits que eu pedi a ia exemplos de mensagem de commit para o que eu havia feito e escolhia aquilo que parecia explicar melhor para quem ler o histórico de commits".
 - **Conformidade**: Apesar das mensagens de commit serem geradas por IA, focamos manter a nossa essência do trabalho no conteúdo das alterações realizadas em cada commit, buscando seguir as regras sobre o uso de IA do CS50.
 
 ### Documentação
