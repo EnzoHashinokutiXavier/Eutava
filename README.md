@@ -342,7 +342,7 @@ Eutava/
   - verify_password( ): verifica a senha se o hash bate
 
 
-**Frontend - jinja templates**
+**Frontend**
 
 - `base.html`: Template base de onde partem as páginas da aplicação web, responsavel pela primeira camada de template que define a estrutura HTML, importa o framework bootstrap, os ícones, a fonte de texto, script de aplicação do tema salvo anteriormente e disponibiliza blocos para preenchidos pelos outros templates.
 
@@ -361,25 +361,23 @@ Eutava/
 
 - `index.html`: A página inicial com a data, uma saudação ao usuário e as aulas do dia, onde ele pode marcar presença, falta, falta parcial quando há mais de uma aula, ou que não houve aula, além de desfazer quando ele quiser. Ao lado um resumo de todas as matérias mostrando o nível de risco e as faltas restantes.
 
-- `layout.html`: Segunda camada de template, que estende ao base.html e define a estrutura das páginas internas do app, como a barra lateral de navegação, a area de mensagens de aviso do flask e o bloco main_content, preenchido por cada página em seu template.
+- `layout.html`: Segunda camada de template, que estende ao base.html e define a estrutura das páginas internas do app, como a barra lateral de navegação, a área de mensagens de aviso do flask e o bloco main_content, preenchido por cada página em seu template.
 
-- `login.html`: 
+- `login.html`: Tela de entrada da aplicação que estende direto o base.html, com um formulário de email e senha. Exibe mensagens de aviso, como campos não preenchidos e oferece um link para criar uma conta caso o usuário não tenha.
 
-- `register.html`: 
+- `register.html`: Tela de criação de conta, que estende direto o base.html, com um formulário de nome completo, email e senha com minimo de 8 caracteres. Exibe mensagens de aviso, como campos não preenchidos, email invalido ou ja cadastrado e quando as senha é curta, mantém o nome e o email digitados em caso de erro e oferece um link para quem ja tem conta.
 
-- `new_course.html`: 
+- `new_course.html`: Formulário de cadastro de matéria, onde o usuário informa o nome, as datas de inicio e fim, os dias da semana com a quantidade de aulas, o limite de faltas e como contam os dias não registrados. Os campos de quantidade de aulas aparecem apenas os dias da semana selecionados.
 
-- `settings.html`: 
+- `settings.html`: Página de configurações da conta, onde o usuário vê um avatar com suas inciais e pode alterar o nome, email e senha em formulários separados. A troca de email e a de senha exigem a senha atual. Tambem permite a exclusão da conta, com uma confirmação por senha.
 
-- `sidebar.html`: 
+- `sidebar.html`: Componente da barra lateral para navegação das páginas internas, incluído pelo layout.html, com o logo, menu de navegação e na parte inferior um botão de adicionar matéria. No rodapé ficam o botão de tema onde pode alterar entre claro e escuro, o nome e as iniciais do usuário e o botão de deslogar. Em telas mobile, vira uma barra no topo da página.
 
-- `flash.html`: 
+- `flash.html`: Componente que exibe as mensagens de aviso da aplicação, como erros, confirmações e informações, com a cor de cada alerta definida pela categoria de mensagem. É incluido pelo layout, login e register.html.
 
-- `schema.sql`:
+- `style.css`: Arquivo de estilização propria do app, que complementa o bootstrap definindo cores do projeto e do tema escuro, o visual da barra lateral, dos cards, das listas, do calendário, dos formulários e das janelas de confirmação, além da adaptação para telas pequenas mobile, em que a barra lateral passa o topo da página.
 
-- `style.css`:
-
-- `script.js`:
+- `script.js`: Script que controla o tema claro/escuro do app. Ao clicar no botão da barra lateral, alterna o tema, salva e escolha no localStorage do navegador e atualiza o ícone e o texto no botão. A aplicação do tema salvo ao carregar a página é feita no base.html.
 
 ## Design decisions
 
@@ -391,12 +389,15 @@ Escolhemos o python por ser uma linguagem mais simples e prática para fazer pro
 Escolhemos esta combinação por termos aprendido e praticado essa combinação com o curso CS50. Já utilizamos essa combinação em outros projetos após ter aprendido com o CS50 então optamos por seguir com o que aprendemos no curso.
 
 ### Bootstrap para auxiliar a estilização
+
 Já havíamos utilizado anteriormente em outros projetos e optamos por usar neste para facilitar o processo sem ter que criar componentes do zero e deixar a estilização mais agradável visualmente com componentes prontos
+
+- Augusto - "O Bootstrap me ajudou a montar as telas com um visual mais consistente e que se adaptam ao celular, sem criar cada componente do zero. Complementei com o style.css para ajustar alguns detalhes que faziam parte da identidade do projeto."
 
 ### Por que PostgreSQL e não SQLite3 ?
 Começamos o projeto planejando usar SQLite3 por ter aprendido no CS50, mas decidimos mudar para Postgres.
 
-- Augusto - "SQlite não é recomendado pra escrita simultanea, acho q n é uma boa pra um projeto em produção onde teria +1 cliente" 
+- Augusto - "O SQLite permite apenas uma escrita por vez no banco inteiro, então, com vários usuários salvando ao mesmo tempo, as gravações entram em fila e podem falhar. Para o tamanho atual daria conta, mas pensando em colocar o projeto em produção, o PostgreSQL lida melhor com escritas simultâneas." 
 
 Já nos deparamos com este mesmo problema na realização de outro projeto, resolvemos neste outro projeto com aiosqlite, mas agora optamos por utilizar o PostgreSQL que aprendemos durante a faculdade.
 
@@ -682,6 +683,8 @@ IAs utilizadas : Claude (extensão do vscode) para análises e recomendações; 
 - **Erros no formulário de feriados**: a IA sugeriu criar a função `show_form_error` para não repetir o mesmo código em cada mensagem de erro.
 
 ### Frontend
+
+- Augusto - "Recorri à IA para relembrar conceitos, tirar dúvidas de implementação e auxiliar na lógica de alguns trechos, adaptando as respostas ao nosso projeto."
 
 - **Formulário de edição de matéria**: perguntamos à IA como fazer os dias com aula já virem preenchidos ao abrir a página.
 - **Detalhes da matéria**: a IA ajudou a planejar como ordenar o histórico de presenças exibido.
