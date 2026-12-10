@@ -1,106 +1,106 @@
 import pytest
 from datetime import date
 from app.models import create_user, get_user, delete_user, create_course, add_holiday
-from app.main import app as flask_app  # "as flask_app" para não confundir com a pasta "app"
+from app.main import app as flask_app  # "as flask_app" so it is not confused with the "app" folder
 
-# uso de ia : programa não estava rodando pelo conflito do import de app. a ia mostrou como mudar o nome de um import para evitar conflito com o nome da pasta "app".
+# AI usage: the program was not running because of the conflict with the app import. The AI showed how to rename an import to avoid a conflict with the name of the "app" folder.
 
-#  os três arquivos de rota vão precisar das mesmas fixtures que reuni aqui 
+#  the three route files will need the same fixtures, which I gathered here
 
-# client usando o app real de main.py, com WTF_CSRF_ENABLED False porque POST falha pelo CSRFProtect.
-# user_id e course_id foram movidos de test_models.py para cá.
-# um helper login(client, user_id) parecido com o de test_decorators.py.
+# client using the real app from main.py, with WTF_CSRF_ENABLED False because POST fails due to CSRFProtect.
+# user_id and course_id were moved from test_models.py to here.
+# a login(client, user_id) helper similar to the one in test_decorators.py.
 
-# uso de ia : a criação este arquivo foi recomendada para centralizar fixtures e helpers que são usados em vários arquivos de teste. Isso evita duplicação de código e facilita a manutenção dos testes.
+# AI usage: creating this file was recommended to centralize fixtures and helpers that are used in several test files. This avoids code duplication and makes the tests easier to maintain.
 
-# o pytest verifica este arquivo antes de rodar os testes 
-# as fixtures neste arquivo podem ser usadas em qualquer teste sem precisar impotar
+# pytest checks this file before running the tests
+# the fixtures in this file can be used in any test without needing to import them
 
-# uso de ia : em uma revisão a IA identificou constantes repetidas em test_models.py, test_routes.py e test_holidays.py que sobraram da criação deste arquivo e as movemos para cá, para os testes e a limpeza do banco usarem sempre os mesmos valores
+# AI usage: in a review the AI identified repeated constants in test_models.py, test_routes.py and test_holidays.py that were left over from the creation of this file, and we moved them here, so that the tests and the database cleanup always use the same values
 
 
-# usuário para teste
+# test user
 TEST_NAME = "test_user"
 TEST_EMAIL = "test_email"
 TEST_HASH = "test_hash"
 
-# segundo usuario, usado para testar regras entre usuarios diferentes
+# second user, used to test rules between different users
 TEST_OTHER_NAME = "test_other_user"
 
-# emails que outros testes também criam
-# remover todos na limpeza do banco
+# emails that other tests also create
+# remove all of them in the database cleanup
 TEST_OTHER_EMAIL = "test_other_email"
 TEST_NEW_EMAIL = "test_new_email"
-# email em formato valido, usado no register e no change_email
+# email in a valid format, used in register and in change_email
 TEST_VALID_EMAIL = "test_valid@example.com"
 TEST_EMAILS = [TEST_EMAIL, TEST_OTHER_EMAIL, TEST_NEW_EMAIL, TEST_VALID_EMAIL]
 
-# matéria para teste
+# test course
 TEST_COURSE_NAME = "test_course"
 TEST_ABSENCE_LIMIT = 10
 TEST_DEFAULT_PRESENCE = True
 TEST_START_DATE = date(2026, 2, 1)
 TEST_END_DATE = date(2026, 6, 30)
-TEST_SCHEDULE = {0: 2, 2: 1, 4: 3}  # segunda: 2 aulas, quarta: 1, sexta: 3
+TEST_SCHEDULE = {0: 2, 2: 1, 4: 3}  # Monday: 2 classes, Wednesday: 1, Friday: 3
 
-# feriado para teste
+# test holiday
 TEST_HOLIDAY_START = date(2026, 4, 20)
 TEST_HOLIDAY_END = date(2026, 4, 22)
 TEST_HOLIDAY_DESC = "test_holiday"
 
 
 
-# limpa residuos de usuários de teste no banco
+# cleans up leftovers of test users in the database
 def cleanup():
-    # para cada email de teste
+    # for each test email
     for email in TEST_EMAILS:
         user = get_user(email)
-        # se encontrar usuário com o email, remove ele do banco
+        # if a user with the email is found, removes it from the database
         if user is not None:
-            delete_user(user[0])  # user[0] é o id do usuário
+            delete_user(user[0])  # user[0] is the user's id
 
 
 
-# cria o usuário de teste antes de cada teste e remove depois, para os testes não dependerem da ordem
+# creates the test user before each test and removes it afterwards, so the tests don't depend on the order
 @pytest.fixture
 def user_id():
-    cleanup()  # limpa antes de criar o usuário de teste
+    cleanup()  # cleans up before creating the test user
     userid = create_user(TEST_NAME, TEST_EMAIL, TEST_HASH) 
-    yield userid  # entrega o id para o teste 
-    cleanup()  # depois que o teste termina, limpa de novo
+    yield userid  # delivers the id to the test
+    cleanup()  # after the test finishes, cleans up again
 
-# O teste não precisa se preocupar com a criação e remoção do usuário, ele só recebe o id pelo yield. 
+# The test doesn't need to worry about creating and removing the user, it just receives the id through yield.
 
-# cria uma matéria para o usuário de teste
-# removida junto com o usuário ON DELETE CASCADE
+# creates a course for the test user
+# removed together with the user by ON DELETE CASCADE
 @pytest.fixture
 def course_id(user_id):
     return create_course(user_id, TEST_COURSE_NAME, TEST_ABSENCE_LIMIT, TEST_DEFAULT_PRESENCE, TEST_START_DATE, TEST_END_DATE, TEST_SCHEDULE)
 
-# cria um feriado para o usuário de teste
-# removido junto com o usuário ON DELETE CASCADE
+# creates a holiday for the test user
+# removed together with the user by ON DELETE CASCADE
 @pytest.fixture
 def holiday_id(user_id):
     return add_holiday(TEST_HOLIDAY_START, TEST_HOLIDAY_END, TEST_HOLIDAY_DESC, user_id)
 
 
 
-# client simula um navegador fazendo requisições para o app real de main.py
+# client simulates a browser making requests to the real app from main.py
 @pytest.fixture
 def client():
-    flask_app.config["TESTING"] = True  # mostra os erros
-    flask_app.config["WTF_CSRF_ENABLED"] = False  # desliga o CSRF para os testes não falharem
+    flask_app.config["TESTING"] = True  # shows the errors
+    flask_app.config["WTF_CSRF_ENABLED"] = False  # turns off CSRF so the tests don't fail
 
-    yield flask_app.test_client()  # entrega o client para o teste
+    yield flask_app.test_client()  # delivers the client to the test
 
-    # volta a configuração padrão 
+    # restores the default configuration
     flask_app.config["TESTING"] = False
     flask_app.config["WTF_CSRF_ENABLED"] = True
 
 
 
-# simula um usuário logado colocando os dados direto na sessão do client
+# simulates a logged-in user by putting the data directly into the client's session
 def login(client, user_id, name=TEST_NAME):
-    with client.session_transaction() as sessao:
-        sessao["user_id"] = user_id  # usado pelo login_required e pelas rotas
-        sessao["user"] = name  # usado pela home e pela sidebar 
+    with client.session_transaction() as sess:
+        sess["user_id"] = user_id  # used by login_required and by the routes
+        sess["user"] = name  # used by the home and by the sidebar

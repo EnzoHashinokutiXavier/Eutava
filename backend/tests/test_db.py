@@ -2,27 +2,27 @@ from app.db import get_connection, init_db
 from app.models import get_user
 from conftest import TEST_EMAIL, TEST_NAME, TEST_HASH
 
-# a fixture user_id (e a limpeza do banco) fica no conftest.py
+# the user_id fixture (and the database cleanup) is in conftest.py
 
-# uso de ia : ajudou a planejar os testes e deu sugestão de usar information_schema.tables para verificar se as tabelas foram criadas corretamente
-# get_connection nao tem teste proprio porque todos os testes que usam o banco ja dependem dele
+# AI usage: helped plan the tests and suggested using information_schema.tables to check whether the tables were created correctly
+# get_connection has no test of its own because all the tests that use the database already depend on it
 
-# tabelas que o schema.sql deve criar
+# tables that schema.sql must create
 TEST_TABLES = ["users", "courses", "schedule", "attendance", "holidays"]
 
 
-# depois do init_db todas as tabelas do schema.sql devem existir
+# after init_db all the tables from schema.sql must exist
 def test_init_db_creates_tables():
     init_db()
     with get_connection() as conn:
         with conn.cursor() as cur:
-            # information_schema.tables (tabela interna do PostgreSQL) lista todas as tabelas do banco
+            # information_schema.tables (internal PostgreSQL table) lists all the tables in the database
             cur.execute("SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'")
-            tables = [row[0] for row in cur.fetchall()] # cada row é uma tupla (table_name,)
+            tables = [row[0] for row in cur.fetchall()] # each row is a tuple (table_name,)
     for table in TEST_TABLES:
         assert table in tables
 
-# init_db não deve apagar os dados que já estão no banco
+# init_db must not delete the data that is already in the database
 def test_init_db_keeps_data(user_id):
     init_db()
     assert get_user(TEST_EMAIL) == (user_id, TEST_NAME, TEST_HASH)

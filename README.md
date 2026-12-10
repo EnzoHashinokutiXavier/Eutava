@@ -656,7 +656,7 @@ pytest
 
 ## AI usage
 
-Usamos IA como apoio para tirar dúvidas, revisar o código e procurar falhas. Os trechos em que ela ajudou estão marcados no código com o comentário `uso de ia`.  
+Usamos IA como apoio para tirar dúvidas, revisar o código e procurar falhas. Os trechos em que ela ajudou estão marcados no código com o comentário `AI usage` no backend e `uso de ia` no frontend.  
 IAs utilizadas : Claude (extensão do vscode) para análises e recomendações; Gerador de mensagens de commit do VS Code (GitHub Copilot).
 
 ### Segurança
@@ -723,6 +723,8 @@ IAs utilizadas : Claude (extensão do vscode) para análises e recomendações; 
 - **Revisões**: A IA foi utilizada para revisar o conteúdo do readme, identificando erros, partes faltando e dar sugestões de mudanças e ideias do que adicionar na documentação.
 - **Textos provisórios**: Teve textos gerados por IA colados temporariamente para estruturar a documentação que já foram substituídos por conteúdo autoral.
 - **Tradução**: A língua nativa dos desenvolvedores é o Português Brasileiro. Apesar de sabermos inglês, optamos por utilizar IA na tradução para o inglês da documentação e comentários, a fim de não cometer erros de tradução.
+  - prompts usados :
+    - Enzo - "Preciso traduzir os comentários e variáveis dos arquivos do backend. para inglês. mostre um plano de edição que garanta que tudo será traduzido corretamente, não cometa mudanças de significado por tradução errada." (claude plan mode)
 
 ## References
 

@@ -1,31 +1,31 @@
-# conexão do backend com banco de dados PostgreSQL
+# backend connection to the PostgreSQL database
 
-import os # os lê variáveis de ambiente do arquivo .env
-from pathlib import Path # path trabalha com caminhos de arquivos e pastas
-import psycopg # biblioteca para conectar com PostgreSQL
+import os # os reads environment variables from the .env file
+from pathlib import Path # path works with file and folder paths
+import psycopg # library to connect to PostgreSQL
 from dotenv import load_dotenv
 
-# carrega variáveis de ambiente do .env para o ambiente do sistema operacional
+# loads environment variables from .env into the operating system environment
 load_dotenv() 
 
-# decisão : Sem o caminho de pastas e url do db hardcoded para rodar em maquinas diferentes de maneira dinamica
+# decision: no hardcoded folder paths or db url, so it runs dynamically on different machines
 
-# caminho do arquivo schema.sql que contém o esquema do banco de dados
+# path of the schema.sql file that contains the database schema
 SCHEMA_PATH = Path(__file__).resolve().parent / "schema.sql" 
-# resolve() retorna o caminho absoluto do arquivo atual
-# parent retorna o diretório pai do arquivo atual
-# "schema.sql" é o nome do arquivo que contém o esquema do banco de dados.
+# resolve() returns the absolute path of the current file
+# parent returns the parent directory of the current file
+# "schema.sql" is the name of the file that contains the database schema.
 
-# variável que armazena a URL de conexão com o banco de dados
-DATABASE_URL = os.environ["DATABASE_URL"] # url é um valor salvo em uma variável de ambiente
+# variable that stores the database connection URL
+DATABASE_URL = os.environ["DATABASE_URL"] # the url is a value saved in an environment variable
 
-# função que retorna uma conexão com o banco de dados
+# function that returns a connection to the database
 def get_connection():
-    return psycopg.connect(DATABASE_URL) # conecta banco com a url 
+    return psycopg.connect(DATABASE_URL) # connects to the database with the url
 
-# função que inicializa o banco de dados com o esquema definido no arquivo schema.sql
+# function that initializes the database with the schema defined in the schema.sql file
 def init_db():
-    with get_connection() as conn: # get_connection() retorna a conexão com o banco de dados
-        with conn.cursor() as cur: # .cursor() cria um cursor para executar comandos SQL
-            cur.execute(SCHEMA_PATH.read_text()) # executa no cursor o comando SQL contido no arquivo schema.sql
+    with get_connection() as conn: # get_connection() returns the database connection
+        with conn.cursor() as cur: # .cursor() creates a cursor to execute SQL commands
+            cur.execute(SCHEMA_PATH.read_text()) # executes on the cursor the SQL command contained in the schema.sql file
 

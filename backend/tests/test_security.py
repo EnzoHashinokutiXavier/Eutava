@@ -1,21 +1,21 @@
 from app.security import hash_password, verify_password
 
-# teste para hash da password
+# test for the password hash
 def test_hash_password():
     password = "my_secure_password"
     hashed = hash_password(password)
     
-    # Verifica se o hash não é None e não é igual à senha original
+    # Checks that the hash is not None and is not equal to the original password
     assert hashed is not None
     assert hashed != password
 
-# teste para verificação da senha
+# test for the password verification
 def test_verify_password():
     password = "my_secure_password"
     hashed = hash_password(password)
     
-    # Verifica se a senha verificada é True para a senha correta
+    # Checks that the verification is True for the correct password
     assert verify_password(hashed, password) is True
     
-    # Verifica se a senha verificada é False para uma senha incorreta
+    # Checks that the verification is False for an incorrect password
     assert verify_password(hashed, "wrong_password") is False
