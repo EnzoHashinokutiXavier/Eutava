@@ -251,7 +251,7 @@ Eutava/
 
 ### Arquivos Principais
 
-**Backend - arquivos python**
+**Backend**
 
 - `__init__.py`: Não há código, mas precisa existir. Arquivo necessário para Python reconhecer diretório como pacote.
 
@@ -340,6 +340,8 @@ Eutava/
   - PasswordHasher( ): classe da biblioteca argon2 com métodos para gerar e verificar hashes de senha
   - hash_password( ): gera o hash pra senha
   - verify_password( ): verifica a senha se o hash bate
+
+- `schema.sql`: SQL que define as tabelas para criação do banco de dados
 
 
 **Frontend**
