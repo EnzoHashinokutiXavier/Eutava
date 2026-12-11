@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Eutava{% endblock %}</title>
 
-    <!-- Está no head para aplicar o tema salvo ANTES da página aparecer (evita "piscar" branco) -->
+    <!-- Placed in the head to apply the saved theme BEFORE the page is shown (avoids a white "flash") -->
     <script>
         const temaSalvo = localStorage.getItem('tema') || 'light';
         document.documentElement.setAttribute('data-bs-theme', temaSalvo);

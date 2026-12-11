@@ -4,7 +4,7 @@ function aplicarTema(tema) {
     document.documentElement.setAttribute('data-bs-theme', tema);
     localStorage.setItem('tema', tema);
 
-    // Troca o ícone: lua no modo claro, sol no modo escuro
+    // Swap the icon: moon in light mode, sun in dark mode
     if (botaoTema) {
         botaoTema.innerHTML = tema === 'dark'
         ? '<i class="bi bi-sun-fill"></i> <span>Light mode</span>'
@@ -13,7 +13,7 @@ function aplicarTema(tema) {
 }
 
 if (botaoTema) {
-    // Mostra o ícone certo quando a página abre
+    // Show the correct icon when the page loads
     aplicarTema(document.documentElement.getAttribute('data-bs-theme'));
 
     botaoTema.addEventListener('click', () => {

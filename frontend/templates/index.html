@@ -5,7 +5,7 @@
     <h1 class="mb-1">Today</h1>
     <p class="text-secondary mb-4">{{ today.strftime('%A, %d/%m/%Y') }} · Welcome back, {{ user }}!</p>
 
-    <!-- como mostrar cada resultado já marcado (tipos vêm do day_info em attendance.py) -->
+    <!-- how to display each already-logged result (types come from day_info in attendance.py) -->
     {% set results = {
         'present': ('success', 'Present'),
         'partial': ('warning', 'Partial'),
@@ -15,11 +15,11 @@
 
     <div class="row g-4">
 
-        <!-- ---------- coluna da esquerda: aulas de hoje ---------- -->
+        <!-- ---------- left column: today's classes ---------- -->
         <div class="col-lg-8">
             <span class="section-title">Today's classes</span>
 
-            <!-- courses: matérias com aula hoje; cada c tem id, name, type, schedules (qtd de aulas), absences e, se for feriado, desc -->
+            <!-- courses: courses with classes today; each c has id, name, type, schedules (number of classes), absences and, if it's a holiday, desc -->
             {% for c in courses %}
                 <div class="today-row">
                     <div class="today-info">
@@ -38,7 +38,7 @@
                     </div>
 
                     {% if c.type == 'pending' %}
-                        <!-- ainda não marcado: cada botão manda um valor diferente de "absences" no mesmo form -->
+                        <!-- not logged yet: each button sends a different "absences" value in the same form -->
                         <form action="{{ url_for('courses.mark_attendance', course_id=c.id) }}" method="post" class="d-flex gap-2">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <input type="hidden" name="date" value="{{ today.isoformat() }}">
@@ -47,7 +47,7 @@
                                 <i class="bi bi-check-lg"></i> Present
                             </button>
 
-                            <!-- falta parcial só faz sentido com 2 aulas ou mais: um item do menu para cada quantidade possível -->
+                            <!-- partial absence only makes sense with 2 or more classes: one menu item for each possible count -->
                             {% if c.schedules > 1 %}
                                 <div class="dropdown">
                                     <button type="button" class="btn btn-outline-warning btn-sm dropdown-toggle" data-bs-toggle="dropdown">
@@ -69,14 +69,14 @@
                                 <i class="bi bi-x-lg"></i> Missed
                             </button>
 
-                            <!-- não teve aula hoje (professor faltou, aula cancelada): action=noclass salva o dia com 0 aulas -->
+                            <!-- no class today (teacher was absent, class cancelled): action=noclass saves the day with 0 classes -->
                             <button type="submit" name="action" value="noclass" class="btn btn-outline-secondary btn-sm">
                                 <i class="bi bi-slash-circle"></i> No class
                             </button>
                         </form>
 
                     {% elif c.type in results %}
-                        <!-- já marcado: mostra o resultado e um botão para desfazer (action=clear apaga o registro do dia) -->
+                        <!-- already logged: shows the result and an undo button (action=clear deletes the day's record) -->
                         {% set color, label = results[c.type] %}
                         <form action="{{ url_for('courses.mark_attendance', course_id=c.id) }}" method="post" class="d-flex align-items-center gap-2">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -100,17 +100,17 @@
             {% endfor %}
         </div>
 
-        <!-- ---------- coluna da direita: todas as matérias --------- -->
+        <!-- ---------- right column: all courses --------- -->
         <div class="col-lg-4">
             <span class="section-title">All courses</span>
 
-            <!-- all_courses: todas as matérias, já ordenadas pela rota (menos faltas sobrando primeiro) -->
+            <!-- all_courses: all courses, already sorted by the route (fewest absences left first) -->
             <div class="overview-card">
                 {% for c in all_courses %}
-                    <!-- porcentagem usada, limitada a 100 para a barra não vazar; se o limite for 0, a barra fica cheia -->
+                    <!-- percentage used, capped at 100 so the bar doesn't overflow; if the limit is 0, the bar is full -->
                     {% set pct = ([c.used / c.max * 100, 100] | min) if c.max else 100 %}
 
-                    <!-- status-safe / status-warn / status-risk definem a cor do ponto, do texto e da barra -->
+                    <!-- status-safe / status-warn / status-risk set the color of the dot, text and bar -->
                     <a href="{{ url_for('courses.course_detail', course_id=c.id) }}" class="overview-row status-{{ c.status }}">
                         <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
                             <span class="d-flex align-items-center gap-2">
