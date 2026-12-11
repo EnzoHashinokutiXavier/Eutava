@@ -723,8 +723,6 @@ AIs used: Claude (VS Code extension) for analyses and recommendations; VS Code's
 - **Reviews**: AI was used to review the readme content, identifying errors and missing parts and giving suggestions for changes and ideas of what to add to the documentation.
 - **Placeholder texts**: There were AI-generated texts temporarily pasted in to structure the documentation, which have already been replaced by original content.
 - **Translation**: The developers' native language is Brazilian Portuguese. Although we know English, we chose to use AI to translate the documentation and comments into English, in order to avoid translation errors.
-  - prompts used:
-    - Enzo - "I need to translate the comments and variables of the backend files into English. Show an editing plan that ensures everything will be translated correctly, do not make changes in meaning due to wrong translation." (claude plan mode)
 
 ## References
 
