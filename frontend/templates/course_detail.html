@@ -20,10 +20,10 @@
         </div>
     </div>
 
-    <!--  cor do Bootstrap e texto para cada status de course_stats -->
+    <!-- Bootstrap color and label for each course_stats status -->
     {% set color = {'safe': 'success', 'warn': 'warning', 'risk': 'danger'}[stats.status] %}
     {% set label = {'safe': 'Safe', 'warn': 'Warning', 'risk': 'At risk'}[stats.status] %}
-    <!-- porcentagem usada, limitada a 100 para a barra não vazar -->
+    <!-- percentage used, capped at 100 so the bar doesn't overflow -->
     {% set pct = ([stats.used / stats.max * 100, 100] | min) if stats.max else 100 %}
     {% set left = stats.max - stats.used %}
 
@@ -59,14 +59,14 @@
             <div class="info-card h-100">
                 <span class="section-title">Weekly schedule</span>
 
-                <!--  schedule é um dict {dia_da_semana: qtd_aulas} -->
+                <!-- schedule is a dict {weekday: number_of_classes} -->
                 {% set weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] %}
                 <div class="week-grid mb-3">
                     {% for name in weekdays %}
-                        {% set qtd = course.schedule.get(loop.index0, 0) %}
-                        <div class="week-day {{ 'active' if qtd }}">
+                        {% set class_count = course.schedule.get(loop.index0, 0) %}
+                        <div class="week-day {{ 'active' if class_count }}">
                             <span class="week-day-name">{{ name }}</span>
-                            <span class="week-day-qtd">{{ qtd if qtd else '–' }}</span>
+                            <span class="week-day-count">{{ class_count if class_count else '–' }}</span>
                         </div>
                     {% endfor %}
                 </div>
@@ -83,7 +83,7 @@
             <div class="info-card h-100">
                 <span class="section-title">Classes cancelled by holidays</span>
 
-                <!-- cancelled vem de holiday_classes (attendance.py) - dias de aula da matéria que caem em feriado -->
+                <!-- cancelled comes from holiday_classes (attendance.py) - the course's class days that fall on a holiday -->
                 {% for c in cancelled %}
                     <div class="history-row">
                         <span class="history-date">
@@ -105,7 +105,7 @@
         </div>
         <div class="col-md-6">
             <div class="info-card h-100">
-                <!-- cabeçalho -->
+                <!-- header -->
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <span class="fw-semibold">{{ month_label }}</span>
                     <div class="d-flex gap-2">
@@ -152,11 +152,11 @@
     <div class="info-card mt-4">
         <span class="section-title">Attendance history</span>
 
-        <!-- uso de ia: ordenar o resultado -->
-        <!-- attendances é um dict {data: (aulas, faltas)}; dictsort ordena pela data e reverse deixa a mais recente em cima -->
+        <!-- AI-assisted: sorting the result -->
+        <!-- attendances is a dict {date: (classes, absences)}; dictsort sorts by date and reverse puts the most recent on top -->
         {% for day, (classes, absences) in course.attendances | dictsort(reverse=True) %}
 
-            <!-- Criar a variavel no namespace para poder ser acessivel mesmo quando loop terminar-->
+            <!-- Create the variable in a namespace so it is still accessible after the loop ends -->
             {% set ns = namespace(holiday=none) %}
             {% for start, end, desc in course.holidays %}
                 {% if start <= day and day <= end %}
@@ -193,7 +193,7 @@
         {% endfor %}
     </div>
     
-    <!-- uso de ia: auxiliar logica do modal -->
+    <!-- AI-assisted: help with the modal logic -->
     <div class="modal fade" id="dayModal" tabindex="-1" aria-hidden="true"
         data-used="{{ stats.used }}" data-max="{{ stats.max }}">
         <div class="modal-dialog modal-dialog-centered">
@@ -266,11 +266,11 @@
         const missedInput = document.getElementById('dm-missed');
         const forecast = document.getElementById('dm-forecast');
 
-        const used = Number(modal.dataset.used);   // faltas usadas hoje na matéria
+        const used = Number(modal.dataset.used);   // absences used so far in the course
         const max = Number(modal.dataset.max);
 
-        let dayMissed = 0;   // quantas faltas esse dia já conta antes de editar
-        let baseHeld = 1;    // quantas aulas usar quando clicar Present/Absent num dia "No class"
+        let dayMissed = 0;   // how many absences this day already counts before editing
+        let baseHeld = 1;    // how many classes to use when clicking Present/Absent on a "No class" day
 
         function setValues(held, missed) {
             held = Math.max(0, held);
@@ -288,8 +288,8 @@
             forecast.classList.toggle('text-danger', after > max);
         }
 
-        // uso de ia: script auxiliar do modal
-        // quando o modal abre: lê os data- do botão do dia clicado
+        // AI-assisted: modal helper script
+        // when the modal opens: read the data- attributes of the clicked day's button
         modal.addEventListener('show.bs.modal', (event) => {
             const btn = event.relatedTarget;
             const d = btn.dataset;
@@ -304,7 +304,7 @@
             if (d.type === 'pending') status = 'Today — not logged yet';
             document.getElementById('dm-status').textContent = status;
 
-            // "Reset to default" só faz sentido se o dia tem registro no banco
+            // "Reset to default" only makes sense if the day has a record in the database
             document.getElementById('dm-reset').hidden = (status !== 'Logged');
 
             dayMissed = Number(d.missed);
@@ -312,7 +312,7 @@
             setValues(Number(d.held), Number(d.missed));
         });
 
-        // atalhos
+        // shortcuts
         document.getElementById('opt-present').addEventListener('change', () => {
             setValues(Number(heldInput.value) || baseHeld, 0);
         });
@@ -324,7 +324,7 @@
             setValues(0, 0);
         });
 
-        // botões − e +
+        // − and + buttons
         document.querySelectorAll('[data-step]').forEach((btn) => {
             btn.addEventListener('click', () => {
                 let held = Number(heldInput.value);

@@ -1,20 +1,20 @@
 /* =========================================================
-   Variaveis
+   Variables
 */
 
-/* Cores que valem nos dois temas */
+/* Colors shared by both themes */
 :root {
     --eutava-green: #10c99a;
     --eutava-red: #ef4444;
     --eutava-amber: #f5a524;
 }
 
-/* Tema escuro. O claro usa o padrão do Bootstrap */
+/* Dark theme. The light theme uses Bootstrap's default */
 [data-bs-theme="dark"] {
-    --bs-body-bg: #111111;           /* fundo da página */
-    --bs-body-color: #f2f2f2;        /* texto principal */
-    --bs-secondary-color: #9a9a9a;   /* texto apagado */
-    --bs-tertiary-bg: #1c1c1c;       /* cards e item ativo do menu */
+    --bs-body-bg: #111111;           /* page background */
+    --bs-body-color: #f2f2f2;        /* main text */
+    --bs-secondary-color: #9a9a9a;   /* muted text */
+    --bs-tertiary-bg: #1c1c1c;       /* cards and active menu item */
     --bs-border-color: #262626;
 }
 
@@ -30,7 +30,7 @@ body {
 
 /* =========================================================
    Layout (layout.html)
-   .app = sidebar + conteúdo lado a lado
+   .app = sidebar + content side by side
 */
 
 .app {
@@ -39,13 +39,13 @@ body {
 }
 
 .main-content {
-    flex: 1;                 /* ocupa o resto da largura */
+    flex: 1;                 /* takes up the remaining width */
     padding: 40px;
 }
 
 .page {
-    max-width: 1100px;       /* conteúdo não estica demais em tela grande */
-    margin: 0 auto;          /* centraliza */
+    max-width: 1100px;       /* content doesn't stretch too wide on large screens */
+    margin: 0 auto;          /* centers it */
 }
 
 
@@ -55,12 +55,12 @@ body {
 
 .sidebar {
     width: 250px;
-    flex-shrink: 0;          /* não deixa a sidebar encolher */
+    flex-shrink: 0;          /* keeps the sidebar from shrinking */
     display: flex;
-    flex-direction: column;  /* logo, menu e rodapé um embaixo do outro */
+    flex-direction: column;  /* logo, menu and footer stacked vertically */
     padding: 24px 16px;
     border-right: 1px solid var(--bs-border-color);
-    position: sticky;        /* fica parada quando o conteúdo rola */
+    position: sticky;        /* stays in place when the content scrolls */
     top: 0;
     height: 100vh;
 }
@@ -79,7 +79,7 @@ body {
 
 .logo {
     display: grid;
-    place-items: center;     /* centraliza o "E" no quadrado */
+    place-items: center;     /* centers the "E" in the square */
     width: 32px;
     height: 32px;
     border-radius: 8px;
@@ -99,7 +99,7 @@ body {
 .sidebar-menu a {
     display: flex;
     align-items: center;
-    gap: 12px;               /* espaço entre ícone e texto */
+    gap: 12px;               /* space between icon and text */
     padding: 10px 12px;
     border-radius: 10px;
     color: var(--bs-secondary-color);
@@ -112,17 +112,17 @@ body {
     color: var(--bs-body-color);
 }
 
-/* --- Rodapé: botão de tema + usuário --- */
+/* --- Footer: theme button + user --- */
 
 .sidebar-footer {
-    margin-top: auto;        /* empurra o rodapé para o fim da sidebar */
+    margin-top: auto;        /* pushes the footer to the bottom of the sidebar */
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-/* botão de tema com a mesma cara dos itens do menu */
-.btn-tema {
+/* theme button styled like the menu items */
+.btn-theme {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -136,7 +136,7 @@ body {
     cursor: pointer;
 }
 
-.btn-tema:hover {
+.btn-theme:hover {
     background: var(--bs-tertiary-bg);
     color: var(--bs-body-color);
 }
@@ -155,8 +155,8 @@ body {
     flex-shrink: 0;
     display: grid;
     place-items: center;
-    border-radius: 50%;                       /* círculo */
-    background: rgba(16, 201, 154, 0.15);   /* verde bem transparente */
+    border-radius: 50%;                       /* circle */
+    background: rgba(16, 201, 154, 0.15);   /* very transparent green */
     color: var(--eutava-green);
     font-size: 0.85rem;
     font-weight: 600;
@@ -169,11 +169,11 @@ body {
 }
 
 .user-name {
-    flex: 1;                     /* ocupa o espaço e empurra o logout para a direita */
+    flex: 1;                     /* fills the space and pushes logout to the right */
     font-weight: 500;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;     /* nome muito longo vira "Ana Souza Pe..." */
+    text-overflow: ellipsis;     /* a very long name becomes "Ana Souza Pe..." */
 }
 
 .btn-logout {
@@ -281,14 +281,14 @@ body {
 }
 
 .buttons-limits input:focus {
-    outline: none;                                   /* tira o contorno branco */
+    outline: none;                                   /* removes the white outline */
     border-radius: 6px;
-    background: var(--bs-secondary-bg);              /* fundo leve enquanto está editando */
+    background: var(--bs-secondary-bg);              /* subtle background while editing */
 }
 
 .buttons-limits input::-webkit-inner-spin-button,
 .buttons-limits input::-webkit-outer-spin-button {
-    -webkit-appearance: none;  /* tira as setinhas */
+    -webkit-appearance: none;  /* removes the spinner arrows */
     margin: 0;
 }
 
@@ -319,7 +319,7 @@ body {
     color: var(--bs-body-color);
 }
 
-/* Cancel e Create course alinhados à direita */
+/* Cancel and Create course aligned to the right */
 .finish-buttons {
     display: flex;
     justify-content: flex-end;
@@ -340,7 +340,7 @@ body {
 
 .sidebar-add:hover {
     color: #062b21;
-    background: #0eb68b;             /* verde um pouco mais escuro */
+    background: #0eb68b;             /* slightly darker green */
 }
 
 .btn-edit {
@@ -364,10 +364,10 @@ body {
    Home (index.html)
 */
 
-/* uma linha por matéria com aula hoje */
+/* one row per course with classes today */
 .today-row {
     display: flex;
-    flex-wrap: wrap;                 /* no celular os botões descem para a linha de baixo */
+    flex-wrap: wrap;                 /* on mobile the buttons wrap to the next line */
     align-items: center;
     justify-content: space-between;
     gap: 12px;
@@ -379,7 +379,7 @@ body {
 
 .today-info {
     display: flex;
-    flex-direction: column;          /* nome em cima, quantidade de aulas embaixo */
+    flex-direction: column;          /* name on top, number of classes below */
 }
 
 .today-name {
@@ -397,10 +397,10 @@ body {
 .overview-card {
     border-radius: 14px;
     background: var(--bs-tertiary-bg);
-    overflow: hidden;                /* o hover das linhas respeita os cantos arredondados */
+    overflow: hidden;                /* row hover respects the rounded corners */
 }
 
-/* cada linha é um link para a matéria */
+/* each row is a link to the course */
 .overview-row {
     display: block;
     padding: 14px 16px;
@@ -412,7 +412,7 @@ body {
 }
 
 .overview-row:first-child {
-    border-top: none;                /* sem linha em cima da primeira */
+    border-top: none;                /* no border above the first one */
 }
 
 .overview-row:hover {
@@ -420,7 +420,7 @@ body {
     color: var(--bs-body-color);
 }
 
-/* a classe de status só define a cor; ponto, texto e barra usam a mesma variável */
+/* the status class only sets the color; dot, text and bar use the same variable */
 .status-safe { --status-color: var(--eutava-green); }
 .status-warn { --status-color: var(--eutava-amber); }
 .status-risk { --status-color: var(--eutava-red); }
@@ -436,13 +436,13 @@ body {
 .status-text {
     color: var(--status-color);
     font-size: 0.9rem;
-    white-space: nowrap;             /* "10 absences left" não quebra em duas linhas */
+    white-space: nowrap;             /* "10 absences left" doesn't wrap onto two lines */
 }
 
 .status-bar {
     height: 4px;
     border-radius: 4px;
-    background: var(--bs-border-color);   /* trilho */
+    background: var(--bs-border-color);   /* track */
 }
 
 .status-bar-fill {
@@ -453,15 +453,15 @@ body {
 
 
 /* =========================================================
-   Lista de matérias (courses.html)
+   Course list (courses.html)
 */
 
-/* o card inteiro é um <a>, por isso display: block e sem sublinhado */
+/* the whole card is an <a>, hence display: block and no underline */
 .course-card {
     display: block;
-    height: 100%;                            /* cards da mesma linha com a mesma altura */
+    height: 100%;                            /* cards in the same row have the same height */
     padding: 18px 16px;
-    border: 1px solid transparent;           /* borda invisível, para o hover não "pular" 1px */
+    border: 1px solid transparent;           /* invisible border so the hover doesn't "jump" 1px */
     border-radius: 14px;
     background: var(--bs-tertiary-bg);
     color: var(--bs-body-color);
@@ -470,9 +470,9 @@ body {
 }
 
 .course-card:hover {
-    border-color: rgba(16, 201, 154, 0.5);   /* verde do projeto, meio transparente */
+    border-color: rgba(16, 201, 154, 0.5);   /* project green, semi-transparent */
     color: var(--bs-body-color);
-    transform: translateY(-2px);             /* sobe um pouquinho */
+    transform: translateY(-2px);             /* lifts up slightly */
 }
 
 .course-card-name {
@@ -480,7 +480,7 @@ body {
     font-weight: 600;
 }
 
-/* iniciais dos dias da semana */
+/* weekday initials */
 .mini-days {
     display: flex;
     gap: 4px;
@@ -503,33 +503,33 @@ body {
     color: var(--eutava-green);
 }
 
-/* barra de progresso mais fina que a padrão do Bootstrap (16px) */
+/* progress bar thinner than Bootstrap's default (16px) */
 .progress-thin {
     --bs-progress-height: 6px;
 }
 
 
 /* =========================================================
-   Detalhes da matéria (course_detail.html)
+   Course details (course_detail.html)
 */
 
-/* card da página de detalhes (faltas, etc.) */
+/* details page card (absences, etc.) */
 .info-card {
     background: var(--bs-tertiary-bg);
     border-radius: 14px;
     padding: 18px 16px;
 }
 
-/* faixa com os 7 dias da semana no card de horário */
+/* strip with the 7 weekdays in the schedule card */
 .week-grid {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);   /* 7 colunas de largura igual */
+    grid-template-columns: repeat(7, 1fr);   /* 7 equal-width columns */
     gap: 6px;
 }
 
 .week-day {
     display: flex;
-    flex-direction: column;      /* nome do dia em cima, quantidade embaixo */
+    flex-direction: column;      /* day name on top, count below */
     align-items: center;
     gap: 4px;
     padding: 10px 0;
@@ -538,7 +538,7 @@ body {
     color: var(--bs-secondary-color);
 }
 
-/* dia com aula */
+/* day with classes */
 .week-day.active {
     background: rgba(16, 201, 154, 0.15);
     color: var(--eutava-green);
@@ -549,12 +549,12 @@ body {
     font-weight: 500;
 }
 
-.week-day-qtd {
+.week-day-count {
     font-size: 1.1rem;
     font-weight: 600;
 }
 
-/* uma linha por dia marcado no histórico de presenças */
+/* one row per logged day in the attendance history */
 .history-row {
     display: flex;
     align-items: center;
@@ -564,11 +564,11 @@ body {
 }
 
 .history-row:first-of-type {
-    border-top: none;            /* sem linha em cima da primeira */
+    border-top: none;            /* no border above the first one */
 }
 
 .history-date {
-    flex: 1;                     /* ocupa o espaço e empurra o resto para a direita */
+    flex: 1;                     /* fills the space and pushes the rest to the right */
     font-weight: 500;
 }
 
@@ -705,14 +705,14 @@ button.cal-day:hover {
 }
 
 
-.btn-check:checked + .dm-option { /* atalho selecionado (mesmo truque do .day-pill) */
+.btn-check:checked + .dm-option { /* selected shortcut (same trick as .day-pill) */
     background: color-mix(in srgb, var(--eutava-green) 15%, transparent);
     border-color: var(--eutava-green);
     color: var(--eutava-green);
 }
 
 
-.dm-steppers {  /* caixa dos contadores */
+.dm-steppers {  /* box holding the counters */
     background: var(--bs-secondary-bg);
     border-radius: 12px;
     padding: 4px 16px;
@@ -726,7 +726,7 @@ button.cal-day:hover {
 }
 
 .dm-row + .dm-row {
-    border-top: 1px solid var(--bs-border-color);   /* linha entre os dois */
+    border-top: 1px solid var(--bs-border-color);   /* divider line between the two */
 }
 
 .dm-stepper {
@@ -758,7 +758,7 @@ button.cal-day:hover {
 */
 @media (max-width: 767.98px) {
 
-    /* conteúdo embaixo da barra, em vez de ao lado */
+    /* content below the bar instead of beside it */
     .app {
         flex-direction: column;
     }
@@ -767,30 +767,30 @@ button.cal-day:hover {
         padding: 24px 16px;
     }
 
-    /* --- Barra --- */
+    /* --- Bar --- */
 
     .sidebar {
         width: 100%;
         height: auto;
-        flex-direction: row;          /* itens lado a lado */
-        flex-wrap: wrap;              /* deixa quebrar em duas linhas */
+        flex-direction: row;          /* items side by side */
+        flex-wrap: wrap;              /* allows wrapping onto two lines */
         align-items: center;
         padding: 12px 16px 0;
         border-right: none;
         border-bottom: 1px solid var(--bs-border-color);
-        background: var(--bs-body-bg);  /* sem isso o conteúdo aparece por trás ao rolar */
-        z-index: 10;                  /* fica por cima do conteúdo */
+        background: var(--bs-body-bg);  /* without this, content shows through when scrolling */
+        z-index: 10;                  /* stays above the content */
     }
 
-    /* --- Menu em abas (linha 2) --- */
+    /* --- Tab menu (row 2) --- */
 
     .sidebar-menu {
-        order: 3;                     /* vai para depois do rodapé */
-        width: 100%;                  /* ocupa a linha toda e força a quebra */
+        order: 3;                     /* goes after the footer */
+        width: 100%;                  /* takes the full row and forces the wrap */
         flex-direction: row;
         gap: 20px;
         margin-top: 12px;
-        overflow-x: auto;             /* em tela muito estreita, rola para o lado */
+        overflow-x: auto;             /* on very narrow screens, scrolls horizontally */
     }
 
     .sidebar-menu a {
@@ -801,7 +801,7 @@ button.cal-day:hover {
     }
 
     .sidebar-menu a i {
-        display: none;                /* as abas não têm ícone */
+        display: none;                /* tabs have no icon */
     }
 
     .sidebar-menu a:hover,
@@ -810,34 +810,34 @@ button.cal-day:hover {
     }
 
     .sidebar-menu a.active {
-        border-bottom-color: var(--eutava-green);   /* sublinhado verde */
+        border-bottom-color: var(--eutava-green);   /* green underline */
     }
 
-    /* --- Rodapé vira só ícones, à direita do logo (linha 1) --- */
+    /* --- Footer becomes icons only, to the right of the logo (row 1) --- */
 
-    /* Add Course vira um quadrado só com o "+", do tamanho do logo */
+    /* Add Course becomes a square with just the "+", the same size as the logo */
     .sidebar-add {
         width: 32px;
         height: 32px;
         display: grid;
-        place-items: center;          /* centraliza o "+" */
+        place-items: center;          /* centers the "+" */
         margin-top: 0;
-        margin-left: auto;            /* empurra ele e o rodapé para a direita */
+        margin-left: auto;            /* pushes it and the footer to the right */
         padding: 0;
     }
 
     .sidebar-add span {
-        display: none;                /* esconde o texto "Add Course" */
+        display: none;                /* hides the "Add Course" text */
     }
 
     .sidebar-footer {
         margin-top: 0;
-        margin-left: 8px;             /* o Add Course já empurrou tudo; aqui é só o espaço entre eles */
+        margin-left: 8px;             /* Add Course already pushed everything over; this is just the gap between them */
         flex-direction: row;
         align-items: center;
     }
 
-    .btn-tema {
+    .btn-theme {
         width: auto;
         padding: 8px;
     }
@@ -847,10 +847,10 @@ button.cal-day:hover {
         padding: 0;
     }
 
-    .btn-tema span,
-    .user-card .avatar,           /* só o avatar da sidebar, não o da página de settings */
+    .btn-theme span,
+    .user-card .avatar,           /* only the sidebar avatar, not the one on the settings page */
     .user-name {
-        display: none;                /* no celular, só ícones */
+        display: none;                /* on mobile, icons only */
     }
 
     .day-pills {
@@ -859,7 +859,7 @@ button.cal-day:hover {
 
     .day-pill {
         flex: 1;
-        min-width: 0;        /* deixa o botão encolher até o limite do texto */
+        min-width: 0;        /* lets the button shrink down to the width of its text */
         padding: 10px 0;
         text-align: center;
     }

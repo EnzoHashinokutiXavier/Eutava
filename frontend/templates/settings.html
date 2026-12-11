@@ -14,7 +14,7 @@
 
             <div class="photo-user">
                 {% set parts = name.split() %}
-                <!-- uso de ia na logica de captura da incial de nome da conta -->
+                <!-- AI-assisted: logic for extracting the initials of the account name -->
                 <div class="avatar avatar-lg">
                     {% if parts %}
                         {{ (parts[0][0] ~ (parts[-1][0] if parts|length > 1 else ''))|upper }}
@@ -24,7 +24,7 @@
 
             <div class="flex-grow-1 w-100 d-flex flex-column gap-4">
 
-                <!-- trocar nome - POST para change_name -->
+                <!-- change name - POST to change_name -->
                 <form action="{{ url_for('change_name') }}" method="POST">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <label for="account_name" class="section-title">Name</label>
@@ -34,7 +34,7 @@
                     </div>
                 </form>
 
-                <!-- trocar email - POST para change_email -->
+                <!-- change email - POST to change_email -->
                 <form action="{{ url_for('change_email') }}" method="POST">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <label for="account_email" class="section-title">Email</label>
@@ -56,7 +56,7 @@
                     </div>
                 </form>
 
-                <!-- excluir conta, o botão abre o modal-->
+                <!-- delete account; the button opens the modal -->
                 <button type="button" class="btn btn-outline-danger align-self-start" data-bs-toggle="modal" data-bs-target="#deleteAccountModal">
                     <i class="bi bi-trash"></i> Delete account
                 </button>
@@ -65,8 +65,8 @@
         </div>
     </div>
 
-    <!-- uso de ia para classe de modal com bootstrap-->
-    <!-- modal de confirmação POST para delete_account exigindo senha -->
+    <!-- AI-assisted: Bootstrap modal class -->
+    <!-- confirmation modal that POSTs to delete_account, requiring the password -->
     <div class="modal fade" id="deleteAccountModal" tabindex="-1" aria-labelledby="deleteAccountTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <form class="modal-content" action="{{ url_for('delete_account') }}" method="POST">

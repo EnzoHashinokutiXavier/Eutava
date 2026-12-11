@@ -3,23 +3,23 @@
 {% block main_content %}
   <h1 class="mb-4">My courses</h1>
 
-  <!-- cor do Bootstrap e texto para cada status de course_stats -->
+  <!-- Bootstrap color and label for each course_stats status -->
   {% set colors = {'safe': 'success', 'warn': 'warning', 'risk': 'danger'} %}
   {% set labels = {'safe': 'Safe', 'warn': 'Warning', 'risk': 'At risk'} %}
-  <!-- iniciais dos dias, com 0 = segunda (igual ao weekday() do Python) -->
+  <!-- weekday initials, with 0 = Monday (same as Python's weekday()) -->
   {% set days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'] %}
 
-  <!-- percorre a lista "courses" enviada por list_courses; cada c é um dict com id, name, schedule, used, max e status -->
+  <!-- iterates over the "courses" list sent by list_courses; each c is a dict with id, name, schedule, used, max and status -->
   <div class="row g-3">
     {% for c in courses %}
       {% set color = colors[c.status] %}
-      <!-- porcentagem usada, limitada a 100 para a barra não vazar; se o limite for 0, a barra fica cheia -->
+      <!-- percentage used, capped at 100 so the bar doesn't overflow; if the limit is 0, the bar is full -->
       {% set pct = ([c.used / c.max * 100, 100] | min) if c.max else 100 %}
       {% set left = c.max - c.used %}
 
-      <!-- 3 cards por linha no desktop, 2 no tablet, 1 no celular -->
+      <!-- 3 cards per row on desktop, 2 on tablet, 1 on mobile -->
       <div class="col-md-6 col-lg-4">
-        <!-- o card inteiro é o link -->
+        <!-- the whole card is the link -->
         <a href="{{ url_for('courses.course_detail', course_id=c.id) }}" class="course-card">
 
           <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
@@ -46,7 +46,7 @@
         </a>
       </div>
 
-    <!-- o else do for do Jinja só roda quando a lista está vazia (usuário ainda não tem matérias) #} -->
+    <!-- Jinja's for-else only runs when the list is empty (user has no courses yet) -->
     {% else %}
       <div class="col-12">
         <div class="info-card text-center py-5">

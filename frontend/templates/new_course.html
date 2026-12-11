@@ -1,13 +1,13 @@
 {% extends "layout.html" %}
 {% block title %}New Course{% endblock %}
 {% block main_content %}
-    <!-- o link de voltar para a lista de matérias -->
+    <!-- link back to the course list -->
     <a href="{{ url_for('courses.list_courses') }}" class="link-secondary link-underline-opacity-0 mb-3 d-inline-flex align-items-center gap-1">
         <i class="bi bi-chevron-left"></i> Back
     </a>
     <h1 class="mb-5">New Course</h1>
 
-    <!-- Inicio do formulario de criação de matéria -->
+    <!-- Start of the course creation form -->
     <form method="post" novalidate>
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
@@ -18,7 +18,7 @@
 
         <label class="section-title">Dates</label>
 
-        <!-- Datas de intervalo da matéria -->
+        <!-- Course date range -->
         <div class="mb-4 row g-2">
             <div class="col-12 col-md-6">
                 <label for="start_date" class="form-label small text-body-secondary">Starts</label>
@@ -30,19 +30,19 @@
             </div>
         </div>
 
-        <!-- Campo dos dias da semana em que há aula -->
+        <!-- Field for the weekdays that have classes -->
         <div class="mb-3">        
             <label class="section-title">Weekly Schedule</label>
             <p class="text-body-secondary small">Pick the days you have this class and how many classes each day.</p>
             <div class="day-pills">
                 {% for day in weekdays %}
                     <input type="checkbox" class="btn-check" id="day_{{ loop.index0 }}" data-day="{{ loop.index0 }}" onchange="toggleDay(this.dataset.day)">
-                    <!-- loop.index0 representa o índice do dia da semana e day[:3] representa os três primeiros caracteres do nome do dia -->
+                    <!-- loop.index0 is the weekday index and day[:3] is the first three characters of the day name -->
                     <label class="day-pill" for="day_{{ loop.index0 }}">{{ day[:3] }}</label>
                 {% endfor %}                
             </div>
 
-            <!-- Campo de entrada para a quantidade de aulas por dia -->
+            <!-- Input field for the number of classes per day -->
             <div class="schedule-box">
                 {% for day in weekdays %}
                     <div class="day-row" id="row_{{ loop.index0 }}" hidden>
@@ -53,7 +53,7 @@
             </div>
         </div>
         
-        <!-- Limite de faltas -->
+        <!-- Absence limit -->
         <label for="absence_limit" class="section-title">Absence Limit</label>
         <div class="mb-3 absence-limit-box d-flex justify-content-between align-items-center">
             <div class="">
@@ -61,13 +61,13 @@
                 <label class="text-body-secondary small">Enter the maximum number of absences allowed</label>
             </div>
             <div class="buttons-limits">
-                <button type="button" class="buttons-limits-btn" onclick="changeLimite(-1)">−</button>
+                <button type="button" class="buttons-limits-btn" onclick="changeLimit(-1)">−</button>
                 <input type="number" id="absence_limit" name="absence_limit" value="{{ request.form.get('absence_limit', 20) }}" min="0" required>
-                <button type="button" class="buttons-limits-btn" onclick="changeLimite(1)">+</button>
+                <button type="button" class="buttons-limits-btn" onclick="changeLimit(1)">+</button>
             </div>
         </div>
 
-        <!-- Campo de configuração para o status padrão de presença -->
+        <!-- Setting for the default attendance status -->
         <label class="section-title">Days you don't log count as</label>
         <div class="presence-toggle mb-2 ">
             <input type="radio" class="btn-check" name="default_presence" id="presence_on" value="on" checked>
@@ -90,17 +90,17 @@
 
 {% block scripts %}
     <script>
-        // mostra a linha do dia quando marca, esconde quando desmarca
+        // show the day's row when checked, hide it when unchecked
         function toggleDay(i) {
-            const marcado = document.getElementById('day_' + i).checked;
-            const linha = document.getElementById('row_' + i);
+            const isChecked = document.getElementById('day_' + i).checked;
+            const row = document.getElementById('row_' + i);
 
-            linha.hidden = !marcado;
-            linha.querySelector('input').disabled = !marcado;  // desabilitado não é enviado pro Flask
+            row.hidden = !isChecked;
+            row.querySelector('input').disabled = !isChecked;  // disabled inputs are not submitted to Flask
         }
 
-        // função para aumentar/diminuir o limite de faltas na interface
-        function changeLimite(step) {
+        // increase/decrease the absence limit in the UI
+        function changeLimit(step) {
             const input = document.getElementById('absence_limit');
             input.value = Math.max(0, Number(input.value) + step);
         }
