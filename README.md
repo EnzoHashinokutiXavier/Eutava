@@ -1,20 +1,20 @@
 # Eutava
 #### Video Demo:  [Final Project Video - CS50x](https://www.youtube.com/watch?v=7M7oyE2nNZ0)
 #### Description:
-O **Eutava** é um site feito para que estudantes tenham controle sobre suas quantias de faltas em seu ambiente acadêmico.   
+**Eutava** is a website built so that students can keep track of how many absences they have in their academic life.   
 
-As faltas possuem extrema importância na vida do estudante, pois se deixar passar o limite elas podem reprovar o aluno em uma matéria independentemente de seu desempenho nas atividades e provas.
-Durante a faculdade, nós (Enzo e Augusto) percebemos que não poderíamos confiar no site da faculdade para conferir quantas faltas havíamos tido em cada matéria do curso por depender de quando os professores lançavam no sistema as faltas.
-Um método de tentar lidar com esse problema é o uso de planilhas para anotar os dias que esteve presente ou não nas aulas, porém isso exige que o aluno calcule o total de faltas, quantas aulas ainda pode faltar, além de ser grande a chance de em vários dias o aluno esquecer de anotar em sua planilha. Ou seja, é um caminho desgastante com grande chance de abandono.
+Absences are extremely important in a student's life, because if they let them go past the limit, the student can fail a course regardless of their performance in assignments and exams.
+During college, we (Enzo and Augusto) realized that we could not rely on the college's website to check how many absences we had in each course of our program, because it depended on when the professors entered the absences into the system.
+One way to try to deal with this problem is to use spreadsheets to write down the days you attended class or not, but this requires the student to calculate the total number of absences and how many more classes they can still miss, and there is a high chance that on many days the student will forget to write it down in the spreadsheet. In other words, it is an exhausting path with a high chance of being abandoned.
 
-Sendo ambos estudantes de Engenharia de Software, nós decidimos que poderíamos construir uma solução a esse problema de fácil acesso com um site. Com os conhecimentos adquiridos pelo CS50 trouxemos essa abordagem para construir nosso projeto final do curso, trabalhando em equipe para fortalecer nossas experiências e portfólios.
-O Eutava foi planejado para facilitar o controle do aluno sobre as faltas em suas matérias de seu curso. O aluno marca se prefere que em suas matérias seja marcado automaticamente em cada dia de aula como presença ou falta, podendo mudar o registro de cada dia a qualquer momento.
-O site também calcula para o aluno quantas faltas do limite ele já usou e quantas ele ainda tem disponível, para que ele possa planejar sua rotina com facilidade e não acabar excedendo o limite de faltas pela falta de controle.
+Since we are both Software Engineering students, we decided we could build an easily accessible solution to this problem with a website. With the knowledge acquired in CS50, we brought this approach to build our final project for the course, working as a team to strengthen our experience and portfolios.
+Eutava was designed to make it easier for students to keep track of the absences in the courses of their program. The student selects whether they prefer each class day of their courses to be automatically marked as present or absent, and can change the record of any day at any time.
+The website also calculates for the student how many absences of the limit they have already used and how many they still have available, so they can easily plan their routine and not end up exceeding the absence limit because of a lack of control.
  
-O nome Eutava se origina de "eu tava", jeito informal de dizer "eu estava (presente)" no português brasileiro.  
-A página inicial mostra as aulas de hoje, permitindo ao usuário marcar a presença com um clique, e ao lado um resumo de todas as matérias, cada uma com um status (Safe, Warning ou At risk), começando pelas que estão mais perto do limite. Assim, o aluno vê com prioridade quais matérias pedem mais atenção.
+The name Eutava comes from "eu tava", an informal way of saying "eu estava (presente)" ("I was (present)") in Brazilian Portuguese.  
+The home page shows today's classes, letting the user mark attendance with one click, and next to it a summary of all courses, each with a status (Safe, Warning or At risk), starting with the ones closest to the limit. This way, the student sees first which courses need the most attention.
 
-**O projeto foi realizado como trabalho final do CS50x (Harvard) dos estudantes Enzo Hashinokuti e Augusto Correa. Servindo como uma oportunidade de estudo e experimentação de novas tecnologias, além de servir como um projeto para exibir em portfólio pelo trabalho em equipe realizado durante todo o desenvolvimento.**
+**This project was made as the CS50x (Harvard) final project by students Enzo Hashinokuti and Augusto Correa. It served as an opportunity to study and experiment with new technologies, as well as a project to showcase in our portfolios for the teamwork carried out throughout the entire development.**
 
 ---
 
@@ -41,542 +41,542 @@ City: Dourados-MS (Brasil/Brazil)
 
 ### Interface
 
-- **Sidebar**: barra lateral com links para Today, Courses, Holidays e Settings, além do botão "Add Course" para criar uma matéria.
-- **Cartão do usuário**: no rodapé da sidebar aparece o nome do usuário, um avatar com as iniciais do nome e o botão de logout.
-- **Modo claro e escuro**: botão na sidebar para alternar o tema. A escolha fica salva no localStorage do navegador e é aplicada no head antes da página aparecer para não piscar a tela.
-- **Mensagens de aviso**: depois de cada ação aparece uma mensagem flash de sucesso, erro ou informação.
+- **Sidebar**: side bar with links to Today, Courses, Holidays and Settings, plus the "Add Course" button to create a course.
+- **User card**: at the bottom of the sidebar, the user's name, an avatar with the initials of their name and the logout button are shown.
+- **Light and dark mode**: button in the sidebar to switch the theme. The choice is saved in the browser's localStorage and is applied in the head before the page appears, so the screen doesn't flash.
+- **Notice messages**: after each action, a flash message of success, error or information is shown.
 
-### Conta
+### Account
 
-- **Cadastro**: nome, email e senha. Com validação de email da biblioteca email-validator e verificação de tamanho da senha (mínimo de 8 caracteres).
-- **Email**: é salvo em letras minúsculas e normalizado no cadastro e na troca de email.
-- **Login e logout**: as senhas são guardadas com hash Argon2. Se o usuário já estiver logado e abrir a página de login, volta para a página inicial com um aviso.
-- **Sessão**: a sessão dura dois dias. O tempo de duração pode ser alterado em `app.permanent_session_lifetime`, no [main.py](backend/app/main.py).
-- **Páginas protegidas**: só quem está logado acessa as páginas do site. Cada usuário só vê, edita e apaga as próprias matérias e feriados.
-- **Sessão inválida**: se a sessão apontar para uma conta que não existe mais (por exemplo, excluída enquanto o usuário continuava logado), ela é limpa e o usuário volta para o login.
-- **Página de configurações**: 
-  - **Trocar nome**: usuário pode trocar o nome da conta a qualquer momento
-  - **Trocar email**: usuário informa novo email e confirma senha da conta para verificação de segurança
-  - **Troca de senha**: pede a senha atual e a confirmação da nova senha, não aceita uma senha nova igual à atual.
-  - **Exclusão de conta**: pede a senha para confirmar. Ao excluir a conta, todas as matérias, presenças e feriados do usuário também são apagados automaticamente do banco de dados pelo cascade.
+- **Registration**: name, email and password. With email validation from the email-validator library and a password length check (minimum of 8 characters).
+- **Email**: it is saved in lowercase and normalized on registration and when changing the email.
+- **Login and logout**: passwords are stored with an Argon2 hash. If the user is already logged in and opens the login page, they are sent back to the home page with a notice.
+- **Session**: the session lasts two days. The duration can be changed in `app.permanent_session_lifetime`, in [main.py](backend/app/main.py).
+- **Protected pages**: only logged-in users can access the website's pages. Each user can only see, edit and delete their own courses and holidays.
+- **Invalid session**: if the session points to an account that no longer exists (for example, deleted while the user was still logged in), it is cleared and the user is sent back to the login page.
+- **Settings page**: 
+  - **Change name**: the user can change the account name at any time
+  - **Change email**: the user enters the new email and confirms the account password for security verification
+  - **Change password**: asks for the current password and confirmation of the new password, and does not accept a new password equal to the current one.
+  - **Account deletion**: asks for the password to confirm. When the account is deleted, all of the user's courses, attendance records and holidays are also automatically deleted from the database by the cascade.
 
-### Matérias
+### Courses
 
-- **Informações**: cada matéria tem nome, limite de faltas, presença padrão e período marcado por data de início e de fim.
-- **My courses**: /courses contém os cards com o status, os dias da semana com aula, a barra de faltas e quantas faltas sobram ("X left", "None left" ou "X over" quando o limite foi passado). Sem matérias cadastradas, aparece o botão "Create your first course".
-- **Grade semanal**: usuário informa quantas aulas a matéria tem para cada dia da semana.
-- **Validações**: o formulário exige o nome, não aceita limite de faltas negativo nem data final antes da inicial, precisa de pelo menos um dia da semana com aula e o número de aulas tem que ser positivo.
-- **Editar**: tem como editar as informações da matéria com um formulário que já abre preenchido com os dados atuais.
-  - **Excluir matéria**: na tela de edição é possível excluir matéria com confirmação, as grades e presenças são apagadas junto pelo cascade
+- **Information**: each course has a name, an absence limit, a default presence and a period set by a start date and an end date.
+- **My courses**: /courses contains the cards with the status, the weekdays with classes, the absences bar and how many absences are left ("X left", "None left" or "X over" when the limit has been exceeded). With no courses registered, the "Create your first course" button appears.
+- **Weekly schedule**: the user enters how many classes the course has on each weekday.
+- **Validations**: the form requires the name, does not accept a negative absence limit or an end date before the start date, needs at least one weekday with classes, and the number of classes must be positive.
+- **Edit**: the course information can be edited with a form that opens already filled in with the current data.
+  - **Delete course**: on the edit screen it is possible to delete the course with a confirmation; the schedules and attendance records are deleted along with it by the cascade
 
-### Marcação de presença
+### Attendance marking
 
-- **Página inicial**: mostra as aulas do dia. Cada matéria tem as opções:
-  - **Present**: presente em todas as aulas;
-  - **Partial**: escolhe quantas aulas faltou (só aparece quando a matéria tem 2 aulas ou mais no dia);
-  - **Missed**: faltou em todas;
-  - **No class**: não houve aula, o dia não conta.
-- **Desfazer**: tira a marcação do dia e volta a seguir a presença padrão da matéria.
-- **Dias não marcados**: preenchidos automaticamente com a presença padrão da matéria.
-- **Período da matéria**: não é possível marcar presença em um dia fora das datas de início e fim da matéria.
-- **Feriados**: Na home, num dia de feriado, só aparecem as matérias que teriam aula naquele dia.
-- **Calendário mensal**: Com o calendário, dá para marcar qualquer dia do período.  
-  - **Visualização**: setas < > para trocar de mês. Cada dia tem uma cor de acordo com o tipo (presente, parcial, falta, sem aula, feriado...).  
-  - **Dias clicáveis**: dias de feriado, fora do período da matéria ou sem aula na grade não abrem o modal.
-  - **Dias futuros**: podem ser marcados como "No class" com antecedência.
-  - **Dia**: 
-    - **Situação**: o modal mostra se o dia já foi marcado, se não foi marcado e está contando pela presença padrão ("Not logged — counted as present/absent"), se é hoje e ainda não foi marcado ou se é um dia futuro.
-    - **Atalhos**: opções Present / Absent / No class.  
-    - **Botões - / +**: ajustar quantia de aulas dadas e as faltas no dia.  
-    - **Previsão**: aviso "After saving: X of Y absences used", que fica vermelho quando passa do limite.
-    - **Resetar**: botão "Reset to default", que só aparece quando o dia tem uma marcação salva.
+- **Home page**: shows the day's classes. Each course has the options:
+  - **Present**: present in all classes;
+  - **Partial**: choose how many classes you missed (only appears when the course has 2 or more classes that day);
+  - **Missed**: missed all of them;
+  - **No class**: there was no class, the day doesn't count.
+- **Undo**: removes the day's record and goes back to following the course's default presence.
+- **Unmarked days**: automatically filled in with the course's default presence.
+- **Course period**: it is not possible to mark attendance on a day outside the course's start and end dates.
+- **Holidays**: On the home page, on a holiday, only the courses that would have class that day are shown.
+- **Monthly calendar**: With the calendar, any day of the period can be marked.  
+  - **View**: < > arrows to change the month. Each day has a color according to its type (present, partial, missed, no class, holiday...).  
+  - **Clickable days**: holidays, days outside the course period or days without classes in the schedule do not open the modal.
+  - **Future days**: can be marked as "No class" in advance.
+  - **Day**: 
+    - **Status**: the modal shows whether the day has already been marked, whether it hasn't been marked and is being counted by the default presence ("Not logged — counted as present/absent"), whether it is today and hasn't been marked yet, or whether it is a future day.
+    - **Shortcuts**: Present / Absent / No class options.  
+    - **- / + buttons**: adjust the number of classes held and the absences on the day.  
+    - **Forecast**: "After saving: X of Y absences used" notice, which turns red when it goes over the limit.
+    - **Reset**: "Reset to default" button, which only appears when the day has a saved record.
 
-### Feriados e recessos
+### Holidays and breaks
 
-- **Página Holidays**: formulário de cadastro e lista dos feriados do usuário. Acessada pela sidebar ou pelo botão "Manage Holidays" na página da matéria.
-- **Data**: um feriado pode ser um período (início e fim, com a data final opcional). Sem data final, vale só para um dia. Na lista, um feriado de um dia mostra a data e o dia da semana, e um recesso mostra o intervalo e quantos dias dura.
-- **Descrição**: texto para lembrar depois o motivo de não ter aula no dia.
-- **Matérias**: todas matérias do dia não contam no registro de faltas.
-- **Controle**: O código não aceita um feriado cujo intervalo se sobreponha a um já cadastrado.
-- **Remover**: dá para remover os feriados criados.
+- **Holidays page**: registration form and list of the user's holidays. Accessed from the sidebar or from the "Manage Holidays" button on the course page.
+- **Date**: a holiday can be a period (start and end, with the end date optional). Without an end date, it applies to a single day. In the list, a one-day holiday shows the date and the weekday, and a break shows the range and how many days it lasts.
+- **Description**: text to remember later the reason there was no class that day.
+- **Courses**: all courses on that day do not count toward the absence record.
+- **Control**: The code does not accept a holiday whose range overlaps one that is already registered.
+- **Remove**: the holidays created can be removed.
 
 
-### Status e acompanhamento
+### Status and tracking
 
-- **Faltas**: cada matéria mostra quantas foram usadas e quantas sobram.
-- **Status da matéria**: "Safe", "Warning" ou "At risk"
-- **Listagem**: o resumo da página inicial lista todas as matérias em ordem crescente de faltas restantes, começando pelas mais perto do limite. Na página Courses os cards aparecem em ordem alfabética.
-- **Página de detalhes da matéria**:
-  - Barra de progresso das faltas, com a mensagem "X absences left", "No absences left" ou "Limit exceeded by X".
-  - Grade semanal com o total de aulas por semana.
-  - Calendário.
-  - **Aulas canceladas por feriados**: lista os dias de aula da matéria que caem em feriado, com o motivo, quantas aulas foram canceladas em cada dia e o total perdido.
-  - **Histórico de presenças**: 
-    - Os dias marcados aparecem do mais recente para o mais antigo, com o selo Present, Partial, Missed ou No class.
-    - Os dias marcados que caem em feriado aparecem com o selo "Holiday".
+- **Absences**: each course shows how many have been used and how many are left.
+- **Course status**: "Safe", "Warning" or "At risk"
+- **Listing**: the summary on the home page lists all courses in ascending order of absences left, starting with the ones closest to the limit. On the Courses page, the cards appear in alphabetical order.
+- **Course details page**:
+  - Absences progress bar, with the message "X absences left", "No absences left" or "Limit exceeded by X".
+  - Weekly schedule with the total number of classes per week.
+  - Calendar.
+  - **Classes cancelled by holidays**: lists the course's class days that fall on a holiday, with the reason, how many classes were cancelled on each day and the total lost.
+  - **Attendance history**: 
+    - Marked days appear from the most recent to the oldest, with the Present, Partial, Missed or No class badge.
+    - Marked days that fall on a holiday appear with the "Holiday" badge.
   
 
 ## How attendance is calculated
 
-As faltas são contadas por aula no dia: faltar num dia com 2 aulas gasta 2 faltas do limite.  
-O cálculo fica em [attendance.py](backend/app/attendance.py).
+Absences are counted per class on the day: missing a day with 2 classes uses up 2 absences from the limit.  
+The calculation is in [attendance.py](backend/app/attendance.py).
 
-### 1. Classificação de cada dia
+### 1. Classification of each day
 
-A função `day_info` verifica para cada dia qual tipo ele se encaixa, levando em conta o primeiro modelo atendido:
+The `day_info` function checks, for each day, which type it fits into, taking into account the first case that matches:
 
-1) Fora do período da matéria: out (ignorado)
-2) Cai num feriado ou recesso: holiday (0 faltas, mesmo que o dia tenha uma marcação)
-3) Sem aula na grade e sem marcação: none (0 faltas)
-4) Marcado como sem aula: noclass (ignorado)
-5) Marcado como presente: present 
-6) Marcado com faltas em todas as aulas: missed (falta pela quantia de aulas do dia)
-7) Marcado com faltas em parte das aulas: partial (faltas pela quantia de aulas informadas)
-8) Sem marcação, no futuro: future
-9) Sem marcação, hoje: pending (0 faltas até o usuário marcar)
-10) Sem marcação, no passado: segue a presença padrão 
+1) Outside the course period: out (ignored)
+2) Falls on a holiday or break: holiday (0 absences, even if the day has a record)
+3) No class in the schedule and no record: none (0 absences)
+4) Marked as no class: noclass (ignored)
+5) Marked as present: present 
+6) Marked with absences in all classes: missed (absences equal to the number of classes on the day)
+7) Marked with absences in some of the classes: partial (absences equal to the number of classes entered)
+8) No record, in the future: future
+9) No record, today: pending (0 absences until the user marks it)
+10) No record, in the past: follows the default presence 
 
-- Se um feriado for cadastrado depois, ele cancela as aulas daquele dia mesmo que já tivessem sido marcadas.
-- O dia de hoje fica `pending` e não conta como falta. A presença padrão só é aplicada quando o dia termina e continua sem marcação.
-- Ao desfazer uma marcação, o registro é apagado e o dia volta para as regras 8 a 10.
+- If a holiday is registered later, it cancels that day's classes even if they had already been marked.
+- Today stays `pending` and does not count as an absence. The default presence is only applied when the day ends and it is still unmarked.
+- When a record is undone, the record is deleted and the day goes back to rules 8 to 10.
 
-### 2. Total de faltas
+### 2. Total absences
 
-A função `course_stats` percorre todos os dias da matéria, da data de início à de fim, e soma as faltas dos dias do tipo present, partial e missed.   
-Faltas restantes = limite - faltas usadas.
+The `course_stats` function goes through every day of the course, from the start date to the end date, and adds up the absences of the days of type present, partial and missed.   
+Absences left = limit - absences used.
 
 ### 3. Status
 
-| Status | Condição |
+| Status | Condition |
 | --- | --- |
-| At risk | faltas usadas >= limite |
-| Warning | faltas usadas >= 75% do limite |
-| Safe | abaixo de 75% do limite |
+| At risk | absences used >= limit |
+| Warning | absences used >= 75% of the limit |
+| Safe | below 75% of the limit |
 
-Os 75% ficam na constante `WARN_AT`, no [routes.py](backend/app/routes.py), e podem ser alterados diretamente lá.
+The 75% is in the `WARN_AT` constant, in [routes.py](backend/app/routes.py), and can be changed directly there.
 
 ## Tech stack
 
 ### Backend
 
-- **Python 3**: linguagem principal do funcionamento do projeto.
-- **Flask**: framework web escolhida para servir de base do funcionamento do site, cuidando das rotas, da sessão do usuário e das mensagens de aviso flash.
-- **python-dotenv**: carrega o `DATABASE_URL` e a `SECRET_KEY` do arquivo .env, para que senhas e chaves não fiquem no código. Escolhido como solução do problema de programar em equipe com um repositório público no github.
-- **calendar**: usado para montar o calendário mensal da página de detalhes da matéria. Devolve as semanas do mês já completando a primeira e a última semana com dias do mês anterior e do seguinte.
+- **Python 3**: main language that runs the project.
+- **Flask**: web framework chosen as the base of the website, handling the routes, the user session and the flash notice messages.
+- **python-dotenv**: loads `DATABASE_URL` and `SECRET_KEY` from the .env file, so that passwords and keys are not in the code. Chosen as the solution to the problem of programming as a team with a public repository on GitHub.
+- **calendar**: used to build the monthly calendar on the course details page. It returns the weeks of the month, already completing the first and last weeks with days from the previous and next months.
 
-### Banco de dados
+### Database
 
-- **PostgreSQL**: guarda usuários, matérias, grade semanal, presenças e feriados. As regras de integridade ficam no próprio banco com as funções SQL:
-  - `CHECK` para impedir que o número de faltas passe o número de aulas.
-  - `UNIQUE` para que cada matéria tenha uma só marcação por dia.
-  - `ON DELETE CASCADE` para que ao excluir a conta apague do banco todos os dados do usuário.
-- **psycopg 3**: serve para conectar o Python ao Postgres. As consultas são escritas em SQL puro, com parâmetros para evitar SQL injection.
+- **PostgreSQL**: stores users, courses, weekly schedule, attendance records and holidays. The integrity rules are kept in the database itself with the SQL features:
+  - `CHECK` to prevent the number of absences from exceeding the number of classes.
+  - `UNIQUE` so that each course has only one record per day.
+  - `ON DELETE CASCADE` so that deleting the account deletes all of the user's data from the database.
+- **psycopg 3**: used to connect Python to Postgres. The queries are written in plain SQL, with parameters to prevent SQL injection.
 
-### Segurança
+### Security
 
-- **argon2-cffi**: gera o hash das senhas com Argon2id para manter a segurança dos dados não guardando as senhas em texto puro.
-- **Flask-WTF**: adiciona um token CSRF a todos os formulários. 
-- **email-validator**: confere se o email do cadastro tem um formato válido.
+- **argon2-cffi**: generates password hashes with Argon2id to keep the data secure by not storing passwords in plain text.
+- **Flask-WTF**: adds a CSRF token to all forms. 
+- **email-validator**: checks whether the registration email has a valid format.
 
 ### Frontend
 
-- **Jinja**: templates HTML gerados no servidor, com um layout base que as outras páginas herdam.
-- **Bootstrap 5**: layout responsivo, componentes (barra de navegação, botões, dropdowns, barras de progresso) e as cores de status.
-- **Bootstrap Icons**: ícones da interface.
-- **CSS** e **JS**: estilos personalizados e pequenos scripts, sem nenhum framework de JavaScript.
+- **Jinja**: HTML templates generated on the server, with a base layout that the other pages inherit from.
+- **Bootstrap 5**: responsive layout, components (navigation bar, buttons, dropdowns, progress bars) and the status colors.
+- **Bootstrap Icons**: interface icons.
+- **CSS** and **JS**: custom styles and small scripts, without any JavaScript framework.
 
-### Testes
+### Tests
 
-- **pytest**: testes para verificar o funcionamento correto das funções em python. Os testes do banco criam usuário e matéria de teste antes de cada teste e apagam tudo depois, então um teste não depende do outro.
+- **pytest**: tests to check that the Python functions work correctly. The database tests create a test user and course before each test and delete everything afterwards, so one test does not depend on another.
 
 ## Project structure / Files
 
 ```
 Eutava/
-├── .env.example               # Modelo do arquivo .env
-├── .gitignore                 # Arquivos que o Git ignora 
-├── requirements.txt           # Lista de pacotes necessários para rodar o projeto
-├── README.md                  # Documentação do Projeto
+├── .env.example               # Template of the .env file
+├── .gitignore                 # Files that Git ignores 
+├── requirements.txt           # List of packages required to run the project
+├── README.md                  # Project documentation
 ├── backend/                    
-│   ├── pytest.ini             # Configuração do pytest
+│   ├── pytest.ini             # pytest configuration
 │   ├── app/
-│   │   ├── __init__.py        # Arquivo para o Python reconhecer app como pacote
-│   │   ├── main.py            # Criação do App Flask, login, cadastro, conta, home e tratamento de erros
-│   │   ├── routes.py          # Rotas de matérias e marcação de presenças
-│   │   ├── holidays.py        # Rotas destinadas ao controle de feriados
-│   │   ├── attendance.py      # Lógica de Regras e cálculos das faltas e do status
-│   │   ├── models.py          # Funções com consultas SQL ao banco de dados
-│   │   ├── db.py              # Conexão com o PostgreSQL e criação das tabelas
-│   │   ├── schema.sql         # Estrutura das tabelas do banco de dados
-│   │   ├── security.py        # Configuração de Hash e verificação das senhas Argon2
-│   │   └── decorators.py      # Decorator para bloqueio dos usuários não logados
+│   │   ├── __init__.py        # File so that Python recognizes app as a package
+│   │   ├── main.py            # Flask app creation, login, registration, account, home and error handling
+│   │   ├── routes.py          # Course and attendance marking routes
+│   │   ├── holidays.py        # Routes for managing holidays
+│   │   ├── attendance.py      # Rules and calculation logic for absences and status
+│   │   ├── models.py          # Functions with SQL queries to the database
+│   │   ├── db.py              # Connection to PostgreSQL and table creation
+│   │   ├── schema.sql         # Structure of the database tables
+│   │   ├── security.py        # Argon2 password hashing and verification setup
+│   │   └── decorators.py      # Decorator to block users who are not logged in
 │   └── tests/
-│       ├── conftest.py        # Fixtures e helpers compartilhados entre os testes
-│       ├── test_attendance.py # Testes do cálculo de faltas e do status
-│       ├── test_db.py         # Testes da conexão e criação das tabelas
-│       ├── test_decorators.py # Testes do decorator de login
-│       ├── test_holidays.py   # Testes das rotas de feriados
-│       ├── test_main.py       # Testes de login, cadastro, conta e tratamento de erros
-│       ├── test_models.py     # Testes das consultas SQL ao banco de dados
-│       ├── test_routes.py     # Testes das rotas de matérias e presenças
-│       └── test_security.py   # Testes do hash e verificação das senhas
+│       ├── conftest.py        # Fixtures and helpers shared between the tests
+│       ├── test_attendance.py # Tests for the absence calculation and the status
+│       ├── test_db.py         # Tests for the connection and table creation
+│       ├── test_decorators.py # Tests for the login decorator
+│       ├── test_holidays.py   # Tests for the holiday routes
+│       ├── test_main.py       # Tests for login, registration, account and error handling
+│       ├── test_models.py     # Tests for the SQL queries to the database
+│       ├── test_routes.py     # Tests for the course and attendance routes
+│       └── test_security.py   # Tests for password hashing and verification
 └── frontend/
     ├── static/
-    │   ├── css/style.css      # Configuração dos estilos do conteúdo
-    │   └── js/script.js       # Camada de comportamento (Alternância entre modo claro e escuro)
+    │   ├── css/style.css      # Content style settings
+    │   └── js/script.js       # Behavior layer (switching between light and dark mode)
     └── templates/
-        ├── base.html          # Esqueleto HTML com head, bootstrap e tema
-        ├── layout.html        # Base das páginas logadas, com sidebar e avisos
+        ├── base.html          # HTML skeleton with head, bootstrap and theme
+        ├── layout.html        # Base for the logged-in pages, with sidebar and notices
         ├── components/
-        │   ├── sidebar.html   # Barra lateral de navegação
-        │   └── flash.html     # Módulo de Mensagens de Aviso (flash)
-        ├── login.html         # Login com email e senha
-        ├── register.html      # Template de Registro de usuário
-        ├── index.html         # Página inicial com as aulas do dia
-        ├── courses.html       # Página Courses exibindo as matérias do usuário
-        ├── new_course.html    # Criação de matéria
-        ├── edit_course.html   # Template de edição dos dados da matéria
-        ├── course_detail.html # Página de detalhes da matéria selecionada pelo usuário
-        ├── holidays.html      # Página de Feriados cadastrados pelo usuário
-        └── settings.html      # Configurações da Conta do usuário
+        │   ├── sidebar.html   # Navigation sidebar
+        │   └── flash.html     # Notice messages (flash) module
+        ├── login.html         # Login with email and password
+        ├── register.html      # User registration template
+        ├── index.html         # Home page with the day's classes
+        ├── courses.html       # Courses page showing the user's courses
+        ├── new_course.html    # Course creation
+        ├── edit_course.html   # Template for editing the course data
+        ├── course_detail.html # Details page of the course selected by the user
+        ├── holidays.html      # Page of holidays registered by the user
+        └── settings.html      # User account settings
 ```
 
-### Pastas
-- **Raiz do projeto**: Fica a configuração para rodar o projeto: o `requirements.txt` com as dependências e o `.env.example`, modelo do `.env` onde cada pessoa coloca o endereço do banco e a chave secreta.
-- **`backend/`**: Todo o código Python do servidor. Os comandos `flask` e `pytest` são rodados de dentro desta pasta.
-- **`backend/app/`**: O núcleo da aplicação. O `main.py` cria o app Flask e registra os blueprints de matérias (`routes.py`) e de feriados (`holidays.py`). O acesso ao banco fica separado da lógica: `models.py` e `db.py` só leem e gravam no PostgreSQL, enquanto `attendance.py` só faz o cálculo das faltas, sem depender do banco.
-- **`backend/tests/`**: Os testes unitários com pytest, um arquivo para cada arquivo de `app/`. O `conftest.py` guarda os dados e funções usados por vários testes.
-- **`frontend/`**: Tudo o que o navegador recebe. O Flask é configurado no `main.py` para buscar os templates e os arquivos estáticos nesta pasta.
-- **`frontend/static/`**: Arquivos enviados como estão, sem passar pelo Jinja: o CSS personalizado e o JavaScript.
-- **`frontend/templates/`**: As páginas HTML montadas pelo Jinja. O `base.html` é o esqueleto de todas as páginas. O `layout.html` herda dele e adiciona a sidebar e os avisos, e é usado por todas as páginas de quem está logado. As telas de login e cadastro herdam direto do `base.html`, porque não têm sidebar.
-- **`frontend/templates/components/`**: Pedaços de HTML reaproveitados em várias páginas com `include`: a barra lateral e as mensagens de aviso.
+### Folders
+- **Project root**: Contains the configuration to run the project: the `requirements.txt` with the dependencies and the `.env.example`, a template of the `.env` where each person puts the database address and the secret key.
+- **`backend/`**: All of the server's Python code. The `flask` and `pytest` commands are run from inside this folder.
+- **`backend/app/`**: The core of the application. `main.py` creates the Flask app and registers the course (`routes.py`) and holiday (`holidays.py`) blueprints. Database access is kept separate from the logic: `models.py` and `db.py` only read from and write to PostgreSQL, while `attendance.py` only does the absence calculation, without depending on the database.
+- **`backend/tests/`**: The unit tests with pytest, one file for each file in `app/`. `conftest.py` holds the data and functions used by several tests.
+- **`frontend/`**: Everything the browser receives. Flask is configured in `main.py` to look for the templates and static files in this folder.
+- **`frontend/static/`**: Files sent as they are, without going through Jinja: the custom CSS and the JavaScript.
+- **`frontend/templates/`**: The HTML pages built by Jinja. `base.html` is the skeleton of all pages. `layout.html` inherits from it and adds the sidebar and the notices, and is used by all pages for logged-in users. The login and registration screens inherit directly from `base.html`, because they don't have a sidebar.
+- **`frontend/templates/components/`**: Pieces of HTML reused across several pages with `include`: the sidebar and the notice messages.
 
-### Arquivos Principais
+### Main Files
 
 **Backend**
 
-- `__init__.py`: Não há código, mas precisa existir. Arquivo necessário para Python reconhecer diretório como pacote.
+- `__init__.py`: There is no code, but it must exist. File required for Python to recognize the directory as a package.
 
 - `attendance.py`:
-  - class Course: definição da classe para os cursos 
-  - holiday_desc( ): retorna a descrição do feriado se o dia for feriado
-  - day_info( ): retorna informações sobre o dia
-  - course_stats( ): retorna estatísticas da matéria
-  - holiday_classes( ): retorna lista de dias com aulas canceladas
-  - parse_month( ): transforma texto da URL em ano e mês
-  - format_month( ): inverso de parse_month
-  - shift_month( ): passar mês exibido para o próximo ou anterior
-  - month_grid( ): monta o calendário de um mês
+  - class Course: class definition for the courses 
+  - holiday_desc( ): returns the holiday description if the day is a holiday
+  - day_info( ): returns information about the day
+  - course_stats( ): returns course statistics
+  - holiday_classes( ): returns a list of days with cancelled classes
+  - parse_month( ): converts text from the URL into year and month
+  - format_month( ): inverse of parse_month
+  - shift_month( ): moves the displayed month to the next or previous one
+  - month_grid( ): builds the calendar of a month
 
 - `db.py`:
-  - load_dotenv( ): carrega variáveis de ambiente do .env para o ambiente do sistema operacional
-  - get_connection( ): retorna conexão com o banco de dados
-  - init_db( ): inicializa o banco de dados com o esquema de schema.sql
+  - load_dotenv( ): loads environment variables from .env into the operating system environment
+  - get_connection( ): returns a connection to the database
+  - init_db( ): initializes the database with the schema from schema.sql
 
 - `decorators.py`:
-  - login_required( ): decorator que redireciona se não estiver logado
+  - login_required( ): decorator that redirects if not logged in
 
 - `holidays.py`:
-  - Blueprint( ): feriados ganham blueprint separado por não serem ligados a uma matéria
-  - list_holidays( ): lista feriados e exibe formulário de cadastro
-  - show_form_error( ): exibe de novo feriados com mensagem de erro
-  - create_holiday( ): cadastra feriado
-  - remove_holiday( ): remove feriado
+  - Blueprint( ): holidays get a separate blueprint because they are not tied to a course
+  - list_holidays( ): lists holidays and shows the registration form
+  - show_form_error( ): shows the holidays again with an error message
+  - create_holiday( ): registers a holiday
+  - remove_holiday( ): removes a holiday
 
 - `main.py`:
-  - load_dotenv( ): carrega variáveis de ambiente do .env para o ambiente do sistema operacional
-  - Flask( ): inicializa app Flask
-  - .register_blueprint( ): registra rotas das matérias e holidays
-  - CSRFProtect( ): exige token válido em todo POST/PUT/PATCH/DELETE
-  - init_db_command( ): inicializa banco com init_db()
-  - handle_db_error( ): handler que re-renderiza a página quando falha conexão com o banco
-  - handle_csrf_error( ): handler que com token inválido volta para o formulário
-  - home( ): carrega página inicial
-  - login( ): formulário para login em GET e envio em POST
-  - register( ): GET mostra o formulário e POST cria usuário
-  - change_password( ): valida e atualiza senha do usuário
-  - settings( ): mostra nome e email atuais e os formulários da conta
-  - change_name( ): valida e atualiza nome do usuário
-  - change_email( ): valida e atualiza email do usuário
-  - delete_account( ): confirma com a senha e apaga o usuário
-  - logout( ): limpa sessão
+  - load_dotenv( ): loads environment variables from .env into the operating system environment
+  - Flask( ): initializes the Flask app
+  - .register_blueprint( ): registers the course and holiday routes
+  - CSRFProtect( ): requires a valid token on every POST/PUT/PATCH/DELETE
+  - init_db_command( ): initializes the database with init_db()
+  - handle_db_error( ): handler that re-renders the page when the database connection fails
+  - handle_csrf_error( ): handler that goes back to the form when the token is invalid
+  - home( ): loads the home page
+  - login( ): login form on GET and submission on POST
+  - register( ): GET shows the form and POST creates the user
+  - change_password( ): validates and updates the user's password
+  - settings( ): shows the current name and email and the account forms
+  - change_name( ): validates and updates the user's name
+  - change_email( ): validates and updates the user's email
+  - delete_account( ): confirms with the password and deletes the user
+  - logout( ): clears the session
 
 - `models.py`:
-  - user_exists( ): verificar se usuário existe (para testes)
-  - email_exists( ): verificar se email já está cadastrado (para testes)
-  - create_user( ): criar usuário
-  - get_user( ): pegar id do usuário, nome e hash da senha pelo email
-  - get_user_hash( ): pegar hash por id 
-  - update_user_hash( ): atualizar hash do usuário pelo id
-  - get_user_info( ): pegar nome e email pelo id
-  - update_user_name( ): atualizar nome do usuário pelo id
-  - update_user_email( ): atualizar email do usuário pelo id
-  - delete_user( ): deletar usuário pelo id
-  - create_course( ): cria matéria no banco
-  - get_courses( ): lista as matérias do usuário
-  - get_course( ): lista os dados de uma matéria
-  - get_schedule( ): lista os dias da semana em que tem aula da matéria
-  - set_attendance( ): registra/atualiza registro de presença em um dia
-  - get_attendances( ): captura um attendance através do course_id
-  - delete_attendance( ): deleta o attendance usando course_id e date
-  - add_holiday( ): cria e preenche novo holiday
-  - get_holidays( ): busca holiday por id do usuário
-  - delete_holiday( ): deleta holiday por id do usuário e id do holiday
-  - holiday_overlaps( ): verifica se data é coberta por feriado
-  - update_course( ): atualiza dados de curso
-  - delete_course( ): deleta curso pelo id do curso e do usuário
-  - update_schedule( ): deletando schedule antigo e inserindo o novo
-  - build_course( ): constrói e retorna objeto com dados do curso
+  - user_exists( ): checks whether the user exists (for tests)
+  - email_exists( ): checks whether the email is already registered (for tests)
+  - create_user( ): creates a user
+  - get_user( ): gets the user's id, name and password hash by email
+  - get_user_hash( ): gets the hash by id 
+  - update_user_hash( ): updates the user's hash by id
+  - get_user_info( ): gets the name and email by id
+  - update_user_name( ): updates the user's name by id
+  - update_user_email( ): updates the user's email by id
+  - delete_user( ): deletes the user by id
+  - create_course( ): creates a course in the database
+  - get_courses( ): lists the user's courses
+  - get_course( ): lists the data of a course
+  - get_schedule( ): lists the weekdays on which the course has classes
+  - set_attendance( ): records/updates the attendance record on a day
+  - get_attendances( ): fetches attendance by course_id
+  - delete_attendance( ): deletes the attendance using course_id and date
+  - add_holiday( ): creates and fills in a new holiday
+  - get_holidays( ): fetches holidays by user id
+  - delete_holiday( ): deletes a holiday by user id and holiday id
+  - holiday_overlaps( ): checks whether the date is covered by a holiday
+  - update_course( ): updates course data
+  - delete_course( ): deletes a course by course id and user id
+  - update_schedule( ): deletes the old schedule and inserts the new one
+  - build_course( ): builds and returns an object with the course data
 
 - `routes.py`:
-  - Blueprint( ): definição de blueprint para as páginas das matérias
-  - list_courses( ): listar matérias, com o status vindo de course_stats
-  - new_course( ): formulário para criar matéria
-  - course_detail( ): detalhe da matéria, com um calendário que usa day_info para cada dia
-  - edit_course( ): editar matéria já criada
-  - remove_course( ): remove a matéria e os attendance caem junto pelo DELETE CASCADE
-  - back( ): função auxiliar que define para onde voltar depois de salvar presença
-  - mark_attendance( ): marcar presença ou falta num dia
+  - Blueprint( ): blueprint definition for the course pages
+  - list_courses( ): lists courses, with the status coming from course_stats
+  - new_course( ): form to create a course
+  - course_detail( ): course details, with a calendar that uses day_info for each day
+  - edit_course( ): edits an existing course
+  - remove_course( ): removes the course, and the attendance records go with it through DELETE CASCADE
+  - back( ): helper function that defines where to go back to after saving attendance
+  - mark_attendance( ): marks presence or absence on a day
 
 - `security.py`:
-  - PasswordHasher( ): classe da biblioteca argon2 com métodos para gerar e verificar hashes de senha
-  - hash_password( ): gera o hash pra senha
-  - verify_password( ): verifica a senha se o hash bate
+  - PasswordHasher( ): class from the argon2 library with methods to generate and verify password hashes
+  - hash_password( ): generates the hash for the password
+  - verify_password( ): checks whether the password matches the hash
 
-- `schema.sql`: SQL que define as tabelas para criação do banco de dados
+- `schema.sql`: SQL that defines the tables for creating the database
 
 
 **Frontend**
 
-- `base.html`: Template base de onde partem as páginas da aplicação web, responsável pela primeira camada de template que define a estrutura HTML, importa o framework bootstrap, os ícones, a fonte de texto, script de aplicação do tema salvo anteriormente e disponibiliza blocos para serem preenchidos pelos outros templates.
+- `base.html`: Base template from which the web application's pages start, responsible for the first template layer that defines the HTML structure, imports the bootstrap framework, the icons, the text font, the script that applies the previously saved theme, and provides blocks to be filled in by the other templates.
 
-- `course_detail.html`: Exibe os detalhes da matéria selecionada, com atalhos para editá-la e gerenciar os feriados. Mostra:
-  - o total de faltas em relação ao limite definido pelo usuário, com um marcador de nível de risco;
-  - os dias da semana com aula e a quantidade de aulas em cada um;
-  - as aulas canceladas por feriados cadastrados;
-  - um calendário interativo para marcar presenças e faltas em dias passados e futuros;
-  - o histórico de registros de presença da matéria.
+- `course_detail.html`: Shows the details of the selected course, with shortcuts to edit it and manage holidays. It shows:
+  - the total number of absences compared to the limit set by the user, with a risk level indicator;
+  - the weekdays with classes and the number of classes on each one;
+  - the classes cancelled by registered holidays;
+  - an interactive calendar to mark attendance and absences on past and future days;
+  - the course's attendance record history.
 
-- `courses.html`: Exibe em cards as matérias cadastradas pelo usuário, mostrando de forma resumida o nível de risco, a quantidade de faltas usadas e restantes e os dias da semana com aula. Cada card leva aos detalhes da matéria. Caso não houver nenhuma matéria cadastrada, exibe um botão que convida a cadastrar.
+- `courses.html`: Shows in cards the courses registered by the user, briefly displaying the risk level, the number of absences used and left, and the weekdays with classes. Each card leads to the course details. If there are no registered courses, it shows a button inviting the user to register one.
 
-- `edit_course.html`: Formulário preenchido com os dados atuais da matéria, onde o usuário pode alterar o nome, as datas de início e fim, os dias da semana com a quantidade de aulas, o limite de faltas e como contam os dias não registrados (presença ou falta). Também permite excluir a matéria, com uma confirmação antes, pois os registros de presença são apagados juntos.
+- `edit_course.html`: Form filled in with the course's current data, where the user can change the name, the start and end dates, the weekdays with the number of classes, the absence limit and how unlogged days count (present or absent). It also allows deleting the course, with a confirmation first, since the attendance records are deleted along with it.
 
-- `holidays.html`: Reúne em seções diferentes o cadastro e a listagem dos feriados do usuário, que valem para todas as matérias. O usuário informa a descrição, a data de início e, opcionalmente, a de fim para o caso de um período de feriado ou recesso.  Não é possível cadastrar feriados em dias que já tenham outro. 
+- `holidays.html`: Brings together, in different sections, the registration and the list of the user's holidays, which apply to all courses. The user enters the description, the start date and, optionally, the end date in case of a holiday period or break.  It is not possible to register holidays on days that already have another one. 
 
-- `index.html`: A página inicial com a data, uma saudação ao usuário e as aulas do dia, onde ele pode marcar presença, falta, falta parcial quando há mais de uma aula, ou que não houve aula, além de desfazer quando ele quiser. Ao lado um resumo de todas as matérias mostrando o nível de risco e as faltas restantes.
+- `index.html`: The home page with the date, a greeting to the user and the day's classes, where they can mark present, absent, partial absence when there is more than one class, or that there was no class, as well as undo whenever they want. Next to it, a summary of all courses showing the risk level and the absences left.
 
-- `layout.html`: Segunda camada de template, que estende ao base.html e define a estrutura das páginas internas do app, como a barra lateral de navegação, a área de mensagens de aviso do flask e o bloco main_content, preenchido por cada página em seu template.
+- `layout.html`: Second template layer, which extends base.html and defines the structure of the app's internal pages, such as the navigation sidebar, the flask notice messages area and the main_content block, filled in by each page in its template.
 
-- `login.html`: Tela de entrada da aplicação que estende direto o base.html, com um formulário de email e senha. Exibe mensagens de aviso, como campos não preenchidos e oferece um link para criar uma conta caso o usuário não tenha.
+- `login.html`: Entry screen of the application that extends base.html directly, with an email and password form. It shows notice messages, such as unfilled fields, and offers a link to create an account in case the user doesn't have one.
 
-- `register.html`: Tela de criação de conta, que estende direto o base.html, com um formulário de nome completo, email e senha com mínimo de 8 caracteres. Exibe mensagens de aviso, como campos não preenchidos, email inválido ou já cadastrado e quando a senha é curta, mantém o nome e o email digitados em caso de erro e oferece um link para quem já tem conta.
+- `register.html`: Account creation screen, which extends base.html directly, with a form for full name, email and password with a minimum of 8 characters. It shows notice messages, such as unfilled fields, invalid or already registered email and when the password is too short, keeps the typed name and email in case of an error, and offers a link for those who already have an account.
 
-- `new_course.html`: Formulário de cadastro de matéria, onde o usuário informa o nome, as datas de início e fim, os dias da semana com a quantidade de aulas, o limite de faltas e como contam os dias não registrados. Os campos de quantidade de aulas aparecem apenas os dias da semana selecionados.
+- `new_course.html`: Course registration form, where the user enters the name, the start and end dates, the weekdays with the number of classes, the absence limit and how unlogged days count. The class count fields appear only for the selected weekdays.
 
-- `settings.html`: Página de configurações da conta, onde o usuário vê um avatar com suas iniciais e pode alterar o nome, email e senha em formulários separados. A troca de email e a de senha exigem a senha atual. Também permite a exclusão da conta, com uma confirmação por senha.
+- `settings.html`: Account settings page, where the user sees an avatar with their initials and can change their name, email and password in separate forms. Changing the email and changing the password require the current password. It also allows deleting the account, with a password confirmation.
 
-- `sidebar.html`: Componente da barra lateral para navegação das páginas internas, incluído pelo layout.html, com o logo, menu de navegação e na parte inferior um botão de adicionar matéria. No rodapé ficam o botão de tema onde pode alterar entre claro e escuro, o nome e as iniciais do usuário e o botão de deslogar. Em telas mobile, vira uma barra no topo da página.
+- `sidebar.html`: Sidebar component for navigating the internal pages, included by layout.html, with the logo, the navigation menu and, at the bottom, a button to add a course. In the footer are the theme button, where you can switch between light and dark, the user's name and initials, and the logout button. On mobile screens, it becomes a bar at the top of the page.
 
-- `flash.html`: Componente que exibe as mensagens de aviso da aplicação, como erros, confirmações e informações, com a cor de cada alerta definida pela categoria de mensagem. É incluído pelo layout, login e register.html.
+- `flash.html`: Component that shows the application's notice messages, such as errors, confirmations and information, with the color of each alert defined by the message category. It is included by layout, login and register.html.
 
-- `style.css`: Arquivo de estilização própria do app, que complementa o bootstrap definindo cores do projeto e do tema escuro, o visual da barra lateral, dos cards, das listas, do calendário, dos formulários e das janelas de confirmação, além da adaptação para telas pequenas mobile, em que a barra lateral passa para o topo da página.
+- `style.css`: The app's own styling file, which complements bootstrap by defining the project's colors and the dark theme, the look of the sidebar, cards, lists, calendar, forms and confirmation windows, as well as the adaptation for small mobile screens, where the sidebar moves to the top of the page.
 
-- `script.js`: Script que controla o tema claro/escuro do app. Ao clicar no botão da barra lateral, alterna o tema, salva a escolha no localStorage do navegador e atualiza o ícone e o texto no botão. A aplicação do tema salvo ao carregar a página é feita no base.html.
+- `script.js`: Script that controls the app's light/dark theme. When the sidebar button is clicked, it switches the theme, saves the choice in the browser's localStorage and updates the icon and text on the button. Applying the saved theme when the page loads is done in base.html.
 
 ## Design decisions
 
-### Por que Python ?
-Escolhemos o python por ser uma linguagem mais simples e prática para fazer projetos, outras linguagens que temos experiência seriam mais complicadas para realizar nossos objetivos.
-- Enzo - "Por já estar familiarizado com a linguagem python há um bom tempo e ter sido abordada no CS50 achei que seria ideal para este projeto "
+### Why Python?
+We chose Python because it is a simpler and more practical language for building projects; other languages we have experience with would be more complicated for achieving our goals.
+- Enzo - "Since I have been familiar with the Python language for a long time and it was covered in CS50, I thought it would be ideal for this project"
 
-### Python + Flask + Jinja : conteúdo do cs50
-Escolhemos esta combinação por termos aprendido e praticado essa combinação com o curso CS50. Já utilizamos essa combinação em outros projetos após ter aprendido com o CS50 então optamos por seguir com o que aprendemos no curso.
+### Python + Flask + Jinja: CS50 content
+We chose this combination because we learned and practiced it in the CS50 course. We have already used this combination in other projects after learning it in CS50, so we decided to stick with what we learned in the course.
 
-### Bootstrap para auxiliar a estilização
+### Bootstrap to help with styling
 
-Já havíamos utilizado anteriormente em outros projetos e optamos por usar neste para facilitar o processo sem ter que criar componentes do zero e deixar a estilização mais agradável visualmente com componentes prontos
+We had already used it before in other projects and decided to use it in this one to make the process easier without having to create components from scratch, and to make the styling more visually pleasing with ready-made components
 
-- Augusto - "O Bootstrap me ajudou a montar as telas com um visual mais consistente e que se adaptam ao celular, sem criar cada componente do zero. Complementei com o style.css para ajustar alguns detalhes que faziam parte da identidade do projeto."
+- Augusto - "Bootstrap helped me build the screens with a more consistent look that adapts to phones, without creating each component from scratch. I complemented it with style.css to adjust some details that were part of the project's identity."
 
-### Por que PostgreSQL e não SQLite3 ?
-Começamos o projeto planejando usar SQLite3 por ter aprendido no CS50, mas decidimos mudar para Postgres.
+### Why PostgreSQL and not SQLite3?
+We started the project planning to use SQLite3 because we learned it in CS50, but we decided to switch to Postgres.
 
-- Augusto - "O SQLite permite apenas uma escrita por vez no banco inteiro, então, com vários usuários salvando ao mesmo tempo, as gravações entram em fila e podem falhar. Para o tamanho atual daria conta, mas pensando em colocar o projeto em produção, o PostgreSQL lida melhor com escritas simultâneas." 
+- Augusto - "SQLite allows only one write at a time across the whole database, so with several users saving at the same time, the writes get queued and can fail. For the current size it would be enough, but thinking about putting the project into production, PostgreSQL handles simultaneous writes better." 
 
-Já nos deparamos com este mesmo problema na realização de outro projeto, resolvemos neste outro projeto com aiosqlite, mas agora optamos por utilizar o PostgreSQL que aprendemos durante a faculdade.
+We had already run into this same problem while working on another project; in that other project we solved it with aiosqlite, but now we chose to use PostgreSQL, which we learned during college.
 
-### Por que feriado afeta todas as matérias ?
-Inicialmente planejamos cadastrar cada feriado ligado a uma matéria mas depois decidimos alterar para um feriado afetar todas matérias do usuário. Isso porque apesar da possibilidade de um recesso de meio período poder afetar uma matéria e outra não no mesmo dia, é um caso raro que para o escopo do nosso projeto não compensa manter uma tabela de relação entre matérias e feriados. Essa decisão pode ser repensada caso o projeto for à produção com clientes reais 
+### Why does a holiday affect all courses?
+Initially we planned to register each holiday tied to a course, but later we decided to change it so that a holiday affects all of the user's courses. This is because, although a half-day break could affect one course and not another on the same day, it is a rare case that, for the scope of our project, isn't worth maintaining a relationship table between courses and holidays. This decision may be reconsidered if the project goes into production with real customers 
 
-### Blueprint para matérias
-Escolhemos usar um Blueprint para organizar as rotas relacionadas as matérias, separando-as das rotas de autenticação e de conta do usuário.
+### Blueprint for courses
+We chose to use a Blueprint to organize the routes related to courses, separating them from the authentication and user account routes.
 
-### Blueprints separados para holidays
-Ao mudar o planejamento para feriados ligados ao usuário criamos um blueprint dedicado aos holidays por não estarem ligados a cada matéria diretamente mas ao usuário
+### Separate blueprints for holidays
+When we changed the plan to holidays tied to the user, we created a blueprint dedicated to holidays because they are not tied directly to each course but to the user
 
-### Sobreposição de feriados
-Foi decidido que cada dia teria no máximo uma descrição de feriado, para isso organizamos o código de maneira que antes de salvar verifica se o novo intervalo sobrepõe algum feriado já cadastrado.
+### Overlapping holidays
+It was decided that each day would have at most one holiday description; to achieve this, we organized the code so that, before saving, it checks whether the new range overlaps any already registered holiday.
 
-### Alterar mês do calendário pela URL
-O usuário pode querer ajustar os dias anteriores da matéria que foram marcados errados, para isso escolhemos utilizar setas < > como links simples, para alterar o mês visualizado pelo parâmetro `?m=AAAA-MM` da URL.
+### Changing the calendar month through the URL
+The user may want to adjust earlier days of the course that were marked incorrectly; for this, we chose to use < > arrows as simple links to change the displayed month through the `?m=YYYY-MM` parameter in the URL.
 
-### Página de configurações
-Para não criar diversas páginas de configuração para cada informação da conta, os formulários da conta ficam todos em uma única página, por isso as rotas de cada ação só aceitam POST, e o GET é a rota settings.
-Se um dos formulários tiver erro, o site recarrega a página de configurações com a mensagem de erro. Escolhemos assim para que o navegador não envie de novo o formulário com as senhas se apertar F5.
+### Settings page
+To avoid creating several settings pages for each piece of account information, the account forms are all on a single page; that is why the routes for each action only accept POST, and the GET is the settings route.
+If one of the forms has an error, the website reloads the settings page with the error message. We chose this so that the browser doesn't resubmit the form with the passwords if F5 is pressed.
 
-### Segurança na troca de email
-Decidimos exigir que o usuário digite a senha da conta na hora de trocar o email para não ter risco de outra pessoa acessar o navegador logado e mudar o email da conta sem permissão 
+### Security when changing the email
+We decided to require the user to type the account password when changing the email so there is no risk of someone else accessing the logged-in browser and changing the account's email without permission 
 
-### Conflitos no tempo entre verificação de emails utilizados e alteração no banco de dados
-Para não haver problema de um usuário criar uma conta com mesmo email entre a consulta de conta existente e criação de conta de outro usuário, escolhemos utilizar UNIQUE no banco para garantir que não serão registrados emails iguais em usuários.
+### Timing conflicts between checking used emails and changing the database
+To avoid the problem of a user creating an account with the same email between the existing-account check and another user's account creation, we chose to use UNIQUE in the database to ensure that the same email is not registered for different users.
 
-### Nome fica guardado na sessão
-O nome do usuário fica salvo na sessão e a página inicial mostra esse valor. Ao trocar o nome, decidimos que a sessão deve ser atualizada junto, para o nome novo aparecer sem precisar logar de novo.
+### Name is stored in the session
+The user's name is saved in the session and the home page shows this value. When the name is changed, we decided the session should be updated along with it, so the new name appears without needing to log in again.
 
-### Handlers não são usados para todas as páginas
-Há páginas com formulários que devem vir já preenchidos. Para não perder as informações ao renderizar pelo handler genérico que não consegue passar dados, decidimos que o handler só abre páginas que não precisam ser montadas com informações pré-preenchidas.
+### Handlers are not used for all pages
+There are pages with forms that must come already filled in. To avoid losing the information when rendering through the generic handler, which can't pass data, we decided that the handler only opens pages that don't need to be built with pre-filled information.
 
-### python-dotenv para variáveis de ambiente
-Um problema que encontramos com frequência ao programar em equipe utilizando repositórios públicos é manter a funcionalidade e segurança das variáveis de ambiente sem que outras pessoas ao testar precisem alterar diretamente o ambiente do seu sistema. Com isso escolhemos usar a biblioteca dotenv para que o usuário só precise digitar em seu .env os dados para as variáveis de ambiente e o load_dotenv faz o resto do trabalho carregando no sistema operacional.
+### python-dotenv for environment variables
+A problem we often run into when programming as a team using public repositories is keeping environment variables working and secure without other people having to change their system's environment directly when testing. So we chose to use the dotenv library so that the user only needs to type the environment variable data into their .env, and load_dotenv does the rest of the work by loading it into the operating system.
 
-### Ligar banco com psycopg
-Durante a faculdade aprendemos na matéria Banco de Dados a utilizar PostgreSQL com DBeaver. Para este projeto pesquisamos como conectar o banco diretamente ao python e escolhemos utilizar a biblioteca psycopg.
+### Connecting the database with psycopg
+During college, in the Database course, we learned to use PostgreSQL with DBeaver. For this project, we researched how to connect the database directly to Python and chose to use the psycopg library.
 
-### Hashear senhas com argon2
-Em pesquisas sobre métodos de encriptar senhas no python ficamos na escolha entre bcrypt e Argon2id. Escolhendo Argon2 por ser mais recomendado na fonte usada de base para pesquisa. (site nas fontes no final da documentação)
+### Hashing passwords with argon2
+While researching methods to encrypt passwords in Python, we were choosing between bcrypt and Argon2id. We chose Argon2 because it was more recommended by the source used as the basis for our research. (site in the references at the end of the documentation)
 
-### Aumentar segurança com Flask-WTF
-Vendo a brecha de segurança contra requisições vindas de outros sites, pensando em colocar futuramente o site em produção, escolhemos utilizar o Flask-wtf para implementar o CSRF token, incluindo em todos os formulários. Assim o servidor verifica o token em cada requisição para garantir que a requisição veio do próprio site e não de um site externo.
+### Increasing security with Flask-WTF
+Seeing the security gap against requests coming from other sites, and thinking about putting the website into production in the future, we chose to use Flask-WTF to implement the CSRF token, including it in all forms. This way, the server checks the token on each request to ensure the request came from the website itself and not from an external site.
 
-### Verificar com email-validator
-Para garantir que ao cadastrar uma conta no site o usuário não digite outra coisa no lugar no email, utilizamos a biblioteca email-validator para validar sem precisarmos criar do zero um sistema de verificação de formato de email.
+### Checking with email-validator
+To ensure that, when registering an account on the website, the user doesn't type something else in place of the email, we used the email-validator library to validate it without having to build an email format verification system from scratch.
 
-### Troca de .email para .normalized
-Os autores da biblioteca avisaram que .email está deprecated e será removido em uma futura versão. Por isso mudamos onde estava .email por .normalized que devolve o mesmo valor.
+### Switching from .email to .normalized
+The library's authors warned that .email is deprecated and will be removed in a future version. That is why we changed .email to .normalized wherever it was used, which returns the same value.
 
-### Testes unitários com pytest
-Usamos pytest para criar os testes unitários para o projeto. Não foi seguido a lógica do TDD de criar testes antes do código, mas fizemos os testes para garantir que tudo mantém funcionando corretamente ao longo do crescimento do projeto.
+### Unit tests with pytest
+We used pytest to create the unit tests for the project. The TDD approach of writing tests before the code was not followed, but we wrote the tests to ensure that everything keeps working correctly as the project grows.
 
-### Testes com o banco de verdade
-Escolhemos utilizar o mesmo banco de dados do site para os testes. Os testes não interferem no que já está no banco, apenas criam, alteram e deletam usuários de teste. Para não dar erro desligamos o token CSRF durante os testes e religamos ao concluir. Os avisos de erro do banco e do CSRF foram testados manualmente desligando o banco.
+### Tests with the real database
+We chose to use the same database as the website for the tests. The tests do not interfere with what is already in the database; they only create, change and delete test users. To avoid errors, we turn off the CSRF token during the tests and turn it back on when they finish. The database and CSRF error notices were tested manually by turning off the database.
 
-### Presença padrão
-O maior problema que se tem ao registrar sua presença em uma planilha é esquecer de marcar se foi ou não em um dia. Por isso no projeto decidimos deixar uma predefinição para marcar automaticamente presença ou falta de acordo com a preferência do usuário.
+### Default presence
+The biggest problem with recording your attendance in a spreadsheet is forgetting to mark whether or not you attended on a given day. That is why in the project we decided to have a preset that automatically marks present or absent according to the user's preference.
 
-### Falta contada por aula, não por dia
-Inicialmente iríamos fazer o projeto para marcar as faltas por dia, mas percebemos que seria falho e marcamos por quantia de aula no dia, já que dependendo da faculdade tem dias com diferentes quantias de aulas por matéria, além do aluno poder estar presente em uma aula e decidir faltar em outra. 
+### Absences counted per class, not per day
+Initially we were going to build the project to mark absences per day, but we realized that would be flawed, so we marked them by the number of classes on the day, since depending on the college there are days with different numbers of classes per course, and the student may also attend one class and decide to miss another. 
 
-### O dia de hoje não conta como falta
-Se o usuário não marcar se esteve presente no dia, o dia fica pendente e só no próximo dia muda para a marcação padrão para não ocorrer de antes mesmo de acontecer a aula no dia já ficar registrado como presença ou falta pelo preenchimento automático
+### Today does not count as an absence
+If the user does not mark whether they attended on the day, the day stays pending and only changes to the default marking on the next day, so that the day isn't already recorded as present or absent by the automatic filling before the class even happens
 
-### Feriado vale mais que a marcação
-Havia um conflito de marcar falta em feriado quando o feriado era registrado depois de marcar como falta. Para resolver isso optamos por feriado anular qualquer marcação do dia, pois em um feriado não se deve registrar faltas.
+### A holiday takes priority over the record
+There was a conflict of marking an absence on a holiday when the holiday was registered after marking it as an absence. To solve this, we chose to have the holiday cancel any record on that day, since absences should not be recorded on a holiday.
 
-### Faltas calculadas na hora
-O total de faltas não fica salvo no banco mas é calculado toda vez que a página abre, para que o número continue certo quando o aluno muda a grade, cadastra um feriado ou troca a presença padrão.
+### Absences calculated on the fly
+The total number of absences is not saved in the database but is calculated every time the page opens, so that the number stays correct when the student changes the schedule, registers a holiday or changes the default presence.
 
-### Cálculo separado do banco
-attendance.py só faz contas e não acessa o banco. Escolhemos assim para deixar o código mais organizado e permitir testar o cálculo das faltas sem precisar do PostgreSQL rodando.
+### Calculation separate from the database
+attendance.py only does calculations and does not access the database. We chose this to keep the code more organized and to allow testing the absence calculation without needing PostgreSQL running.
 
-### SQL escrito à mão
-Escrevemos as consultas direto em SQL, como aprendemos no CS50 e na matéria de Banco de Dados, sem usar um ORM.
+### Hand-written SQL
+We wrote the queries directly in SQL, as we learned in CS50 and in the Database course, without using an ORM.
 
-### Regras no banco e no Python
-As regras importantes como "faltas não podem passar do número de aulas" são verificadas duas vezes. O Python verifica para mostrar a mensagem ao usuário e o banco verifica novamente para garantir que não salve nenhum dado errado.
+### Rules in the database and in Python
+Important rules such as "absences cannot exceed the number of classes" are checked twice. Python checks them to show the message to the user, and the database checks them again to ensure no wrong data is saved.
 
-### Uma marcação por dia
-Para não dar conflito de duas marcações no mesmo dia, se tentar salvar novamente um registro só é atualizado o já existente.
+### One record per day
+To avoid a conflict of two records on the same day, if you try to save a record again, only the existing one is updated.
 
-### Diferença entre "No class" e "Desfazer"
-"No class" é salvo como um dia com 0 aulas, então o dia não entra na conta. Enquanto "Desfazer" apaga a marcação do banco e o dia volta a seguir a presença padrão.
+### Difference between "No class" and "Undo"
+"No class" is saved as a day with 0 classes, so the day doesn't count. While "Undo" deletes the record from the database and the day goes back to following the default presence.
 
-### Editar a grade semanal
-Para não precisar comparar dia por dia o que mudou ao editar a grade, escolhemos só substituir a antiga pela nova ao editar.
+### Editing the weekly schedule
+To avoid having to compare day by day what changed when editing the schedule, we chose to simply replace the old one with the new one when editing.
 
-### Cada usuário só acessa os próprios dados
-Pela segurança, toda busca no banco filtra pelo usuário logado. Se alguém tentar abrir a matéria de outra pessoa mudando o número na URL, o site só responde "Course not found".
+### Each user only accesses their own data
+For security, every database query filters by the logged-in user. If someone tries to open another person's course by changing the number in the URL, the website only responds "Course not found".
 
-### Mensagem de erro genérica no login
-Quando o login falha optamos por aparecer "Invalid email or password" sem dizer se o erro foi no email ou na senha. 
+### Generic error message on login
+When login fails, we chose to show "Invalid email or password" without saying whether the error was in the email or the password. 
 
-### Email sempre em letras minúsculas
-O email é salvo em minúsculas no cadastro e na troca de email. Então digitar um email com CAPS daria no mesmo resultado que tudo minúsculo.
+### Email always in lowercase
+The email is saved in lowercase on registration and when changing the email. So typing an email in CAPS gives the same result as all lowercase.
 
-### O email não é conferido na internet
-O email-validator consegue consultar a internet para ver se o domínio do email existe. Escolhemos não implementar isso no momento pois, sem internet (testando localmente) ou se a consulta falhar (problema de terceiros e não do nosso projeto), um email válido seria recusado no cadastro.
+### The email is not checked on the internet
+email-validator can query the internet to see whether the email's domain exists. We chose not to implement this for now because, without internet (testing locally) or if the query fails (a third-party problem, not our project's), a valid email would be rejected on registration.
 
-### Voltar para o mesmo mês do calendário
-Quando o aluno salva um dia pelo calendário, o site volta para o mesmo mês que ele estava vendo, para não ser redirecionado para o início toda vez que alterasse o registro.
+### Going back to the same calendar month
+When the student saves a day through the calendar, the website goes back to the same month they were viewing, so they aren't redirected to the beginning every time they change the record.
 
-### Marcar "No class" antes do dia
-Dias futuros podem ser clicados no calendário para marcar "No class" com antecedência, pensando em dias que professores avisam que não terá aula.
+### Marking "No class" before the day
+Future days can be clicked on the calendar to mark "No class" in advance, considering days when professors announce that there will be no class.
 
-### Limite de anos no calendário
-O mês na URL só aceita anos entre 1900 e 2100, porque anos muito distantes quebraram o calendário durante os testes. Sabemos que não é preciso essa extensão até 1900, só deixamos por estar dentro do que o sistema suporta.
+### Year limit on the calendar
+The month in the URL only accepts years between 1900 and 2100, because very distant years broke the calendar during the tests. We know this range back to 1900 isn't needed; we just left it because it is within what the system supports.
 
-### Limitações conhecidas
-Pontos que aceitamos para o tamanho deste projeto, mas que mudariam se o site for para produção:
-- **Feriados no mesmo dia**: só o python tem uma camada de proteção contra salvar feriados no mesmo dia, o banco não. Em caso improvável poderia registrar ao mesmo tempo dois feriados no mesmo dia, o que não deve impactar no funcionamento.
-- **Data de hoje**: o "hoje" vem do relógio do servidor. Se o servidor estiver em outro fuso horário, o dia pode virar num horário diferente do aluno. Optamos por manter assim pois mesmo se o dia do servidor virar antes do dispositivo do usuário, o usuário ainda pode alterar o registro feito automaticamente.
-- **Mudanças nas tabelas**: o comando `init-db` só cria as tabelas que ainda não existem, se uma tabela mudar é preciso recriar o banco. Deixamos assim porque não pretendemos alterar as tabelas do banco.
+### Known limitations
+Points we accepted for the size of this project, but that would change if the website goes into production:
+- **Holidays on the same day**: only Python has a layer of protection against saving holidays on the same day, the database does not. In an unlikely case, two holidays could be registered at the same time on the same day, which should not impact how it works.
+- **Today's date**: "today" comes from the server's clock. If the server is in a different time zone, the day may change at a different time than for the student. We chose to keep it this way because even if the server's day changes before the user's device, the user can still change the automatically made record.
+- **Changes to the tables**: the `init-db` command only creates tables that don't exist yet; if a table changes, the database needs to be recreated. We left it this way because we don't plan to change the database tables.
 
 ## How to run
 
-### Pré-requisitos
+### Prerequisites
 
 - **Python 3**
 - **PostgreSQL**
 - **Git**
 
-Se não tiver PostgreSQL instalado **[clique aqui](https://www.youtube.com/watch?v=uDQYga8Pw28)**  
-Se não tiver Git instalado **[clique aqui](https://www.youtube.com/watch?v=dyK0v3RiSm8)**
+If you don't have PostgreSQL installed **[click here](https://www.youtube.com/watch?v=uDQYga8Pw28)**  
+If you don't have Git installed **[click here](https://www.youtube.com/watch?v=dyK0v3RiSm8)**
 
-`! [Para os seguintes comandos use PowerShell se estiver no windows ou terminal do seu macOS / Linux]`
+`! [For the following commands, use PowerShell if you are on Windows, or the terminal on macOS / Linux]`
 
-### 1. Clonar o repositório do github
+### 1. Clone the repository from GitHub
 
 ```bash
 git clone https://github.com/EnzoHashinokutiXavier/Eutava.git
 cd Eutava
 ```
 
-Isso irá fazer uma cópia do repositório do github em uma pasta chamada Eutava onde você estiver com o terminal aberto. Se quiser salvar o repositório em uma pasta específica siga o caminho de pastas digitando cd + o nome da pasta antes de colar o comando.
+This will make a copy of the GitHub repository in a folder called Eutava wherever you have the terminal open. If you want to save the repository in a specific folder, navigate the folder path by typing cd + the folder name before pasting the command.
 
-### 2. Criar e ativar o ambiente virtual
+### 2. Create and activate the virtual environment
 
-Se estiver no Windows, cole o seguinte comando no PowerShell ainda na raiz do projeto:
+If you are on Windows, paste the following command into PowerShell, still in the project root:
 
 ```bash
 python -m venv venv
 venv\Scripts\Activate.ps1
 ```
 
-Se estiver em um dispositivo macOS ou Linux use no terminal:
+If you are on a macOS or Linux device, use in the terminal:
 
 ```bash
 python3 -m venv venv
 source venv/bin/activate
 ```
 
-### 3. Instalar as dependências
+### 3. Install the dependencies
 
-O próximo comando irá instalar as bibliotecas necessárias para o funcionamento do projeto:
+The next command will install the libraries needed for the project to work:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Criar o banco de dados
+### 4. Create the database
 
-Conecte ao PostgreSQL e crie um banco vazio:
+Connect to PostgreSQL and create an empty database:
 
 ```bash
 psql -U postgres -c "CREATE DATABASE eutava;"
 ```
 
-### 5. Criar o arquivo .env
+### 5. Create the .env file
 
-Copie o `.env.example` para um arquivo novo chamado `.env` na raiz do projeto:
+Copy `.env.example` to a new file called `.env` in the project root:
 
 Windows:
 
@@ -590,141 +590,141 @@ macOS / Linux:
 cp .env.example .env
 ```
 
-Depois abra o .env e preencha os dois valores:
+Then open the .env and fill in the two values:
 
 ```bash
-DATABASE_URL=postgresql://postgres:SUA_SENHA_DO_POSTGRES@localhost:5432/eutava
-SECRET_KEY=cole_uma_string_aleatoria_aqui
+DATABASE_URL=postgresql://postgres:YOUR_POSTGRES_PASSWORD@localhost:5432/eutava
+SECRET_KEY=paste_a_random_string_here
 ```
 
-- Em `DATABASE_URL` troque : 
-  - `SUA_SENHA_DO_POSTGRES` pela sua senha do PostgreSQL.
-  - `postgres` pelo seu usuário, se for outro.
-- `SECRET_KEY`: digite qualquer string longa e aleatória.
+- In `DATABASE_URL`, replace: 
+  - `YOUR_POSTGRES_PASSWORD` with your PostgreSQL password.
+  - `postgres` with your user, if it is a different one.
+- `SECRET_KEY`: type any long, random string.
 
-### 6. Criar as tabelas
+### 6. Create the tables
 
-Entre na pasta backend :
+Go into the backend folder:
 
 ```bash
 cd backend
 ```
-Todos os comandos flask devem ser rodados de dentro da pasta backend.
+All flask commands must be run from inside the backend folder.
 
 ```bash
 flask --app app.main init-db
 ```
 
-### 7. Iniciar o servidor
+### 7. Start the server
 
 ```bash
 flask --app app.main run
 ```
 
-Abra http://127.0.0.1:5000 no navegador.
+Open http://127.0.0.1:5000 in your browser.
 
-### Problemas comuns
+### Common problems
 
-problemas que tivemos durante o desenvolvimento
+problems we had during development
 
-- Could not import 'app.main': você não está dentro da pasta backend, rode 
+- Could not import 'app.main': you are not inside the backend folder, run 
   ```bash
   cd backend
   ```
-- Connection refused / Connection timed out: o serviço do PostgreSQL não está rodando, ou a porta não é 5432. 
-- Password authentication failed: usuário ou senha errados no DATABASE_URL. 
-- 'flask' não é reconhecido: o ambiente virtual não está ativo. Veja o passo 2. 
+- Connection refused / Connection timed out: the PostgreSQL service is not running, or the port is not 5432. 
+- Password authentication failed: wrong user or password in DATABASE_URL. 
+- 'flask' is not recognized: the virtual environment is not active. See step 2. 
 
 ## Testing 
 
-`! [Antes de rodar os testes, siga os passos de 1 a 6 de "How to run"]`
+`! [Before running the tests, follow steps 1 to 6 of "How to run"]`
 
-- Os testes devem ser rodados na pasta `backend`.
-- Os testes não apagam seus dados no banco, eles criam usuários e dados que são deletados no fim dos testes.
+- The tests must be run in the `backend` folder.
+- The tests do not delete your data in the database; they create users and data that are deleted at the end of the tests.
 
 ### How to test
 
-Se não estiver na pasta backend cole no terminal: 
+If you are not in the backend folder, paste into the terminal: 
 ```bash
 cd backend
 ```
 
-Para rodar os testes cole:
+To run the tests, paste:
 ```bash
 pytest
 ```
 
 ## AI usage
 
-Usamos IA como apoio para tirar dúvidas, revisar o código e procurar falhas. Os trechos em que ela ajudou estão marcados no código com o comentário `AI usage` no backend e `uso de ia` no frontend.  
-IAs utilizadas : Claude (extensão do vscode) para análises e recomendações; Gerador de mensagens de commit do VS Code (GitHub Copilot).
+We used AI as support to answer questions, review the code and look for flaws. The snippets where it helped are marked in the code with the comment `AI usage` in the backend and `AI-assisted` in the frontend.  
+AIs used: Claude (VS Code extension) for analyses and recommendations; VS Code's commit message generator (GitHub Copilot).
 
-### Segurança
+### Security
 
-- **CSRF**: em uma verificação de segurança do planejamento do projeto, a IA alertou que um site malicioso poderia fazer requisições em nome do usuário logado. Por isso usamos o token CSRF do Flask-WTF em todos os formulários.
-- **Handlers globais de erro**: pedindo recomendações a IA sobre como tratar corretamente os erros, foi recomendado tratar em um só lugar os erros de conexão com o banco e os erros de CSRF, melhorando organização do código e evitando repetição desnecessária.
-- **Validação de email**: ao buscarmos uma maneira de verificar que os textos digitados no campo de email tivessem realmente o formato de email, a IA nos recomendou o uso de uma biblioteca do Python, que verifica o formato, mas não verifica se é um endereço de email real ou ativo.
-- **Limpar a sessão no login**: a IA recomendou limpar a sessão antes de logar, para proteger contra o ataque "session fixation".
-- **Registro de erros do banco**: a IA sugeriu a linha que salva os detalhes de um erro do banco no log do servidor, sem mostrar esses detalhes para o usuário.
+- **CSRF**: in a security check during the project planning, the AI warned that a malicious site could make requests on behalf of the logged-in user. That is why we use the Flask-WTF CSRF token in all forms.
+- **Global error handlers**: when we asked the AI for recommendations on how to handle errors correctly, it recommended handling database connection errors and CSRF errors in a single place, improving code organization and avoiding unnecessary repetition.
+- **Email validation**: when we were looking for a way to verify that the text typed into the email field actually had an email format, the AI recommended using a Python library, which checks the format but does not check whether it is a real or active email address.
+- **Clearing the session on login**: the AI recommended clearing the session before logging in, to protect against the "session fixation" attack.
+- **Logging database errors**: the AI suggested the line that saves the details of a database error in the server log, without showing those details to the user.
 
-### Revisão de lógica e correção de bugs
+### Logic review and bug fixes
 
-- **Ordem das validações no cadastro**: em uma verificação se estávamos seguindo uma lógica correta no código, a IA percebeu que checar os campos vazios depois de validar o email mostraria a mensagem de erro errada.
-- **Usuário que não existe mais**: a IA identificou um possível problema quando a sessão aponta para um usuário que já foi apagado, o problema já foi resolvido.
-- **Funções do banco**: a IA indicou funções necessárias para o desenvolvimento do nosso projeto que ainda não tinham sido feitas, também encontrou falhas de lógica e sugeriu melhorias na lógica de funcionamento das funções já feitas.
-- **Rotas**: a IA encontrou uma inconsistência que já foi corrigida.
-- **Rotas da conta**: a análise do código feita pela IA identificou problemas que levaram às decisões das rotas de Settings. 
-- **Validação do mês do calendário**: ao perguntarmos sobre como verificar se o usuário não tentou causar um erro alterando a URL propositalmente, a IA recomendou criar uma data "date(ano, mês, 1)" para testar se o mês vindo da URL é válido.
-- **Marcar o mesmo dia de novo**: a IA indicou o comando `ON CONFLICT` do SQL para atualizar a marcação que já existe, em vez de criar outra.
+- **Order of validations on registration**: while checking whether we were following correct logic in the code, the AI noticed that checking the empty fields after validating the email would show the wrong error message.
+- **User that no longer exists**: the AI identified a possible problem when the session points to a user that has already been deleted; the problem has already been solved.
+- **Database functions**: the AI pointed out functions needed for the development of our project that had not been written yet, also found logic flaws and suggested improvements to the logic of the functions already written.
+- **Routes**: the AI found an inconsistency that has already been fixed.
+- **Account routes**: the AI's code analysis identified problems that led to the decisions about the Settings routes. 
+- **Calendar month validation**: when we asked how to check that the user didn't try to cause an error by intentionally changing the URL, the AI recommended creating a date "date(year, month, 1)" to test whether the month coming from the URL is valid.
+- **Marking the same day again**: the AI pointed out SQL's `ON CONFLICT` command to update the existing record instead of creating another one.
 
-### Organização do código
+### Code organization
 
-- **Decorator login_required**: ao pedir análise do código a IA recomendou um decorator para unificar a lógica em um só lugar para evitar repetição desnecessária de código. Ela também indicou usar o `@wraps`, para manter o nome original das rotas e evitar conflitos no url_for.
-- **Datas do formulário**: a IA indicou o `date.fromisoformat` para converter as datas do formulário em objetos date.
-- **Montagem de dicionários**: dois trechos foram adaptados de exemplos dados pela IA sendo eles a grade semanal em routes.py e o dicionário de presenças em models.py.
-- **Listas e dicionários da matéria**: a IA recomendou o `default_factory` para que cada matéria tenha suas próprias listas e dicionários, sem dividir os mesmos com outras matérias.
-- **Ordenar as matérias**: o uso do `lambda` para ordenar as matérias pelas faltas restantes foi adaptado de um exemplo da IA.
-- **Erros no formulário de feriados**: a IA sugeriu criar a função `show_form_error` para não repetir o mesmo código em cada mensagem de erro.
+- **login_required decorator**: when we asked for a code analysis, the AI recommended a decorator to unify the logic in a single place to avoid unnecessary code repetition. It also suggested using `@wraps`, to keep the routes' original names and avoid conflicts in url_for.
+- **Form dates**: the AI suggested `date.fromisoformat` to convert the form's dates into date objects.
+- **Building dictionaries**: two snippets were adapted from examples given by the AI, namely the weekly schedule in routes.py and the attendance dictionary in models.py.
+- **Course lists and dictionaries**: the AI recommended `default_factory` so that each course has its own lists and dictionaries, without sharing them with other courses.
+- **Sorting the courses**: the use of `lambda` to sort the courses by absences left was adapted from an AI example.
+- **Holiday form errors**: the AI suggested creating the `show_form_error` function to avoid repeating the same code for each error message.
 
 ### Frontend
 
-- Augusto - "Recorri à IA para relembrar conceitos, tirar dúvidas de implementação e auxiliar na lógica de alguns trechos, adaptando as respostas ao nosso projeto."
+- Augusto - "I turned to AI to refresh concepts, answer implementation questions and help with the logic of some snippets, adapting the answers to our project."
 
-- **Formulário de edição de matéria**: perguntamos à IA como fazer os dias com aula já virem preenchidos ao abrir a página.
-- **Detalhes da matéria**: a IA ajudou a planejar como ordenar o histórico de presenças exibido.
-- **Modal do calendário**: ao termos dúvidas de como implementar nossa ideia, a IA auxiliou na lógica do modal que abre ao clicar num dia.
-- **Configurações**: a IA ajudou na lógica de pegar as iniciais do nome para o avatar e na estrutura do modal do Bootstrap que confirma a exclusão da conta.
+- **Course edit form**: we asked the AI how to make the class days come already filled in when the page opens.
+- **Course details**: the AI helped plan how to sort the displayed attendance history.
+- **Calendar modal**: when we had questions about how to implement our idea, the AI helped with the logic of the modal that opens when clicking on a day.
+- **Settings**: the AI helped with the logic of getting the initials of the name for the avatar and with the structure of the Bootstrap modal that confirms account deletion.
 
-### Testes
+### Tests
 
-- Enzo - "O meu maior uso de IA foi no planejamento e desenvolvimento dos testes por não estar tão familiarizado e precisar que os testes sejam feitos corretamente para não dar resultados errados e falsos positivos que nos fariam acreditar que o código continua funcionando corretamente quando pode haver uma falha no código do projeto e na lógica de verificação dos testes. Para alguns testes tive que pedir para IA me mostrar como fazer e adaptei a minha maneira"
+- Enzo - "My biggest use of AI was in planning and developing the tests, since I'm not that familiar with them and needed the tests to be done correctly so they wouldn't give wrong results and false positives that would make us believe the code is still working correctly when there may be a flaw in the project's code and in the tests' verification logic. For some tests I had to ask the AI to show me how to do it and I adapted it to my own way"
 
-- **Planejamento**: utilizei IA para me ajudar a escolher os casos que faria teste para as funções
-- **Estrutura dos testes**: pedi análises e recomendações à IA para seguir as boas práticas na organização dos testes.
-- **Testes unitários**: usei a IA para aprender a escrever testes unitários e organizá-los melhor.
-- **Revisão**: quando terminava os testes pedia revisões do que estava certo e o que precisava ser alterado antes de realizar um commit.
-- **Revisão de testes desnecessários**: pedimos à IA uma análise dos arquivos de teste para encontrar testes repetidos ou sem utilidade.
-- **Dados de teste compartilhados**: ao investigar um teste que falhava, a IA recomendou definir os dados no início do arquivo. Assim, todos os testes usam os mesmos valores. Depois, com o conftest.py, esses dados passaram a ficar nele, compartilhados por todos os arquivos de teste.
-- **Criação de conftest**: a IA recomendou criar o conftest.py para juntar as fixtures e helpers usados em vários arquivos de teste
-- **Conflito de import**: os testes não rodavam porque o import app conflitava com a pasta app. A IA mostrou como renomear o import
-- **Constantes duplicadas**: a IA identificou que as constantes de test_models.py sobraram da criação do conftest.py e que, se um email mudasse em só um arquivo, a limpeza do banco deixaria usuários de teste sobrando.
-- **Teste das tabelas**: a IA sugeriu usar `information_schema.tables` para verificar se as tabelas foram criadas.
-- **Teste que passava por coincidência**: a IA percebeu que um teste de email em test_main.py só passava porque o valor da constante era igual ao texto esperado. Se a constante mudar o teste quebra.
-- **Dados que vazavam entre testes**: a IA sugeriu criar o dicionário dentro da função de teste, para um teste não alterar os dados de outro.
+- **Planning**: I used AI to help me choose the cases I would test for the functions
+- **Test structure**: I asked the AI for analyses and recommendations to follow good practices in organizing the tests.
+- **Unit tests**: I used AI to learn how to write unit tests and organize them better.
+- **Review**: when I finished the tests, I asked for reviews of what was right and what needed to be changed before making a commit.
+- **Review of unnecessary tests**: we asked the AI to analyze the test files to find repeated or useless tests.
+- **Shared test data**: while investigating a failing test, the AI recommended defining the data at the beginning of the file. This way, all tests use the same values. Later, with conftest.py, this data was moved there, shared by all test files.
+- **Creating conftest**: the AI recommended creating conftest.py to gather the fixtures and helpers used in several test files
+- **Import conflict**: the tests wouldn't run because the app import conflicted with the app folder. The AI showed how to rename the import
+- **Duplicate constants**: the AI identified that the constants in test_models.py were leftovers from creating conftest.py and that, if an email changed in only one file, the database cleanup would leave test users behind.
+- **Table test**: the AI suggested using `information_schema.tables` to check whether the tables were created.
+- **Test that passed by coincidence**: the AI noticed that an email test in test_main.py only passed because the constant's value was equal to the expected text. If the constant changes, the test breaks.
+- **Data leaking between tests**: the AI suggested creating the dictionary inside the test function, so that one test doesn't change another's data.
 
-### Mensagens de commit
+### Commit messages
 
-- **Gerador de commit**: A maioria das mensagens de commit foi gerada pelo gerador de mensagens de commit do VS Code (GitHub Copilot), a partir das alterações de cada commit. 
-- Enzo - "Houve commits que eu pedi à IA exemplos de mensagem de commit para o que eu havia feito e escolhia aquilo que parecia explicar melhor para quem ler o histórico de commits".
-- **Conformidade**: Apesar das mensagens de commit serem geradas por IA, focamos manter a nossa essência do trabalho no conteúdo das alterações realizadas em cada commit, buscando seguir as regras sobre o uso de IA do CS50.
+- **Commit generator**: Most of the commit messages were generated by VS Code's commit message generator (GitHub Copilot), based on the changes in each commit. 
+- Enzo - "There were commits where I asked the AI for examples of commit messages for what I had done and chose the one that seemed to best explain it to whoever reads the commit history".
+- **Compliance**: Although the commit messages were generated by AI, we focused on keeping the essence of our work in the content of the changes made in each commit, seeking to follow CS50's rules on AI usage.
 
-### Documentação
+### Documentation
 
-- **Revisões**: A IA foi utilizada para revisar o conteúdo do readme, identificando erros, partes faltando e dar sugestões de mudanças e ideias do que adicionar na documentação.
-- **Textos provisórios**: Teve textos gerados por IA colados temporariamente para estruturar a documentação que já foram substituídos por conteúdo autoral.
-- **Tradução**: A língua nativa dos desenvolvedores é o Português Brasileiro. Apesar de sabermos inglês, optamos por utilizar IA na tradução para o inglês da documentação e comentários, a fim de não cometer erros de tradução.
-  - prompts usados :
-    - Enzo - "Preciso traduzir os comentários e variáveis dos arquivos do backend. para inglês. mostre um plano de edição que garanta que tudo será traduzido corretamente, não cometa mudanças de significado por tradução errada." (claude plan mode)
+- **Reviews**: AI was used to review the readme content, identifying errors and missing parts and giving suggestions for changes and ideas of what to add to the documentation.
+- **Placeholder texts**: There were AI-generated texts temporarily pasted in to structure the documentation, which have already been replaced by original content.
+- **Translation**: The developers' native language is Brazilian Portuguese. Although we know English, we chose to use AI to translate the documentation and comments into English, in order to avoid translation errors.
+  - prompts used:
+    - Enzo - "I need to translate the comments and variables of the backend files into English. Show an editing plan that ensures everything will be translated correctly, do not make changes in meaning due to wrong translation." (claude plan mode)
 
 ## References
 
