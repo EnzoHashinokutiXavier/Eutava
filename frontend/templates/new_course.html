@@ -61,9 +61,9 @@
                 <label class="text-body-secondary small">Enter the maximum number of absences allowed</label>
             </div>
             <div class="buttons-limits">
-                <button type="button" class="buttons-limits-btn" onclick="changeLimite(-1)">−</button>
+                <button type="button" class="buttons-limits-btn" onclick="changeLimit(-1)">−</button>
                 <input type="number" id="absence_limit" name="absence_limit" value="{{ request.form.get('absence_limit', 20) }}" min="0" required>
-                <button type="button" class="buttons-limits-btn" onclick="changeLimite(1)">+</button>
+                <button type="button" class="buttons-limits-btn" onclick="changeLimit(1)">+</button>
             </div>
         </div>
 
@@ -92,15 +92,15 @@
     <script>
         // show the day's row when checked, hide it when unchecked
         function toggleDay(i) {
-            const marcado = document.getElementById('day_' + i).checked;
-            const linha = document.getElementById('row_' + i);
+            const isChecked = document.getElementById('day_' + i).checked;
+            const row = document.getElementById('row_' + i);
 
-            linha.hidden = !marcado;
-            linha.querySelector('input').disabled = !marcado;  // disabled inputs are not submitted to Flask
+            row.hidden = !isChecked;
+            row.querySelector('input').disabled = !isChecked;  // disabled inputs are not submitted to Flask
         }
 
         // increase/decrease the absence limit in the UI
-        function changeLimite(step) {
+        function changeLimit(step) {
             const input = document.getElementById('absence_limit');
             input.value = Math.max(0, Number(input.value) + step);
         }

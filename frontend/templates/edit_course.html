@@ -44,10 +44,10 @@
             <!-- Input field for the number of classes per day -->
             <div class="schedule-box">
                 {% for day in weekdays %}
-                    {% set qtd = schedule.get(loop.index0) %}
-                    <div class="day-row" id="row_{{ loop.index0 }}" {% if not qtd %}hidden{% endif %}>
+                    {% set class_count = schedule.get(loop.index0) %}
+                    <div class="day-row" id="row_{{ loop.index0 }}" {% if not class_count %}hidden{% endif %}>
                         <span>{{ day }}</span>
-                        <input type="number" name="classes_{{ loop.index0 }}" value="{{ qtd or 2 }}" min="1" {% if not qtd %}disabled{% endif %}> classes
+                        <input type="number" name="classes_{{ loop.index0 }}" value="{{ class_count or 2 }}" min="1" {% if not class_count %}disabled{% endif %}> classes
                     </div>
                 {% endfor %}
             </div>
@@ -61,9 +61,9 @@
                 <label class="text-body-secondary small">Enter the maximum number of absences allowed</label>
             </div>
             <div class="buttons-limits">
-                <button type="button" class="buttons-limits-btn" onclick="changeLimite(-1)">−</button>
+                <button type="button" class="buttons-limits-btn" onclick="changeLimit(-1)">−</button>
                 <input type="number" id="absence_limit" name="absence_limit" value="{{ course[2] }}" min="0" required>
-                <button type="button" class="buttons-limits-btn" onclick="changeLimite(1)">+</button>
+                <button type="button" class="buttons-limits-btn" onclick="changeLimit(1)">+</button>
             </div>
         </div>
 
@@ -115,15 +115,15 @@
     <script>
         // show the day's row when checked, hide it when unchecked
         function toggleDay(i) {
-            const marcado = document.getElementById('day_' + i).checked;
-            const linha = document.getElementById('row_' + i);
+            const isChecked = document.getElementById('day_' + i).checked;
+            const row = document.getElementById('row_' + i);
 
-            linha.hidden = !marcado;
-            linha.querySelector('input').disabled = !marcado;  // disabled inputs are not submitted to Flask
+            row.hidden = !isChecked;
+            row.querySelector('input').disabled = !isChecked;  // disabled inputs are not submitted to Flask
         }
 
         // increase/decrease the absence limit in the UI
-        function changeLimite(step) {
+        function changeLimit(step) {
             const input = document.getElementById('absence_limit');
             input.value = Math.max(0, Number(input.value) + step);
         }

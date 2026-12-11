@@ -122,7 +122,7 @@ body {
 }
 
 /* theme button styled like the menu items */
-.btn-tema {
+.btn-theme {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -136,7 +136,7 @@ body {
     cursor: pointer;
 }
 
-.btn-tema:hover {
+.btn-theme:hover {
     background: var(--bs-tertiary-bg);
     color: var(--bs-body-color);
 }
@@ -549,7 +549,7 @@ body {
     font-weight: 500;
 }
 
-.week-day-qtd {
+.week-day-count {
     font-size: 1.1rem;
     font-weight: 600;
 }
@@ -837,7 +837,7 @@ button.cal-day:hover {
         align-items: center;
     }
 
-    .btn-tema {
+    .btn-theme {
         width: auto;
         padding: 8px;
     }
@@ -847,7 +847,7 @@ button.cal-day:hover {
         padding: 0;
     }
 
-    .btn-tema span,
+    .btn-theme span,
     .user-card .avatar,           /* only the sidebar avatar, not the one on the settings page */
     .user-name {
         display: none;                /* on mobile, icons only */

@@ -7,8 +7,8 @@
 
     <!-- Placed in the head to apply the saved theme BEFORE the page is shown (avoids a white "flash") -->
     <script>
-        const temaSalvo = localStorage.getItem('tema') || 'light';
-        document.documentElement.setAttribute('data-bs-theme', temaSalvo);
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-bs-theme', savedTheme);
     </script>
 
     <!-- Bootstrap CSS -->

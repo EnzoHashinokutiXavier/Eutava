@@ -63,10 +63,10 @@
                 {% set weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] %}
                 <div class="week-grid mb-3">
                     {% for name in weekdays %}
-                        {% set qtd = course.schedule.get(loop.index0, 0) %}
-                        <div class="week-day {{ 'active' if qtd }}">
+                        {% set class_count = course.schedule.get(loop.index0, 0) %}
+                        <div class="week-day {{ 'active' if class_count }}">
                             <span class="week-day-name">{{ name }}</span>
-                            <span class="week-day-qtd">{{ qtd if qtd else '–' }}</span>
+                            <span class="week-day-count">{{ class_count if class_count else '–' }}</span>
                         </div>
                     {% endfor %}
                 </div>
