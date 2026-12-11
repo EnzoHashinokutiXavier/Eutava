@@ -76,7 +76,7 @@ City: Dourados-MS (Brasil/Brazil)
   - **Partial**: escolhe quantas aulas faltou (só aparece quando a matéria tem 2 aulas ou mais no dia);
   - **Missed**: faltou em todas;
   - **No class**: não houve aula, o dia não conta.
-- **Desfazer**: tirar a marcação do dia e volta a seguir a presença padrão da matéria.
+- **Desfazer**: tira a marcação do dia e volta a seguir a presença padrão da matéria.
 - **Dias não marcados**: preenchidos automaticamente com a presença padrão da matéria.
 - **Período da matéria**: não é possível marcar presença em um dia fora das datas de início e fim da matéria.
 - **Feriados**: Na home, num dia de feriado, só aparecem as matérias que teriam aula naquele dia.
@@ -194,13 +194,15 @@ Os 75% ficam na constante `WARN_AT`, no [routes.py](backend/app/routes.py), e po
 ```
 Eutava/
 ├── .env.example               # Modelo do arquivo .env
+├── .gitignore                 # Arquivos que o Git ignora 
 ├── requirements.txt           # Lista de pacotes necessários para rodar o projeto
 ├── README.md                  # Documentação do Projeto
 ├── backend/                    
 │   ├── pytest.ini             # Configuração do pytest
 │   ├── app/
+│   │   ├── __init__.py        # Arquivo para o Python reconhecer app como pacote
 │   │   ├── main.py            # Criação do App Flask, login, cadastro, conta, home e tratamento de erros
-│   │   ├── routes.py          # Rotas de matérias e marcação de presenças.
+│   │   ├── routes.py          # Rotas de matérias e marcação de presenças
 │   │   ├── holidays.py        # Rotas destinadas ao controle de feriados
 │   │   ├── attendance.py      # Lógica de Regras e cálculos das faltas e do status
 │   │   ├── models.py          # Funções com consultas SQL ao banco de dados
@@ -251,7 +253,7 @@ Eutava/
 
 ### Arquivos Principais
 
-**Backend - arquivos python**
+**Backend**
 
 - `__init__.py`: Não há código, mas precisa existir. Arquivo necessário para Python reconhecer diretório como pacote.
 
@@ -300,10 +302,10 @@ Eutava/
   - logout( ): limpa sessão
 
 - `models.py`:
-  - user_exists( ): verificar se usuário existe 
-  - email_exists( ): verificar se email já está cadastrado
+  - user_exists( ): verificar se usuário existe (para testes)
+  - email_exists( ): verificar se email já está cadastrado (para testes)
   - create_user( ): criar usuário
-  - get_user( ): pegar id do usuário pelo email
+  - get_user( ): pegar id do usuário, nome e hash da senha pelo email
   - get_user_hash( ): pegar hash por id 
   - update_user_hash( ): atualizar hash do usuário pelo id
   - get_user_info( ): pegar nome e email pelo id
@@ -315,7 +317,7 @@ Eutava/
   - get_course( ): lista os dados de uma matéria
   - get_schedule( ): lista os dias da semana em que tem aula da matéria
   - set_attendance( ): registra/atualiza registro de presença em um dia
-  - get_attendances( ): captura um attendance atraves do course_id
+  - get_attendances( ): captura um attendance através do course_id
   - delete_attendance( ): deleta o attendance usando course_id e date
   - add_holiday( ): cria e preenche novo holiday
   - get_holidays( ): busca holiday por id do usuário
@@ -341,10 +343,12 @@ Eutava/
   - hash_password( ): gera o hash pra senha
   - verify_password( ): verifica a senha se o hash bate
 
+- `schema.sql`: SQL que define as tabelas para criação do banco de dados
+
 
 **Frontend**
 
-- `base.html`: Template base de onde partem as páginas da aplicação web, responsavel pela primeira camada de template que define a estrutura HTML, importa o framework bootstrap, os ícones, a fonte de texto, script de aplicação do tema salvo anteriormente e disponibiliza blocos para preenchidos pelos outros templates.
+- `base.html`: Template base de onde partem as páginas da aplicação web, responsável pela primeira camada de template que define a estrutura HTML, importa o framework bootstrap, os ícones, a fonte de texto, script de aplicação do tema salvo anteriormente e disponibiliza blocos para serem preenchidos pelos outros templates.
 
 - `course_detail.html`: Exibe os detalhes da matéria selecionada, com atalhos para editá-la e gerenciar os feriados. Mostra:
   - o total de faltas em relação ao limite definido pelo usuário, com um marcador de nível de risco;
@@ -365,24 +369,24 @@ Eutava/
 
 - `login.html`: Tela de entrada da aplicação que estende direto o base.html, com um formulário de email e senha. Exibe mensagens de aviso, como campos não preenchidos e oferece um link para criar uma conta caso o usuário não tenha.
 
-- `register.html`: Tela de criação de conta, que estende direto o base.html, com um formulário de nome completo, email e senha com minimo de 8 caracteres. Exibe mensagens de aviso, como campos não preenchidos, email invalido ou ja cadastrado e quando as senha é curta, mantém o nome e o email digitados em caso de erro e oferece um link para quem ja tem conta.
+- `register.html`: Tela de criação de conta, que estende direto o base.html, com um formulário de nome completo, email e senha com mínimo de 8 caracteres. Exibe mensagens de aviso, como campos não preenchidos, email inválido ou já cadastrado e quando a senha é curta, mantém o nome e o email digitados em caso de erro e oferece um link para quem já tem conta.
 
-- `new_course.html`: Formulário de cadastro de matéria, onde o usuário informa o nome, as datas de inicio e fim, os dias da semana com a quantidade de aulas, o limite de faltas e como contam os dias não registrados. Os campos de quantidade de aulas aparecem apenas os dias da semana selecionados.
+- `new_course.html`: Formulário de cadastro de matéria, onde o usuário informa o nome, as datas de início e fim, os dias da semana com a quantidade de aulas, o limite de faltas e como contam os dias não registrados. Os campos de quantidade de aulas aparecem apenas os dias da semana selecionados.
 
-- `settings.html`: Página de configurações da conta, onde o usuário vê um avatar com suas inciais e pode alterar o nome, email e senha em formulários separados. A troca de email e a de senha exigem a senha atual. Tambem permite a exclusão da conta, com uma confirmação por senha.
+- `settings.html`: Página de configurações da conta, onde o usuário vê um avatar com suas iniciais e pode alterar o nome, email e senha em formulários separados. A troca de email e a de senha exigem a senha atual. Também permite a exclusão da conta, com uma confirmação por senha.
 
 - `sidebar.html`: Componente da barra lateral para navegação das páginas internas, incluído pelo layout.html, com o logo, menu de navegação e na parte inferior um botão de adicionar matéria. No rodapé ficam o botão de tema onde pode alterar entre claro e escuro, o nome e as iniciais do usuário e o botão de deslogar. Em telas mobile, vira uma barra no topo da página.
 
-- `flash.html`: Componente que exibe as mensagens de aviso da aplicação, como erros, confirmações e informações, com a cor de cada alerta definida pela categoria de mensagem. É incluido pelo layout, login e register.html.
+- `flash.html`: Componente que exibe as mensagens de aviso da aplicação, como erros, confirmações e informações, com a cor de cada alerta definida pela categoria de mensagem. É incluído pelo layout, login e register.html.
 
-- `style.css`: Arquivo de estilização propria do app, que complementa o bootstrap definindo cores do projeto e do tema escuro, o visual da barra lateral, dos cards, das listas, do calendário, dos formulários e das janelas de confirmação, além da adaptação para telas pequenas mobile, em que a barra lateral passa o topo da página.
+- `style.css`: Arquivo de estilização própria do app, que complementa o bootstrap definindo cores do projeto e do tema escuro, o visual da barra lateral, dos cards, das listas, do calendário, dos formulários e das janelas de confirmação, além da adaptação para telas pequenas mobile, em que a barra lateral passa para o topo da página.
 
-- `script.js`: Script que controla o tema claro/escuro do app. Ao clicar no botão da barra lateral, alterna o tema, salva e escolha no localStorage do navegador e atualiza o ícone e o texto no botão. A aplicação do tema salvo ao carregar a página é feita no base.html.
+- `script.js`: Script que controla o tema claro/escuro do app. Ao clicar no botão da barra lateral, alterna o tema, salva a escolha no localStorage do navegador e atualiza o ícone e o texto no botão. A aplicação do tema salvo ao carregar a página é feita no base.html.
 
 ## Design decisions
 
 ### Por que Python ?
-Escolhemos o python por ser uma linguagem mais simples e prática para fazer projetos, outras linguagens que temos experiência seriam mais complicadas para realizar nossos objetivos
+Escolhemos o python por ser uma linguagem mais simples e prática para fazer projetos, outras linguagens que temos experiência seriam mais complicadas para realizar nossos objetivos.
 - Enzo - "Por já estar familiarizado com a linguagem python há um bom tempo e ter sido abordada no CS50 achei que seria ideal para este projeto "
 
 ### Python + Flask + Jinja : conteúdo do cs50
@@ -411,10 +415,10 @@ Escolhemos usar um Blueprint para organizar as rotas relacionadas as matérias, 
 Ao mudar o planejamento para feriados ligados ao usuário criamos um blueprint dedicado aos holidays por não estarem ligados a cada matéria diretamente mas ao usuário
 
 ### Sobreposição de feriados
-Foi decidido que cada dia teria no máximo uma descrição de feriado, para isso organizamos o código de maneira que antes de salvar verifica se o novo intervalo encosta em algum feriado já cadastrado.
+Foi decidido que cada dia teria no máximo uma descrição de feriado, para isso organizamos o código de maneira que antes de salvar verifica se o novo intervalo sobrepõe algum feriado já cadastrado.
 
 ### Alterar mês do calendário pela URL
-O usuário deve querer ajustar os dias anteriores da matéria que foram marcados errados, para isso escolhemos utilizar setas < > como links simples, para alterar o mes visualizado pelo parâmetro `?m=AAAA-MM` da URL.
+O usuário pode querer ajustar os dias anteriores da matéria que foram marcados errados, para isso escolhemos utilizar setas < > como links simples, para alterar o mês visualizado pelo parâmetro `?m=AAAA-MM` da URL.
 
 ### Página de configurações
 Para não criar diversas páginas de configuração para cada informação da conta, os formulários da conta ficam todos em uma única página, por isso as rotas de cada ação só aceitam POST, e o GET é a rota settings.
@@ -512,7 +516,7 @@ O mês na URL só aceita anos entre 1900 e 2100, porque anos muito distantes que
 
 ### Limitações conhecidas
 Pontos que aceitamos para o tamanho deste projeto, mas que mudariam se o site for para produção:
-- **Feriados no mesmo dia**: só o python tem uma camada de proteção contra salvar feriados no mesmo dia, o banco não. em caso improvável poderia registrar ao mesmo tempo dois feriados no mesmo dia, o que não deve impactar no funcionamento.
+- **Feriados no mesmo dia**: só o python tem uma camada de proteção contra salvar feriados no mesmo dia, o banco não. Em caso improvável poderia registrar ao mesmo tempo dois feriados no mesmo dia, o que não deve impactar no funcionamento.
 - **Data de hoje**: o "hoje" vem do relógio do servidor. Se o servidor estiver em outro fuso horário, o dia pode virar num horário diferente do aluno. Optamos por manter assim pois mesmo se o dia do servidor virar antes do dispositivo do usuário, o usuário ainda pode alterar o registro feito automaticamente.
 - **Mudanças nas tabelas**: o comando `init-db` só cria as tabelas que ainda não existem, se uma tabela mudar é preciso recriar o banco. Deixamos assim porque não pretendemos alterar as tabelas do banco.
 
@@ -652,14 +656,14 @@ pytest
 
 ## AI usage
 
-Usamos IA como apoio para tirar dúvidas, revisar o código e procurar falhas. Os trechos em que ela ajudou estão marcados no código com o comentário `uso de ia`.  
+Usamos IA como apoio para tirar dúvidas, revisar o código e procurar falhas. Os trechos em que ela ajudou estão marcados no código com o comentário `AI usage` no backend e `uso de ia` no frontend.  
 IAs utilizadas : Claude (extensão do vscode) para análises e recomendações; Gerador de mensagens de commit do VS Code (GitHub Copilot).
 
 ### Segurança
 
 - **CSRF**: em uma verificação de segurança do planejamento do projeto, a IA alertou que um site malicioso poderia fazer requisições em nome do usuário logado. Por isso usamos o token CSRF do Flask-WTF em todos os formulários.
 - **Handlers globais de erro**: pedindo recomendações a IA sobre como tratar corretamente os erros, foi recomendado tratar em um só lugar os erros de conexão com o banco e os erros de CSRF, melhorando organização do código e evitando repetição desnecessária.
-- **Validação de email**: ao buscarmos uma maneira de verificar que os textos digitados no campo de email tivessem realmente o formato de email, a ia nos recomendou o uso de uma biblioteca do python. verificando o formato, mas não verifica se é um endereço de email real ou ativo.
+- **Validação de email**: ao buscarmos uma maneira de verificar que os textos digitados no campo de email tivessem realmente o formato de email, a IA nos recomendou o uso de uma biblioteca do Python, que verifica o formato, mas não verifica se é um endereço de email real ou ativo.
 - **Limpar a sessão no login**: a IA recomendou limpar a sessão antes de logar, para proteger contra o ataque "session fixation".
 - **Registro de erros do banco**: a IA sugeriu a linha que salva os detalhes de um erro do banco no log do servidor, sem mostrar esses detalhes para o usuário.
 
@@ -675,7 +679,7 @@ IAs utilizadas : Claude (extensão do vscode) para análises e recomendações; 
 
 ### Organização do código
 
-- **Decorator login_required**: ao pedir análise do código a IA recomendou um decorator para unificar a lógica em um só lugar para evitar repetição desnecessária de código. Ela também indicou usar o `@wraps`, para mantém o nome original das rotas e evita conflitos no url_for.
+- **Decorator login_required**: ao pedir análise do código a IA recomendou um decorator para unificar a lógica em um só lugar para evitar repetição desnecessária de código. Ela também indicou usar o `@wraps`, para manter o nome original das rotas e evitar conflitos no url_for.
 - **Datas do formulário**: a IA indicou o `date.fromisoformat` para converter as datas do formulário em objetos date.
 - **Montagem de dicionários**: dois trechos foram adaptados de exemplos dados pela IA sendo eles a grade semanal em routes.py e o dicionário de presenças em models.py.
 - **Listas e dicionários da matéria**: a IA recomendou o `default_factory` para que cada matéria tenha suas próprias listas e dicionários, sem dividir os mesmos com outras matérias.
@@ -693,10 +697,10 @@ IAs utilizadas : Claude (extensão do vscode) para análises e recomendações; 
 
 ### Testes
 
-- Enzo - "O meu maior uso de ia foi no planejamento e desenvolvimento dos testes por não estar tão familiarizado e precisar que os testes sejam feitos corretamente para não dar resultados errados e falsos positivos que nos fariam acreditar que o código continua funcionando corretamente quando pode haver uma falha no código do projeto e na lógica de verificação dos testes. Para alguns testes tive que pedir para IA me mostrar como fazer e adaptei a minha maneira"
+- Enzo - "O meu maior uso de IA foi no planejamento e desenvolvimento dos testes por não estar tão familiarizado e precisar que os testes sejam feitos corretamente para não dar resultados errados e falsos positivos que nos fariam acreditar que o código continua funcionando corretamente quando pode haver uma falha no código do projeto e na lógica de verificação dos testes. Para alguns testes tive que pedir para IA me mostrar como fazer e adaptei a minha maneira"
 
-- **Planejamento**: utilizei ia para me ajudar a escolher os casos que faria teste para as funções
-- **Estrutura dos testes**: pedi análises e recomendações a ia para seguir as boas práticas na organização dos testes.
+- **Planejamento**: utilizei IA para me ajudar a escolher os casos que faria teste para as funções
+- **Estrutura dos testes**: pedi análises e recomendações à IA para seguir as boas práticas na organização dos testes.
 - **Testes unitários**: usei a IA para aprender a escrever testes unitários e organizá-los melhor.
 - **Revisão**: quando terminava os testes pedia revisões do que estava certo e o que precisava ser alterado antes de realizar um commit.
 - **Revisão de testes desnecessários**: pedimos à IA uma análise dos arquivos de teste para encontrar testes repetidos ou sem utilidade.
@@ -711,14 +715,16 @@ IAs utilizadas : Claude (extensão do vscode) para análises e recomendações; 
 ### Mensagens de commit
 
 - **Gerador de commit**: A maioria das mensagens de commit foi gerada pelo gerador de mensagens de commit do VS Code (GitHub Copilot), a partir das alterações de cada commit. 
-- Enzo - "Houve commits que eu pedi a ia exemplos de mensagem de commit para o que eu havia feito e escolhia aquilo que parecia explicar melhor para quem ler o histórico de commits".
+- Enzo - "Houve commits que eu pedi à IA exemplos de mensagem de commit para o que eu havia feito e escolhia aquilo que parecia explicar melhor para quem ler o histórico de commits".
 - **Conformidade**: Apesar das mensagens de commit serem geradas por IA, focamos manter a nossa essência do trabalho no conteúdo das alterações realizadas em cada commit, buscando seguir as regras sobre o uso de IA do CS50.
 
 ### Documentação
 
-- **Revisões**: A ia foi utilizada para revisar o conteúdo do readme, identificando erros, partes faltando e dar sugestões de mudanças e ideias do que adicionar na documentação.
-- **Textos provisórios**: Teve textos gerados por ia colados temporariamente para estruturar a documentação que já foram substituidos por conteúdo autoral.
-- **Tradução**: A linguagem nativa dos desenvolvedores é o Português Brasileiro. Apesar de sabermos inglês, optamos por utilizar ia na tradução para o inglês da documentação e comentários, a fim de não cometer erros de tradução.
+- **Revisões**: A IA foi utilizada para revisar o conteúdo do readme, identificando erros, partes faltando e dar sugestões de mudanças e ideias do que adicionar na documentação.
+- **Textos provisórios**: Teve textos gerados por IA colados temporariamente para estruturar a documentação que já foram substituídos por conteúdo autoral.
+- **Tradução**: A língua nativa dos desenvolvedores é o Português Brasileiro. Apesar de sabermos inglês, optamos por utilizar IA na tradução para o inglês da documentação e comentários, a fim de não cometer erros de tradução.
+  - prompts usados :
+    - Enzo - "Preciso traduzir os comentários e variáveis dos arquivos do backend. para inglês. mostre um plano de edição que garanta que tudo será traduzido corretamente, não cometa mudanças de significado por tradução errada." (claude plan mode)
 
 ## References
 

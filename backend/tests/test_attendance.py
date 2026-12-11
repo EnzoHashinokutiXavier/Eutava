@@ -7,7 +7,7 @@ from datetime import date
 
 # Calendar reference (Aug 2026): Mon 3, Tue 4, Wed 5, Thu 6, Mon 10, Wed 12, Mon 17, Wed 19
 
-# uso de ia : aprender a implementar corretamente os testes unitários para as funções do módulo attendance, garantindo que todas as funcionalidades sejam testadas corretamente e que os resultados esperados sejam validados. dicas para melhorar a organização dos testes
+# AI usage: learn how to correctly implement the unit tests for the functions of the attendance module, ensuring that all features are tested correctly and that the expected results are validated. tips to improve the organization of the tests
 
 def create_course(default_present=True):
     c = Course(
@@ -20,7 +20,7 @@ def create_course(default_present=True):
     c.schedule = {0: 2, 2: 2}  # Monday and Wednesday have 2 classes
     return c
 
-# holiday_desc nao tem teste proprio porque o test_day_info_holiday ja passa por ela
+# holiday_desc has no test of its own because test_day_info_holiday already goes through it
 
 def test_day_info_out_of_range():
     c = create_course()
@@ -101,12 +101,12 @@ def test_course_stats_risk():
     assert course_stats(c, today, 50) == {"used": 12, "max": 10, "status": "risk"}
 
 def test_holiday_classes():
-    c = create_course()  # aulas segunda (2) e quarta (2), de 01/08 a 15/12
+    c = create_course()  # classes Monday (2) and Wednesday (2), from Aug 1 to Dec 15
     c.holidays = [
-        (date(2026, 7, 20), date(2026, 8, 4), "Recesso"),     # começa antes do curso: só conta seg 03/08
-        (date(2026, 9, 1), date(2026, 9, 1), "Terça"),        # terça não tem aula
-        (date(2026, 10, 12), date(2026, 10, 14), "Semana"),   # seg 12 e qua 14
-        (date(2026, 12, 20), date(2026, 12, 31), "Natal"),    # depois do curso
+        (date(2026, 7, 20), date(2026, 8, 4), "Recesso"),     # starts before the course: only counts Mon Aug 3
+        (date(2026, 9, 1), date(2026, 9, 1), "Terça"),        # Tuesday has no class
+        (date(2026, 10, 12), date(2026, 10, 14), "Semana"),   # Mon 12 and Wed 14
+        (date(2026, 12, 20), date(2026, 12, 31), "Natal"),    # after the course
     ]
     assert holiday_classes(c) == [
         {"day": date(2026, 8, 3), "desc": "Recesso", "classes": 2},
@@ -135,23 +135,23 @@ def test_month_grid():
     today = date(2026, 9, 15)
     weeks = month_grid(c, 2026, 9, today)
 
-    assert len(weeks) == 5                              # Set/2026 ocupa 5 semanas
-    for w in weeks: # verifica se cada semana tem 7 dias
+    assert len(weeks) == 5                              # Sep/2026 spans 5 weeks
+    for w in weeks: # checks whether each week has 7 days
         assert len(w) == 7
-    assert weeks[0][0]["date"] == date(2026, 8, 30)     # começa num domingo de agosto
+    assert weeks[0][0]["date"] == date(2026, 8, 30)     # starts on a Sunday in August
     assert weeks[0][0]["in_month"] is False
 
-    # 09/09/2026 é quarta, dia de aula, já passou -> clicável
+    # Sep 9, 2026 is a Wednesday, a class day, already past -> clickable
     wed = weeks[1][3]
     assert wed["date"] == date(2026, 9, 9)
     assert wed["clickable"] is True
 
-    # 10/09 é quinta, sem aula -> não clicável
+    # Sep 10 is a Thursday, no class -> not clickable
     assert weeks[1][4]["clickable"] is False
 
-    # 30/09 é quarta, futuro -> clicável (pra poder marcar "No class" antes)
+    # Sep 30 is a Wednesday, future -> clickable (so that "No class" can be marked in advance)
     assert weeks[4][3]["clickable"] is True
 
-    # 01/10 é dia do mês seguinte -> fica apagado e não clicável
+    # Oct 1 is a day of the next month -> appears faded and not clickable
     assert weeks[4][4]["in_month"] is False
     assert weeks[4][4]["clickable"] is False

@@ -4,41 +4,41 @@ from flask import get_flashed_messages
 from app.models import create_user, get_user, create_course, get_courses, get_course, get_schedule, get_attendances, set_attendance
 from conftest import login, TEST_HASH, TEST_OTHER_NAME, TEST_OTHER_EMAIL, TEST_COURSE_NAME, TEST_ABSENCE_LIMIT, TEST_DEFAULT_PRESENCE, TEST_START_DATE, TEST_END_DATE, TEST_SCHEDULE
 
-# uso de ia : ajudou a escolher quais casos testar nas rotas (campos invalidos, mes do calendario, usuario errado) e entender como implementar corretamente os testes  
+# AI usage: helped choose which cases to test in the routes (invalid fields, calendar month, wrong user) and understand how to correctly implement the tests
 
 
-# materia do segundo usuario, usada para testar que um usuario nao mexe na materia de outro
+# second user's course, used to test that a user doesn't touch another user's course
 TEST_OTHER_COURSE = "other_course"
 
-# dia dentro do periodo da materia
+# day within the course period
 TEST_DAY = date(2026, 2, 2)
 
 
-# cria um segundo usuario com uma materia dele
-# removido na limpeza do conftest
+# creates a second user with a course of their own
+# removed in the conftest cleanup
 @pytest.fixture
 def other_course_id(user_id):
     other_id = create_user(TEST_OTHER_NAME, TEST_OTHER_EMAIL, TEST_HASH)
     return create_course(other_id, TEST_OTHER_COURSE, TEST_ABSENCE_LIMIT, TEST_DEFAULT_PRESENCE, TEST_START_DATE, TEST_END_DATE, TEST_SCHEDULE)
 
-# busca as materias do segundo usuario direto no banco
-# usado para conferir que elas nao foram alteradas/apagadas por outro usuario
+# fetches the second user's courses directly from the database
+# used to check that they were not changed/deleted by another user
 def get_courses_of_other():
     other_user = get_user(TEST_OTHER_EMAIL)  
     other_id = other_user[0]
     return get_courses(other_id)
 
-# monta o formulario de materia, os testes so mudam o campo que interessa
+# builds the course form; the tests only change the field that matters
 def course_form(name=TEST_COURSE_NAME, absence_limit=str(TEST_ABSENCE_LIMIT), start=TEST_START_DATE.isoformat(), end=TEST_END_DATE.isoformat(), default_presence="on", classes=None):
 
-    # classes é um dict igual aos campos 0 a 6 do formulario
-    # os numeros vao como texto porque o formulario do navegador sempre manda texto
+    # classes is a dict equal to the form fields 0 to 6
+    # the numbers go as text because the browser form always sends text
     if classes is None:
         classes = {0: "2", 2: "1", 4: "3"}
 
-    # uso de ia : sugeriu passar None para classes no parametro e criar o dict dentro da funcao, para evitar que o dict seja compartilhado entre os testes e cause efeitos colaterais
+    # AI usage: suggested passing None for classes in the parameter and creating the dict inside the function, to avoid the dict being shared between the tests and causing side effects
 
-    # campos que sempre vao no formulario
+    # fields that always go in the form
     form = {
         "name": name,
         "absence_limit": absence_limit,
@@ -46,20 +46,20 @@ def course_form(name=TEST_COURSE_NAME, absence_limit=str(TEST_ABSENCE_LIMIT), st
         "end_date": end,
     }
 
-    # default_presence "on" é o que o checkbox manda quando esta marcado
-    # checkbox desmarcado nao manda nada, por isso so adiciona quando tem valor
+    # default_presence "on" is what the checkbox sends when it is checked
+    # an unchecked checkbox sends nothing, that's why it is only added when it has a value
     if default_presence:
         form["default_presence"] = default_presence
 
-    # cada dia com aula vira um campo: classes_0 = segunda, classes_1 = terca ...
-    for day, qtd in classes.items():
-        form[f"classes_{day}"] = qtd
+    # each day with classes becomes a field: classes_0 = Monday, classes_1 = Tuesday ...
+    for day, count in classes.items():
+        form[f"classes_{day}"] = count
 
     return form
 
-# monta o formulario de presenca
-# action é o botao clicado ("clear" ou "noclass") e m é o mes do calendario
-# os dois ficam None por padrao porque nem todo formulario manda
+# builds the attendance form
+# action is the clicked button ("clear" or "noclass") and m is the calendar month
+# both are None by default because not every form sends them
 def attendance_form(day=TEST_DAY.isoformat(), qtd_classes="2", absences="0", action=None, m=None):
     form = {
         "date": day,
@@ -69,20 +69,20 @@ def attendance_form(day=TEST_DAY.isoformat(), qtd_classes="2", absences="0", act
     if action:
         form["action"] = action
     if m:
-        form["m"] = m  # so o calendario manda o mes
+        form["m"] = m  # only the calendar sends the month
     return form
 
 
 
-# com login a pagina deve abrir e mostrar o nome da materia do usuario
+# with login the page must open and show the name of the user's course
 def test_list_courses(client, user_id, course_id):
     login(client, user_id)
     response = client.get("/courses/")
-    assert response.status_code == 200  # 200 = pagina abriu normal
+    assert response.status_code == 200  # 200 = page opened normally
     assert TEST_COURSE_NAME.encode() in response.data
-    # response.data é bytes, por isso o encode()
+    # response.data is bytes, that's why the encode()
 
-# a pagina nao deve mostrar materias de outro usuario
+# the page must not show another user's courses
 def test_list_courses_other_user(client, user_id, other_course_id):
     login(client, user_id)
     response = client.get("/courses/")
@@ -90,54 +90,54 @@ def test_list_courses_other_user(client, user_id, other_course_id):
 
 
 
-# GET deve abrir o formulario de nova materia
+# GET must open the new course form
 def test_new_course_form(client, user_id):
     login(client, user_id)
     response = client.get("/courses/new")
     assert response.status_code == 200
 
-# com dados validos deve salvar no banco, avisar com "success" e voltar para a lista
+# with valid data it must save to the database, notify with "success" and go back to the list
 def test_new_course(client, user_id):
     login(client, user_id)
 
-    # "with client" deixa ler as mensagens flash logo depois da requisicao
+    # "with client" allows reading the flash messages right after the request
     with client:
         response = client.post("/courses/new", data=course_form())
-        assert response.status_code == 302  # 302 = redirecionou
+        assert response.status_code == 302  # 302 = redirected
         assert response.headers["Location"].endswith("/courses/")
         assert get_flashed_messages(with_categories=True) == [("success", "Course created")]
 
-    # confere se a materia foi salva no banco
+    # checks whether the course was saved to the database
     courses = get_courses(user_id)
-    assert len(courses) == 1  # so uma materia foi criada
+    assert len(courses) == 1  # only one course was created
 
-    # separa cada coluna da tupla em uma variavel para conferir uma por uma
+    # splits each column of the tuple into a variable to check them one by one
     new_course_id, name, absence_limit, default_presence, start_date, end_date = courses[0]
     assert name == TEST_COURSE_NAME
     assert absence_limit == TEST_ABSENCE_LIMIT
-    assert default_presence is True  # o checkbox foi marcado
+    assert default_presence is True  # the checkbox was checked
     assert start_date == TEST_START_DATE
     assert end_date == TEST_END_DATE
 
-    # confere os dias da semana com aula
+    # checks the weekdays with classes
     assert get_schedule(new_course_id) == TEST_SCHEDULE
 
-# limite de faltas que nao é numero deve dar erro 400 e nao salvar nada
+# absence limit that is not a number must give a 400 error and save nothing
 def test_new_course_invalid_values(client, user_id):
     login(client, user_id)
     form = course_form(absence_limit="abc")
 
     with client:
         response = client.post("/courses/new", data=form)
-        assert response.status_code == 400  # 400 = formulario com problema
+        assert response.status_code == 400  # 400 = form with a problem
         assert get_flashed_messages(with_categories=True) == [("error", "Please fill in all fields with valid values")]
 
-    assert get_courses(user_id) == []  # nenhuma materia foi salva
+    assert get_courses(user_id) == []  # no course was saved
 
-# quantidade de aulas tem que ser numero positivo
+# number of classes has to be a positive number
 def test_new_course_invalid_classes(client, user_id):
     login(client, user_id)
-    form = course_form(classes={0: "0"})  # segunda-feira com 0 aulas
+    form = course_form(classes={0: "0"})  # Monday with 0 classes
 
     with client:
         response = client.post("/courses/new", data=form)
@@ -146,10 +146,10 @@ def test_new_course_invalid_classes(client, user_id):
 
     assert get_courses(user_id) == []
 
-# sem nome deve dar erro 400 e nao salvar nada
+# without a name it must give a 400 error and save nothing
 def test_new_course_empty_name(client, user_id):
     login(client, user_id)
-    form = course_form(name="   ")  # so espacos conta como vazio
+    form = course_form(name="   ")  # only spaces counts as empty
 
     with client:
         response = client.post("/courses/new", data=form)
@@ -158,7 +158,7 @@ def test_new_course_empty_name(client, user_id):
 
     assert get_courses(user_id) == []
 
-# limite de faltas negativo deve dar erro 400 e nao salvar nada
+# negative absence limit must give a 400 error and save nothing
 def test_new_course_negative_absence_limit(client, user_id):
     login(client, user_id)
     form = course_form(absence_limit="-1")
@@ -170,11 +170,11 @@ def test_new_course_negative_absence_limit(client, user_id):
 
     assert get_courses(user_id) == []
 
-# data final antes da inicial deve dar erro 400 e nao salvar nada
+# end date before the start date must give a 400 error and save nothing
 def test_new_course_end_before_start(client, user_id):
     login(client, user_id)
 
-    # inverte as datas de proposito: comeca em junho e termina em fevereiro
+    # swaps the dates on purpose: starts in June and ends in February
     wrong_start = TEST_END_DATE.isoformat()
     wrong_end = TEST_START_DATE.isoformat()
     form = course_form(start=wrong_start, end=wrong_end)
@@ -186,10 +186,10 @@ def test_new_course_end_before_start(client, user_id):
 
     assert get_courses(user_id) == []
 
-# sem nenhum dia com aula deve dar erro 400 e nao salvar nada
+# without any day with classes it must give a 400 error and save nothing
 def test_new_course_no_schedule(client, user_id):
     login(client, user_id)
-    form = course_form(classes={})  # nenhum dia marcado
+    form = course_form(classes={})  # no day selected
 
     with client:
         response = client.post("/courses/new", data=form)
@@ -200,20 +200,20 @@ def test_new_course_no_schedule(client, user_id):
 
 
 
-# com login a pagina da materia deve abrir e mostrar o nome dela
+# with login the course page must open and show its name
 def test_course_detail(client, user_id, course_id):
     login(client, user_id)
     response = client.get(f"/courses/{course_id}")
     assert response.status_code == 200
     assert TEST_COURSE_NAME.encode() in response.data
 
-# o ?m= da URL escolhe o mes do calendario
+# the ?m= in the URL chooses the calendar month
 def test_course_detail_month(client, user_id, course_id):
     login(client, user_id)
     response = client.get(f"/courses/{course_id}?m=2026-03")
-    assert b"March 2026" in response.data  # titulo do calendario
+    assert b"March 2026" in response.data  # calendar title
 
-# um usuario nao pode ver a materia de outro, deve avisar com "error" e voltar para a lista
+# a user cannot see another user's course; it must notify with "error" and go back to the list
 def test_course_detail_other_user(client, user_id, other_course_id):
     login(client, user_id)
     with client:
@@ -224,21 +224,21 @@ def test_course_detail_other_user(client, user_id, other_course_id):
 
 
 
-# GET deve abrir o formulario ja preenchido com o nome da materia
+# GET must open the form already filled in with the course name
 def test_edit_course_form(client, user_id, course_id):
     login(client, user_id)
     response = client.get(f"/courses/{course_id}/edit")
     assert response.status_code == 200
 
-    # o campo do nome deve vir preenchido no html: <input ... value="test_course">
+    # the name field must come filled in in the html: <input ... value="test_course">
     expected = f'value="{TEST_COURSE_NAME}"'
     assert expected.encode() in response.data
 
-# com dados validos deve atualizar no banco, avisar com "success" e ir para a pagina da materia
+# with valid data it must update the database, notify with "success" and go to the course page
 def test_edit_course(client, user_id, course_id):
     login(client, user_id)
 
-    # novos dados: outro nome, limite 5, checkbox desmarcado, aulas so terca e quinta
+    # new data: another name, limit 5, checkbox unchecked, classes only on Tuesday and Thursday
     form = course_form(
         name="new_name",
         absence_limit="5",
@@ -252,16 +252,16 @@ def test_edit_course(client, user_id, course_id):
         assert response.headers["Location"].endswith(f"/courses/{course_id}")
         assert get_flashed_messages(with_categories=True) == [("success", "Course updated")]
 
-    # confere se mudou no banco
+    # checks whether it changed in the database
     course = get_course(course_id, user_id)
-    assert course[1] == "new_name"   # nome
-    assert course[2] == 5            # limite de faltas
-    assert course[3] is False        # presenca padrao
+    assert course[1] == "new_name"   # name
+    assert course[2] == 5            # absence limit
+    assert course[3] is False        # default presence
 
-    # o schedule antigo (seg, qua, sex) foi trocado pelo novo, nao somado
+    # the old schedule (Mon, Wed, Fri) was replaced by the new one, not added to it
     assert get_schedule(course_id) == {1: 2, 3: 2}
 
-# valores invalidos devem dar erro 400 e nao mudar nada
+# invalid values must give a 400 error and change nothing
 def test_edit_course_invalid_values(client, user_id, course_id):
     login(client, user_id)
     form = course_form(name="new_name", absence_limit="abc")
@@ -271,12 +271,12 @@ def test_edit_course_invalid_values(client, user_id, course_id):
         assert response.status_code == 400
         assert get_flashed_messages(with_categories=True) == [("error", "Please fill in all fields with valid values")]
 
-    # o nome continua o antigo
+    # the name is still the old one
     course = get_course(course_id, user_id)
     assert course[1] == TEST_COURSE_NAME
 
-# sem nome deve voltar para o formulario de edicao com "error" e nao mudar nada
-# diferente do new_course, aqui os erros de validacao redirecionam em vez de devolver 400
+# without a name it must go back to the edit form with "error" and change nothing
+# unlike new_course, here the validation errors redirect instead of returning 400
 def test_edit_course_empty_name(client, user_id, course_id):
     login(client, user_id)
     form = course_form(name="")
@@ -290,22 +290,22 @@ def test_edit_course_empty_name(client, user_id, course_id):
     course = get_course(course_id, user_id)
     assert course[1] == TEST_COURSE_NAME
 
-# um usuario nao pode editar a materia de outro, deve responder como se nao existisse
+# a user cannot edit another user's course; it must respond as if it didn't exist
 def test_edit_course_other_user(client, user_id, other_course_id):
     login(client, user_id)
-    form = course_form(name="hacked")  # tenta trocar o nome da materia do outro
+    form = course_form(name="hacked")  # tries to change the name of the other user's course
 
     with client:
         client.post(f"/courses/{other_course_id}/edit", data=form)
         assert get_flashed_messages(with_categories=True) == [("error", "Course not found")]
 
-    # confere que o nome da materia do outro usuario nao mudou
+    # checks that the name of the other user's course didn't change
     other_course = get_courses_of_other()[0]
     assert other_course[1] == TEST_OTHER_COURSE
 
 
 
-# deve apagar a materia, avisar com "success" e voltar para a lista
+# must delete the course, notify with "success" and go back to the list
 def test_remove_course(client, user_id, course_id):
     login(client, user_id)
     with client:
@@ -314,38 +314,38 @@ def test_remove_course(client, user_id, course_id):
         assert response.headers["Location"].endswith("/courses/")
         assert get_flashed_messages(with_categories=True) == [("success", "Course deleted")]
 
-    assert get_course(course_id, user_id) is None  # nao existe mais
+    assert get_course(course_id, user_id) is None  # it no longer exists
 
-# um usuario nao pode apagar a materia de outro, deve responder como se nao existisse
+# a user cannot delete another user's course; it must respond as if it didn't exist
 def test_remove_course_other_user(client, user_id, other_course_id):
     login(client, user_id)
     with client:
         client.post(f"/courses/{other_course_id}/delete")
         assert get_flashed_messages(with_categories=True) == [("error", "Course not found")]
 
-    # a materia do outro continua la
+    # the other user's course is still there
     other_courses = get_courses_of_other()
     assert len(other_courses) == 1
 
 
 
-# get_attendances devolve um dict {dia: (aulas, faltas)}
+# get_attendances returns a dict {day: (classes, absences)}
 
-# com dados validos deve salvar a presenca, avisar com "success" e voltar para a home
+# with valid data it must save the attendance, notify with "success" and go back to the home
 def test_mark_attendance(client, user_id, course_id):
     login(client, user_id)
     url = f"/courses/{course_id}/attendance"
-    form = attendance_form(qtd_classes="2", absences="1")  # 2 aulas, 1 falta
+    form = attendance_form(qtd_classes="2", absences="1")  # 2 classes, 1 absence
 
     with client:
         response = client.post(url, data=form)
         assert response.status_code == 302
-        assert response.headers["Location"] == "/"  # sem o campo "m" volta para a home
+        assert response.headers["Location"] == "/"  # without the "m" field it goes back to the home
         assert get_flashed_messages(with_categories=True) == [("success", "Attendance saved")]
 
     assert get_attendances(course_id) == {TEST_DAY: (2, 1)}
 
-# vindo do calendario (com o campo "m") deve voltar para a pagina da materia no mesmo mes
+# coming from the calendar (with the "m" field) it must go back to the course page in the same month
 def test_mark_attendance_back_to_calendar(client, user_id, course_id):
     login(client, user_id)
     url = f"/courses/{course_id}/attendance"
@@ -354,7 +354,7 @@ def test_mark_attendance_back_to_calendar(client, user_id, course_id):
     response = client.post(url, data=form)
     assert response.headers["Location"].endswith(f"/courses/{course_id}?m=2026-02")
 
-# botao "No class" deve salvar 0 aulas e 0 faltas, mesmo que o form mande outros numeros
+# "No class" button must save 0 classes and 0 absences, even if the form sends other numbers
 def test_mark_attendance_no_class(client, user_id, course_id):
     login(client, user_id)
     url = f"/courses/{course_id}/attendance"
@@ -363,9 +363,9 @@ def test_mark_attendance_no_class(client, user_id, course_id):
     client.post(url, data=form)
     assert get_attendances(course_id) == {TEST_DAY: (0, 0)}
 
-# botao "limpar" deve apagar o registro do dia
+# "clear" button must delete the day's record
 def test_mark_attendance_clear(client, user_id, course_id):
-    set_attendance(course_id, TEST_DAY, 2, 1)  # salva uma presenca para depois limpar
+    set_attendance(course_id, TEST_DAY, 2, 1)  # saves an attendance to clear it afterwards
     login(client, user_id)
     url = f"/courses/{course_id}/attendance"
 
@@ -375,7 +375,7 @@ def test_mark_attendance_clear(client, user_id, course_id):
 
     assert get_attendances(course_id) == {}
 
-# data em formato errado deve avisar com "error" e nao salvar nada
+# date in the wrong format must notify with "error" and save nothing
 def test_mark_attendance_invalid_date(client, user_id, course_id):
     login(client, user_id)
     url = f"/courses/{course_id}/attendance"
@@ -386,22 +386,22 @@ def test_mark_attendance_invalid_date(client, user_id, course_id):
 
     assert get_attendances(course_id) == {}
 
-# dia fora do periodo da materia deve avisar com "error" e nao salvar nada
+# day outside the course period must notify with "error" and save nothing
 def test_mark_attendance_outside_period(client, user_id, course_id):
     login(client, user_id)
     url = f"/courses/{course_id}/attendance"
 
     with client:
-        client.post(url, data=attendance_form(day="2026-07-01"))  # um dia depois do fim da materia
+        client.post(url, data=attendance_form(day="2026-07-01"))  # one day after the end of the course
         assert get_flashed_messages(with_categories=True) == [("error", "Date is outside the course period")]
 
     assert get_attendances(course_id) == {}
 
-# mais faltas do que aulas deve avisar com "error" e nao salvar nada
+# more absences than classes must notify with "error" and save nothing
 def test_mark_attendance_too_many_absences(client, user_id, course_id):
     login(client, user_id)
     url = f"/courses/{course_id}/attendance"
-    form = attendance_form(qtd_classes="2", absences="3")  # 3 faltas em 2 aulas
+    form = attendance_form(qtd_classes="2", absences="3")  # 3 absences in 2 classes
 
     with client:
         client.post(url, data=form)
@@ -409,7 +409,7 @@ def test_mark_attendance_too_many_absences(client, user_id, course_id):
 
     assert get_attendances(course_id) == {}
 
-# um usuario nao pode marcar presenca na materia de outro
+# a user cannot mark attendance in another user's course
 def test_mark_attendance_other_user(client, user_id, other_course_id):
     login(client, user_id)
     url = f"/courses/{other_course_id}/attendance"

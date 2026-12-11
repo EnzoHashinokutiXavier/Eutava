@@ -2,15 +2,15 @@ from functools import wraps
 from flask import session, flash, redirect, url_for
 
 
-# Decorator para rotas que exigem login, se não estiver logado redireciona para pagina de login
+# Decorator for routes that require login; if not logged in, redirects to the login page
 def login_required(view):
-    @wraps(view) # mantém o nome original da função. Senão as rotas protegidas ficam com o nome wrapped_view gerando conflito no Flask e quebrando no url_for
-    def wrapped_view(*args, **kwargs): # envolve a view original e recebe os mesmos argumentos dela
+    @wraps(view) # keeps the original function name. Otherwise the protected routes end up with the name wrapped_view, causing a conflict in Flask and breaking url_for
+    def wrapped_view(*args, **kwargs): # wraps the original view and receives the same arguments as it
         if "user_id" not in session: 
             flash("You're not logged in!", "info")
             return redirect(url_for("login"))
-        return view(*args, **kwargs) # chama a view original com os mesmos argumentos
-    return wrapped_view # retorna a função que envolve a view original, que será chamada no lugar dela
+        return view(*args, **kwargs) # calls the original view with the same arguments
+    return wrapped_view # returns the function that wraps the original view, which will be called in its place
 
 
-# uso de ia : inicialmente haviamos implementado em cada função uma lógica para verificar se o usuário estava logado, mas isso gerava muita repetição de código. Ao perguntar para ia como resolver este problema, foi recomendado o uso de decorador. centralizamos neste arquivo a lógica aplicável para todas as rotas que exigem login. A IA também sugeriu o uso do @wraps para evitar conflitos no flask 
+# AI usage: initially we had implemented in each function a logic to check whether the user was logged in, but this caused a lot of code repetition. When we asked the AI how to solve this problem, it recommended using a decorator. We centralized in this file the logic that applies to all routes that require login. The AI also suggested using @wraps to avoid conflicts in Flask
