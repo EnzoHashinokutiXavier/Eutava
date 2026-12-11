@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+{% block title %}Courses{% endblock %}
+{% block main_content %}
+  <h1 class="mb-4">My courses</h1>
+
+  <!-- Bootstrap color and label for each course_stats status -->
+  {% set colors = {'safe': 'success', 'warn': 'warning', 'risk': 'danger'} %}
+  {% set labels = {'safe': 'Safe', 'warn': 'Warning', 'risk': 'At risk'} %}
+  <!-- weekday initials, with 0 = Monday (same as Python's weekday()) -->
+  {% set days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'] %}
+
+  <!-- iterates over the "courses" list sent by list_courses; each c is a dict with id, name, schedule, used, max and status -->
+  <div class="row g-3">
+    {% for c in courses %}
+      {% set color = colors[c.status] %}
+      <!-- percentage used, capped at 100 so the bar doesn't overflow; if the limit is 0, the bar is full -->
+      {% set pct = ([c.used / c.max * 100, 100] | min) if c.max else 100 %}
+      {% set left = c.max - c.used %}
+
+      <!-- 3 cards per row on desktop, 2 on tablet, 1 on mobile -->
+      <div class="col-md-6 col-lg-4">
+        <!-- the whole card is the link -->
+        <a href="{{ url_for('courses.course_detail', course_id=c.id) }}" class="course-card">
+
+          <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
+            <span class="course-card-name">{{ c.name }}</span>
+            <span class="badge text-bg-{{ color }}">{{ labels[c.status] }}</span>
+          </div>
+
+          <div class="mini-days mb-3">
+            {% for d in days %}
+              <span class="mini-day {{ 'active' if c.schedule.get(loop.index0) }}">{{ d }}</span>
+            {% endfor %}
+          </div>
+
+          <div class="progress progress-thin mb-2" role="progressbar" aria-label="Absences used" aria-valuenow="{{ c.used }}" aria-valuemin="0" aria-valuemax="{{ c.max }}">
+            <div class="progress-bar bg-{{ color }}" style="width: {{ pct }}%"></div>
+          </div>
+
+          <div class="d-flex justify-content-between small text-secondary">
+            <span>{{ c.used }}/{{ c.max }} absences</span>
+            <span>
+              {% if left > 0 %}{{ left }} left{% elif left == 0 %}None left{% else %}{{ -left }} over{% endif %}
+            </span>
+          </div>
+        </a>
+      </div>
+
+    <!-- Jinja's for-else only runs when the list is empty (user has no courses yet) -->
+    {% else %}
+      <div class="col-12">
+        <div class="info-card text-center py-5">
+          <p class="mb-3 text-secondary">No courses yet.</p>
+          <a href="{{ url_for('courses.new_course') }}" class="btn btn-success">Create your first course</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,15 @@
+# Database
+*.db
+
+# Python
+__pycache__/
+
+# Virtual Environment
+venv/
+env/
+
+# Environment Variables
+.env
+
+# Flask
+flask_session/

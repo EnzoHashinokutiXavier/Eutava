@@ -1,0 +1,7 @@
+Flask
+psycopg[binary]
+python-dotenv
+pytest
+argon2-cffi
+email-validator
+flask-wtf

@@ -1,0 +1,131 @@
+{% extends "layout.html" %}      
+{% block title %}Edit Course{% endblock %}
+{% block main_content %}
+    <a href="{{ url_for('courses.list_courses') }}" class="link-secondary link-underline-opacity-0 mb-3 d-inline-flex align-items-center gap-1">
+        <i class="bi bi-chevron-left"></i> Back
+    </a>
+    <h1 class="mb-5">Edit Course</h1>
+
+    <form method="post" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="mb-3">
+            <label for="course_name" class="section-title">Course Name</label>
+            <input type="text" class="form-control form-control-lg" id="course_name" name="name" placeholder="Enter course name" value="{{ course[1] }}" required>
+        </div>
+
+        <label class="section-title">Dates</label>
+
+        <!-- Course date range -->
+        <div class="mb-4 row g-2">
+            <div class="col-12 col-md-6">
+                <label for="start_date" class="form-label small text-body-secondary">Starts</label>
+                <input type="date" class="form-control form-control-lg" id="start_date" name="start_date" value="{{ course[4] }}" required>
+            </div>
+            <div class="col-12 col-md-6">
+                <label for="end_date" class="form-label small text-body-secondary">Ends</label>
+                <input type="date" class="form-control form-control-lg" id="end_date" name="end_date" value="{{ course[5] }}" required>
+            </div>
+        </div>
+        <!-- AI-assisted: asked about ways to have the class days come pre-filled when the page loads -->
+
+        <!-- Field for the weekdays that have classes -->
+        <div class="mb-3">        
+            <label class="section-title">Weekly Schedule</label>
+            <p class="text-body-secondary small">Pick the days you have this class and how many classes each day.</p>
+            <div class="day-pills">
+                {% for day in weekdays %}
+                    <input type="checkbox" class="btn-check" id="day_{{ loop.index0 }}" data-day="{{ loop.index0 }}" onchange="toggleDay(this.dataset.day)" {% if schedule.get(loop.index0) %}checked{% endif %}>
+                    <!-- loop.index0 is the weekday index and day[:3] is the first three characters of the day name -->
+                    <label class="day-pill" for="day_{{ loop.index0 }}">{{ day[:3] }}</label>
+                {% endfor %}                
+            </div>
+
+            <!-- Input field for the number of classes per day -->
+            <div class="schedule-box">
+                {% for day in weekdays %}
+                    {% set class_count = schedule.get(loop.index0) %}
+                    <div class="day-row" id="row_{{ loop.index0 }}" {% if not class_count %}hidden{% endif %}>
+                        <span>{{ day }}</span>
+                        <input type="number" name="classes_{{ loop.index0 }}" value="{{ class_count or 2 }}" min="1" {% if not class_count %}disabled{% endif %}> classes
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- Absence limit -->
+        <label for="absence_limit" class="section-title">Absence Limit</label>
+        <div class="mb-3 absence-limit-box d-flex justify-content-between align-items-center">
+            <div class="">
+                <div>Max absences allowed</div>
+                <label class="text-body-secondary small">Enter the maximum number of absences allowed</label>
+            </div>
+            <div class="buttons-limits">
+                <button type="button" class="buttons-limits-btn" onclick="changeLimit(-1)">−</button>
+                <input type="number" id="absence_limit" name="absence_limit" value="{{ course[2] }}" min="0" required>
+                <button type="button" class="buttons-limits-btn" onclick="changeLimit(1)">+</button>
+            </div>
+        </div>
+
+
+        <!-- Setting for the default attendance status -->
+        <label class="section-title">Days you don't log count as</label>
+        <div class="presence-toggle mb-2 ">
+            <input type="radio" class="btn-check" name="default_presence" id="presence_on" value="on" {% if course[3] %}checked{% endif %}>
+            <label class="presence-toggle-option" for="presence_on">Present</label>
+            <input type="radio" class="btn-check" name="default_presence" id="presence_off" value="off" {% if not course[3] %}checked{% endif %}>
+            <label class="presence-toggle-option" for="presence_off">Absent</label>
+        </div>
+        <p class="text-body-secondary small">Choose what happens on days you forget to log.</p>
+        <hr class="my-4">
+
+        <div class="finish-buttons">
+            <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteCourseModal">
+                <i class="bi bi-trash"></i> Delete Course
+            </button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('courses.list_courses') }}">Cancel</a>
+            <button type="submit" class="btn btn-success">Save Changes</button>
+        </div>
+            
+    </form>
+
+    <!-- confirmation modal -->
+    <div class="modal fade" id="deleteCourseModal" tabindex="-1" aria-labelledby="deleteCourseTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content" action="{{ url_for('courses.remove_course', course_id=course[0]) }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deleteCourseTitle">Delete course</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-secondary mb-0">This permanently deletes <strong>{{ course[1] }}</strong> and all its attendance records. This cannot be undone.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Delete</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        // show the day's row when checked, hide it when unchecked
+        function toggleDay(i) {
+            const isChecked = document.getElementById('day_' + i).checked;
+            const row = document.getElementById('row_' + i);
+
+            row.hidden = !isChecked;
+            row.querySelector('input').disabled = !isChecked;  // disabled inputs are not submitted to Flask
+        }
+
+        // increase/decrease the absence limit in the UI
+        function changeLimit(step) {
+            const input = document.getElementById('absence_limit');
+            input.value = Math.max(0, Number(input.value) + step);
+        }
+    </script>
+{% endblock %}

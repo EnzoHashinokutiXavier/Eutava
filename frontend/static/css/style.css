@@ -1,0 +1,866 @@
+/* =========================================================
+   Variables
+*/
+
+/* Colors shared by both themes */
+:root {
+    --eutava-green: #10c99a;
+    --eutava-red: #ef4444;
+    --eutava-amber: #f5a524;
+}
+
+/* Dark theme. The light theme uses Bootstrap's default */
+[data-bs-theme="dark"] {
+    --bs-body-bg: #111111;           /* page background */
+    --bs-body-color: #f2f2f2;        /* main text */
+    --bs-secondary-color: #9a9a9a;   /* muted text */
+    --bs-tertiary-bg: #1c1c1c;       /* cards and active menu item */
+    --bs-border-color: #262626;
+}
+
+
+/* =========================================================
+   Base
+*/
+
+body {
+    font-family: "Inter", sans-serif;
+}
+
+
+/* =========================================================
+   Layout (layout.html)
+   .app = sidebar + content side by side
+*/
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;                 /* takes up the remaining width */
+    padding: 40px;
+}
+
+.page {
+    max-width: 1100px;       /* content doesn't stretch too wide on large screens */
+    margin: 0 auto;          /* centers it */
+}
+
+
+/* =========================================================
+   Sidebar (components/sidebar.html)
+*/
+
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;          /* keeps the sidebar from shrinking */
+    display: flex;
+    flex-direction: column;  /* logo, menu and footer stacked vertically */
+    padding: 24px 16px;
+    border-right: 1px solid var(--bs-border-color);
+    position: sticky;        /* stays in place when the content scrolls */
+    top: 0;
+    height: 100vh;
+}
+
+/* --- Logo --- */
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--bs-body-color);
+    text-decoration: none;
+}
+
+.logo {
+    display: grid;
+    place-items: center;     /* centers the "E" in the square */
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--eutava-green);
+    color: #062b21;
+}
+
+/* --- Menu --- */
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 24px;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;               /* space between icon and text */
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: var(--bs-secondary-color);
+    text-decoration: none;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+    background: var(--bs-tertiary-bg);
+    color: var(--bs-body-color);
+}
+
+/* --- Footer: theme button + user --- */
+
+.sidebar-footer {
+    margin-top: auto;        /* pushes the footer to the bottom of the sidebar */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* theme button styled like the menu items */
+.btn-theme {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 10px;
+    background: none;
+    color: var(--bs-secondary-color);
+    text-align: left;
+    cursor: pointer;
+}
+
+.btn-theme:hover {
+    background: var(--bs-tertiary-bg);
+    color: var(--bs-body-color);
+}
+
+.user-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;                       /* circle */
+    background: rgba(16, 201, 154, 0.15);   /* very transparent green */
+    color: var(--eutava-green);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.avatar-lg {
+    width: 120px;
+    height: 120px;
+    font-size: 2.80rem;
+}
+
+.user-name {
+    flex: 1;                     /* fills the space and pushes logout to the right */
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;     /* a very long name becomes "Ana Souza Pe..." */
+}
+
+.btn-logout {
+    color: var(--bs-secondary-color);
+    font-size: 1.1rem;
+}
+
+.btn-logout:hover {
+    color: var(--eutava-red);
+}
+
+.section-title {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--bs-secondary-color);
+}
+
+.day-pills {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.day-pill {
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: var(--bs-tertiary-bg);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-check:checked + .day-pill {
+    background: var(--eutava-green);
+    color: #062b21;
+}
+
+.day-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+}
+
+.day-row span {
+    flex: 1;
+}
+
+.day-row input {
+    width: 60px;
+    padding: 6px;
+    border: none;
+    border-radius: 8px;
+    background: var(--bs-secondary-bg);
+    color: var(--bs-body-color);
+    font-weight: 600;
+    text-align: center;
+    border-bottom: 1px solid var(--bs-border-color);
+
+}
+
+.schedule-box {
+    background: var(--bs-tertiary-bg);
+    border-radius: 14px;
+    padding: 0 16px;
+}
+
+.day-row input::-webkit-inner-spin-button,
+.day-row input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.absence-limit-box {
+    background: var(--bs-tertiary-bg);
+    border-radius: 14px;
+    padding: 18px 16px;
+}
+
+.buttons-limits {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.buttons-limits-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background: var(--bs-secondary-bg);
+    color: var(--bs-body-color);
+}
+
+.buttons-limits input {
+    width: 60px;
+    border: none;
+    background: none;
+    color: var(--bs-body-color);
+    font-weight: 600;
+    text-align: center;
+}
+
+.buttons-limits input:focus {
+    outline: none;                                   /* removes the white outline */
+    border-radius: 6px;
+    background: var(--bs-secondary-bg);              /* subtle background while editing */
+}
+
+.buttons-limits input::-webkit-inner-spin-button,
+.buttons-limits input::-webkit-outer-spin-button {
+    -webkit-appearance: none;  /* removes the spinner arrows */
+    margin: 0;
+}
+
+.select-box-defaultpresence {
+    background: var(--bs-tertiary-bg);
+    border-radius: 14px;
+    padding: 18px 16px;
+}
+
+.presence-toggle {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--bs-tertiary-bg);
+}
+
+.presence-toggle-option {
+    padding: 8px 24px;
+    border-radius: 9px;
+    color: var(--bs-secondary-color);
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+}
+
+.btn-check:checked + .presence-toggle-option {
+    background: var(--bs-secondary-bg);
+    color: var(--bs-body-color);
+}
+
+/* Cancel and Create course aligned to the right */
+.finish-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.sidebar-add {
+    border-radius: 8px;
+    margin-top: 24px;
+    padding: 10px;
+    font-weight: 600;
+    color: #062b21;                 
+    background: var(--eutava-green);
+    padding-left: 25px;
+    text-decoration: none;
+
+}
+
+.sidebar-add:hover {
+    color: #062b21;
+    background: #0eb68b;             /* slightly darker green */
+}
+
+.btn-edit {
+    border: 1px solid var(--bs-secondary-color);
+    gap: 10px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 6px;
+    padding: 6px 10px 6px;
+    text-decoration: none;
+    color: var(--bs-body-color);
+    transition: all 0.1s ease;
+}
+
+.btn-edit:hover {
+    background-color: var(--bs-border-color);
+
+}
+
+/* =========================================================
+   Home (index.html)
+*/
+
+/* one row per course with classes today */
+.today-row {
+    display: flex;
+    flex-wrap: wrap;                 /* on mobile the buttons wrap to the next line */
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 10px;
+    border-radius: 14px;
+    background: var(--bs-tertiary-bg);
+}
+
+.today-info {
+    display: flex;
+    flex-direction: column;          /* name on top, number of classes below */
+}
+
+.today-name {
+    font-weight: 600;
+    color: var(--bs-body-color);
+    text-decoration: none;
+}
+
+.today-name:hover {
+    color: var(--eutava-green);
+}
+
+/* --- Card "All courses" --- */
+
+.overview-card {
+    border-radius: 14px;
+    background: var(--bs-tertiary-bg);
+    overflow: hidden;                /* row hover respects the rounded corners */
+}
+
+/* each row is a link to the course */
+.overview-row {
+    display: block;
+    padding: 14px 16px;
+    border-top: 1px solid var(--bs-border-color);
+    color: var(--bs-body-color);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.overview-row:first-child {
+    border-top: none;                /* no border above the first one */
+}
+
+.overview-row:hover {
+    background: var(--bs-secondary-bg);
+    color: var(--bs-body-color);
+}
+
+/* the status class only sets the color; dot, text and bar use the same variable */
+.status-safe { --status-color: var(--eutava-green); }
+.status-warn { --status-color: var(--eutava-amber); }
+.status-risk { --status-color: var(--eutava-red); }
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--status-color);
+}
+
+.status-text {
+    color: var(--status-color);
+    font-size: 0.9rem;
+    white-space: nowrap;             /* "10 absences left" doesn't wrap onto two lines */
+}
+
+.status-bar {
+    height: 4px;
+    border-radius: 4px;
+    background: var(--bs-border-color);   /* track */
+}
+
+.status-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--status-color);
+}
+
+
+/* =========================================================
+   Course list (courses.html)
+*/
+
+/* the whole card is an <a>, hence display: block and no underline */
+.course-card {
+    display: block;
+    height: 100%;                            /* cards in the same row have the same height */
+    padding: 18px 16px;
+    border: 1px solid transparent;           /* invisible border so the hover doesn't "jump" 1px */
+    border-radius: 14px;
+    background: var(--bs-tertiary-bg);
+    color: var(--bs-body-color);
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.course-card:hover {
+    border-color: rgba(16, 201, 154, 0.5);   /* project green, semi-transparent */
+    color: var(--bs-body-color);
+    transform: translateY(-2px);             /* lifts up slightly */
+}
+
+.course-card-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* weekday initials */
+.mini-days {
+    display: flex;
+    gap: 4px;
+}
+
+.mini-day {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    background: var(--bs-secondary-bg);
+    color: var(--bs-secondary-color);
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.mini-day.active {
+    background: rgba(16, 201, 154, 0.15);
+    color: var(--eutava-green);
+}
+
+/* progress bar thinner than Bootstrap's default (16px) */
+.progress-thin {
+    --bs-progress-height: 6px;
+}
+
+
+/* =========================================================
+   Course details (course_detail.html)
+*/
+
+/* details page card (absences, etc.) */
+.info-card {
+    background: var(--bs-tertiary-bg);
+    border-radius: 14px;
+    padding: 18px 16px;
+}
+
+/* strip with the 7 weekdays in the schedule card */
+.week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);   /* 7 equal-width columns */
+    gap: 6px;
+}
+
+.week-day {
+    display: flex;
+    flex-direction: column;      /* day name on top, count below */
+    align-items: center;
+    gap: 4px;
+    padding: 10px 0;
+    border-radius: 10px;
+    background: var(--bs-secondary-bg);
+    color: var(--bs-secondary-color);
+}
+
+/* day with classes */
+.week-day.active {
+    background: rgba(16, 201, 154, 0.15);
+    color: var(--eutava-green);
+}
+
+.week-day-name {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.week-day-count {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* one row per logged day in the attendance history */
+.history-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.history-row:first-of-type {
+    border-top: none;            /* no border above the first one */
+}
+
+.history-date {
+    flex: 1;                     /* fills the space and pushes the rest to the right */
+    font-weight: 500;
+}
+
+.cal-nav {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--bs-secondary-bg);
+    color: var(--bs-body-color);
+    text-decoration: none;
+    transition: background 0.1s ease;
+}
+
+.cal-nav:hover {
+    background: var(--bs-border-color);
+}
+
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    text-align: center;
+}
+
+.cal-weekday {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--bs-secondary-color);
+    padding-bottom: 4px;
+}
+
+.cal-day {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--bs-secondary-color);
+    font-size: 0.95rem;
+}
+
+button.cal-day {
+    cursor: pointer;
+    transition: filter 0.1s ease;
+}
+
+button.cal-day:hover {
+    filter: brightness(1.2);
+}
+
+.day-present {
+    background: color-mix(in srgb, var(--eutava-green) 15%, transparent);
+    color: var(--eutava-green);
+}
+
+.day-missed {
+    background: color-mix(in srgb, var(--eutava-red) 15%, transparent);
+    color: var(--eutava-red);
+}
+
+.day-partial {
+    background: color-mix(in srgb, var(--eutava-amber) 15%, transparent);
+    color: var(--eutava-amber);
+}
+
+.day-holiday {
+    background: var(--bs-secondary-bg);
+    color: var(--bs-body-color);
+}
+
+.day-noclass {
+    border: 1px dashed var(--bs-secondary-color);
+    text-decoration: line-through;
+}
+
+.day-future {
+    border-color: var(--bs-border-color);
+    color: var(--bs-body-color);
+}
+
+.day-pending {
+    border-color: var(--eutava-green);
+    color: var(--bs-body-color);
+}
+
+.cal-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+    font-size: 0.8rem;
+    color: var(--bs-secondary-color);
+}
+
+.cal-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cal-legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.day-out {
+    opacity: 0.35;
+}
+
+.day-modal {
+    background: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 16px;
+}
+
+.dm-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.dm-option {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+
+.btn-check:checked + .dm-option { /* selected shortcut (same trick as .day-pill) */
+    background: color-mix(in srgb, var(--eutava-green) 15%, transparent);
+    border-color: var(--eutava-green);
+    color: var(--eutava-green);
+}
+
+
+.dm-steppers {  /* box holding the counters */
+    background: var(--bs-secondary-bg);
+    border-radius: 12px;
+    padding: 4px 16px;
+}
+
+.dm-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+}
+
+.dm-row + .dm-row {
+    border-top: 1px solid var(--bs-border-color);   /* divider line between the two */
+}
+
+.dm-stepper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dm-stepper button {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background: var(--bs-tertiary-bg);
+    color: var(--bs-body-color);
+}
+
+.dm-stepper input {
+    width: 36px;
+    text-align: center;
+    border: none;
+    background: transparent;
+    color: var(--bs-body-color);
+    font-weight: 600;
+}
+
+/* ========================================================= 
+   Mobile
+*/
+@media (max-width: 767.98px) {
+
+    /* content below the bar instead of beside it */
+    .app {
+        flex-direction: column;
+    }
+
+    .main-content {
+        padding: 24px 16px;
+    }
+
+    /* --- Bar --- */
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;          /* items side by side */
+        flex-wrap: wrap;              /* allows wrapping onto two lines */
+        align-items: center;
+        padding: 12px 16px 0;
+        border-right: none;
+        border-bottom: 1px solid var(--bs-border-color);
+        background: var(--bs-body-bg);  /* without this, content shows through when scrolling */
+        z-index: 10;                  /* stays above the content */
+    }
+
+    /* --- Tab menu (row 2) --- */
+
+    .sidebar-menu {
+        order: 3;                     /* goes after the footer */
+        width: 100%;                  /* takes the full row and forces the wrap */
+        flex-direction: row;
+        gap: 20px;
+        margin-top: 12px;
+        overflow-x: auto;             /* on very narrow screens, scrolls horizontally */
+    }
+
+    .sidebar-menu a {
+        padding: 8px 0;
+        border-radius: 0;
+        border-bottom: 2px solid transparent;
+        white-space: nowrap;
+    }
+
+    .sidebar-menu a i {
+        display: none;                /* tabs have no icon */
+    }
+
+    .sidebar-menu a:hover,
+    .sidebar-menu a.active {
+        background: none;
+    }
+
+    .sidebar-menu a.active {
+        border-bottom-color: var(--eutava-green);   /* green underline */
+    }
+
+    /* --- Footer becomes icons only, to the right of the logo (row 1) --- */
+
+    /* Add Course becomes a square with just the "+", the same size as the logo */
+    .sidebar-add {
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;          /* centers the "+" */
+        margin-top: 0;
+        margin-left: auto;            /* pushes it and the footer to the right */
+        padding: 0;
+    }
+
+    .sidebar-add span {
+        display: none;                /* hides the "Add Course" text */
+    }
+
+    .sidebar-footer {
+        margin-top: 0;
+        margin-left: 8px;             /* Add Course already pushed everything over; this is just the gap between them */
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .btn-theme {
+        width: auto;
+        padding: 8px;
+    }
+
+    .user-card {
+        border: none;
+        padding: 0;
+    }
+
+    .btn-theme span,
+    .user-card .avatar,           /* only the sidebar avatar, not the one on the settings page */
+    .user-name {
+        display: none;                /* on mobile, icons only */
+    }
+
+    .day-pills {
+        gap: 6px;
+    }
+
+    .day-pill {
+        flex: 1;
+        min-width: 0;        /* lets the button shrink down to the width of its text */
+        padding: 10px 0;
+        text-align: center;
+    }
+}
