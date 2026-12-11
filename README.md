@@ -14,7 +14,7 @@ The website also calculates for the student how many absences of the limit they 
 The name Eutava comes from "eu tava", an informal way of saying "eu estava (presente)" ("I was (present)") in Brazilian Portuguese.  
 The home page shows today's classes, letting the user mark attendance with one click, and next to it a summary of all courses, each with a status (Safe, Warning or At risk), starting with the ones closest to the limit. This way, the student sees first which courses need the most attention.
 
-**This project was made as the CS50x (Harvard) final project by students Enzo Hashinokuti and Augusto Correa. It served as an opportunity to study and experiment with new technologies, as well as a project to showcase in our portfolios for the teamwork carried out throughout the entire development.**
+**This project was made as the CS50x (Harvard) final project by students Enzo Hashinokuti and Augusto Corrêa. It served as an opportunity to study and experiment with new technologies, as well as a project to showcase in our portfolios for the teamwork carried out throughout the entire development.**
 
 ---
 
@@ -41,7 +41,7 @@ City: Dourados-MS (Brasil/Brazil)
 
 ### Interface
 
-- **Sidebar**: side bar with links to Today, Courses, Holidays and Settings, plus the "Add Course" button to create a course.
+- **Sidebar**: sidebar with links to Today, Courses, Holidays and Settings, plus the "Add Course" button to create a course.
 - **User card**: at the bottom of the sidebar, the user's name, an avatar with the initials of their name and the logout button are shown.
 - **Light and dark mode**: button in the sidebar to switch the theme. The choice is saved in the browser's localStorage and is applied in the head before the page appears, so the screen doesn't flash.
 - **Notice messages**: after each action, a flash message of success, error or information is shown.
@@ -625,7 +625,7 @@ Open http://127.0.0.1:5000 in your browser.
 
 ### Common problems
 
-problems we had during development
+Problems we had during development
 
 - Could not import 'app.main': you are not inside the backend folder, run 
   ```bash
@@ -634,6 +634,7 @@ problems we had during development
 - Connection refused / Connection timed out: the PostgreSQL service is not running, or the port is not 5432. 
 - Password authentication failed: wrong user or password in DATABASE_URL. 
 - 'flask' is not recognized: the virtual environment is not active. See step 2. 
+- 'psql' is not recognized: PostgreSQL's bin folder is not in your PATH (common on Windows). Create the database with pgAdmin instead, or run psql using its full path.
 
 ## Testing 
 
@@ -658,6 +659,8 @@ pytest
 
 We used AI as support to answer questions, review the code and look for flaws. The snippets where it helped are marked in the code with the comment `AI usage` in the backend and `AI-assisted` in the frontend.  
 AIs used: Claude (VS Code extension) for analyses and recommendations; VS Code's commit message generator (GitHub Copilot).
+
+`! [Note: The comments, variable names, and documentation were originally written in Portuguese and later translated into English with the help of AI. As a result, some translations may contain errors or slight changes in meaning.]`
 
 ### Security
 
